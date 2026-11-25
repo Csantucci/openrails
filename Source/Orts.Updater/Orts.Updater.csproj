@@ -10,6 +10,7 @@
     <Product>Open Rails NewYear MG</Product>
     <Copyright>Copyright © 2009 - 2022</Copyright>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <Platforms>AnyCPU;x86</Platforms>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
     <DocumentationFile>..\..\Program\Orts.Updater.xml</DocumentationFile>
