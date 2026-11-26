@@ -1,5 +1,5 @@
 ﻿Open Rails NewYear README - Rev.177
-November 17th, 2026
+November 26th, 2026
 
 Please note that the installation and use of Open Rails software, even of its unofficial versions, is governed by the Open Rails End User License Agreement. 
 
@@ -92,7 +92,6 @@ This version includes some features not (yet) available in the Open Rails testin
   *- (Updated) Automatic speed control (Cruise Control) refactoring, by cesarBLG (PR #1091)
   *- Built-in PBL2 brake controller, by cesarBLG (PR #1124)
   *- ShapeHierarchy Attachment for More Wagon Addons, by steelfill (PR #1126)
-  *- Partial bug fix for https://bugs.launchpad.net/or/+bug/2148806 Switch state isn't synced in multiplayer mode (PR #1218)
   *- Added Control Rectangles (Ctrl+F5) for 3d locomotives, by sweiland (PR #1237)
   *- Support for higher resolution terrain, by twpol (PR #1246)
   *- Russian localization update, by myaroslav54 (PR #1253)
@@ -110,11 +109,16 @@ This version includes some features not (yet) available in the Open Rails testin
   *- NEW: Add physics-driven head motion to the 3D cab, by commentarykyle (PR# 1283)
   *- NEW: Remove duplicate content to reduce file size, by twpol (PR# 1289)
   *- NEW: Use system settings for data logger units, including steam loco specific data, by rwf-rr (PR #1290)
+  *- NEW: Add STF/JSON reader warnings for values outside expected range, by twpol(PR# 1294)
+  *- NEW: Fix switch state not synced in MP, by cesarBLG (PR# 1295)
 NEW: improved head motion in 3D cab by allowing to set the motion intensity during the game with keys Alt-V
 NEW: added an option in ORNYMG-only options to disable bloom effect, in order to increase FPS in slower computers
   
 Info about content of the various PR to the Unstable release can be found here
 https://github.com/openrails/openrails/pulls
+
+OR NewYear MG source code repository: https://github.com/Csantucci/openrails
+(branch OR_NewYear_MG_NoWD is usually used to generate the OR NewYear MG releases; for this specific release branch ORNYMG_gltf_optional_bloom is used)
 
 The Monogame related code intentionally coincides only partly with the code of the OR official testing version.
 
