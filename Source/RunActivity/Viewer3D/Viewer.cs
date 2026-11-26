@@ -1920,26 +1920,12 @@ namespace Orts.Viewer3D
 
         public void ToggleSwitchAhead(SwitchOrientation switchOrientation = SwitchOrientation.Any)
         {
-            if (PlayerTrain.ControlMode == Train.TRAIN_CONTROL.MANUAL)
-            {
-                PlayerTrain.ProcessRequestManualSetSwitch(Direction.Forward, switchOrientation);
-            }
-            else if (PlayerTrain.ControlMode == Train.TRAIN_CONTROL.EXPLORER)
-            {
-                PlayerTrain.ProcessRequestExplorerSetSwitch(Direction.Forward, switchOrientation);
-            }
+            Simulation.Signalling.Signals.RequestSetSwitch(PlayerTrain, Direction.Forward);
         }
 
         public void ToggleSwitchBehind(SwitchOrientation switchOrientation = SwitchOrientation.Any)
         {
-            if (PlayerTrain.ControlMode == Train.TRAIN_CONTROL.MANUAL)
-            {
-                PlayerTrain.ProcessRequestManualSetSwitch(Direction.Reverse, switchOrientation);
-            }
-            else if (PlayerTrain.ControlMode == Train.TRAIN_CONTROL.EXPLORER)
-            {
-                PlayerTrain.ProcessRequestExplorerSetSwitch(Direction.Reverse, switchOrientation);
-            }
+            Simulation.Signalling.Signals.RequestSetSwitch(PlayerTrain, Direction.Reverse);
         }
 
         internal void UncoupleBehind(int carPosition, bool cameraFollowCutCar = false)
