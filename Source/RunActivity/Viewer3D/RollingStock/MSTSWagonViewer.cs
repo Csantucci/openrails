@@ -321,7 +321,7 @@ namespace Orts.Viewer3D.RollingStock
 
             if (car.InteriorShapeFileName != null)
             {
-                InteriorShape = new AnimatedShape(viewer, wagonFolderSlash + car.InteriorShapeFileName + '\0' + wagonFolderSlash, new WorldPosition(car.WorldPosition), ShapeFlags.Interior, 30.0f);
+                InteriorShape = new AnimatedShape(viewer, wagonFolderSlash + car.InteriorShapeFileName + '\0' + wagonFolderSlash, car.WorldPosition, ShapeFlags.Interior, 30.0f);
             }
 
             RunningGears = new Dictionary<int, AnimatedPart>();
