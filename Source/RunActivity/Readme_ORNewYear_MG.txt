@@ -1,5 +1,5 @@
-﻿Open Rails NewYear README - Rev.177
-November 26th, 2026
+﻿Open Rails NewYear README - Rev.177.2
+November 27th, 2026
 
 Please note that the installation and use of Open Rails software, even of its unofficial versions, is governed by the Open Rails End User License Agreement. 
 
@@ -113,6 +113,8 @@ This version includes some features not (yet) available in the Open Rails testin
   *- NEW: Fix switch state not synced in MP, by cesarBLG (PR# 1295)
 NEW: improved head motion in 3D cab by allowing to set the motion intensity during the game with keys Alt-V
 NEW: added an option in ORNYMG-only options to disable bloom effect, in order to increase FPS in slower computers
+NEW: Fixed ORNYMG error in displaying 3D cabviews and passenger views; fix ORNYMG error in managing head motion in 3Dcabs
+NEW: Fixed ORNYMG error of scripts not working
   
 Info about content of the various PR to the Unstable release can be found here
 https://github.com/openrails/openrails/pulls
