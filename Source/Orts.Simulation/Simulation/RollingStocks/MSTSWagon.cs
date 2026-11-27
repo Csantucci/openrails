@@ -134,6 +134,7 @@ namespace Orts.Simulation.RollingStocks
         public float FreightAnimFlag = 1;   // if absent or >= 0 causes the freightanim to drop in tenders
         public string Cab3DShapeFileName; // 3DCab view shape file name
         public Vector3 Cab3DDamping = new Vector3(0.5f, 0.5f, 0.5f); // 3DCab head motion damping ratio (lateral, vertical, longitudinal)
+        public bool CustomizedCab3DDamping = false; // Indicates whether the cab 3D damping has been customized in the wag file
         public Vector3 Cab3DHeadMotionIntensity = new Vector3(0f, 0f, 0f); // 3DCab head motion intensity (lateral, vertical, longitudinal)
         public Vector3 CurrentCab3DHeadMotionIntensity = new Vector3(0f, 0f, 0f); // current 3DCab head motion intensity (lateral, vertical, longitudinal)
 
@@ -1866,7 +1867,10 @@ namespace Orts.Simulation.RollingStocks
                 }),
                 new STFReader.TokenProcessor("orts3dcabfile", ()=>{ Cab3DShapeFileName = stf.ReadStringBlock(null); }),
                 new STFReader.TokenProcessor("orts3dcabheadpos", ()=>{ cabViewPoint.Location = stf.ReadVector3Block(STFReader.UNITS.Distance, new Vector3()); }),
-                new STFReader.TokenProcessor("orts3dcabdamping", ()=>{ Cab3DDamping = stf.ReadVector3Block(STFReader.UNITS.None, Cab3DDamping); }),
+                new STFReader.TokenProcessor("orts3dcabdamping", ()=>{
+                    Cab3DDamping = stf.ReadVector3Block(STFReader.UNITS.None, Cab3DDamping);
+                    CustomizedCab3DDamping = true;
+                }),
                 new STFReader.TokenProcessor("orts3dcabheadmotionintensity", ()=>{ 
                     Cab3DHeadMotionIntensity = stf.ReadVector3Block(STFReader.UNITS.None, Cab3DHeadMotionIntensity);
                     CurrentCab3DHeadMotionIntensity = Cab3DHeadMotionIntensity; }),
