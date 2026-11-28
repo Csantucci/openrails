@@ -1629,6 +1629,7 @@ namespace Orts.Viewer3D
                                 if (!trainCarShape.SharedShape.StoredResultMatrixes.TryGetValue(trainCarShape.SharedShape.GetAnimationTargetNode(index), out var matrix))
                                     continue;
                                 var matrixWorldLocation = trainCarShape.Location.WorldLocation;
+                                matrixWorldLocation.Location.X = matrix.Translation.X;
                                 matrixWorldLocation.Location.Y = matrix.Translation.Y;
                                 matrixWorldLocation.Location.Z = -matrix.Translation.Z;
                                 Vector3 xnaCenter = Camera.XnaLocation(matrixWorldLocation);
