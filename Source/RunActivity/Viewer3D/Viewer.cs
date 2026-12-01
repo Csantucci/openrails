@@ -21,11 +21,13 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Packaging;
 using System.Linq;
 using System.Management;
 using System.Threading;
 using System.Windows.Forms;
 using GNU.Gettext;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -36,19 +38,18 @@ using Orts.Simulation;
 using Orts.Simulation.AIs;
 using Orts.Simulation.Physics;
 using Orts.Simulation.RollingStocks;
+using Orts.Simulation.Signalling;
 using Orts.Simulation.Timetables;
 using Orts.Viewer3D.Popups;
 using Orts.Viewer3D.Processes;
 using Orts.Viewer3D.RollingStock;
-using Orts.Viewer3D.WebServices.SwitchPanel;
 using Orts.Viewer3D.WebServices;
+using Orts.Viewer3D.WebServices.SwitchPanel;
 using ORTS.Common;
 using ORTS.Common.Input;
 using ORTS.Scripting.Api;
 using ORTS.Settings;
 using Event = Orts.Common.Event;
-using Orts.Simulation.Signalling;
-using Microsoft.CodeAnalysis;
 
 namespace Orts.Viewer3D
 {
@@ -1624,14 +1625,13 @@ namespace Orts.Viewer3D
                             && (controlRenderer.Control.Screens == null || controlRenderer.Control.Screens.Count == 0 || controlRenderer.Control.Screens[0] == "all" ||
                                 controlRenderer.Control.Screens.Contains(locoViewer.ThreeDimentionCabRenderer.ActiveScreen[controlRenderer.Control.Display])))
                         {
-                            foreach (var index in animatedPart.MatrixIndexes)
+                            foreach (var targetNode in animatedPart.MatrixIndexes)
                             {
-                                if (!trainCarShape.SharedShape.StoredResultMatrixes.TryGetValue(trainCarShape.SharedShape.GetAnimationTargetNode(index), out var matrix))
+                                if (!trainCarShape.SharedShape.StoredResultMatrixes.TryGetValue(trainCarShape.SharedShape.GetAnimationTargetNode(targetNode), out var matrix))
                                     continue;
                                 var matrixWorldLocation = trainCarShape.Location.WorldLocation;
-                                matrixWorldLocation.Location.X = matrix.Translation.X;
-                                matrixWorldLocation.Location.Y = matrix.Translation.Y;
-                                matrixWorldLocation.Location.Z = -matrix.Translation.Z;
+                                matrixWorldLocation.Location = (trainCarShape.ResultMatrices[targetNode] * trainCarShape.Location.XNAMatrix).Translation;
+                                matrixWorldLocation.Location.Z *= -1;
                                 Vector3 xnaCenter = Camera.XnaLocation(matrixWorldLocation);
                                 float d = ORTSMath.LineSegmentDistanceSq(xnaCenter, NearPoint, FarPoint);
                                 if (bestD > d)

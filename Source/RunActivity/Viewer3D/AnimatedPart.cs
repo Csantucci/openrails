@@ -16,6 +16,8 @@
 // along with Open Rails.  If not, see <http://www.gnu.org/licenses/>.
 
 using ORTS.Common;
+using Orts.Formats.Msts;
+using Orts.Viewer3D.RollingStock;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -97,7 +99,7 @@ namespace Orts.Viewer3D
             if (matrix < 0 || MatrixIndexes.Contains(matrix))
                 return;
 
-            if (PoseableShape.SharedShape.HasAnimation(matrix))
+            if (PoseableShape.SharedShape.HasAnimation(matrix) || this is AnimatedPartMultiState && (this as AnimatedPartMultiState).Type.Type  == CABViewControlTypes.ORTS_STATIC_DISPLAY)
             {
                 MatrixIndexes.Add(matrix);
                 MaxFrame = Math.Max(MaxFrame, PoseableShape.SharedShape.GetAnimationLength(matrix));
