@@ -1,5 +1,5 @@
-﻿Open Rails NewYear README - Rev.177.3
-November 28th, 2026
+﻿Open Rails NewYear README - Rev.177.4
+December 3rd, 2026
 
 Please note that the installation and use of Open Rails software, even of its unofficial versions, is governed by the Open Rails End User License Agreement. 
 
@@ -9,7 +9,7 @@ INSTALLATION
 
 
 RELEASE NOTES
-This unofficial version has been derived from the latest official Testing release T1.6.1-563, 
+This unofficial version has been derived from the latest official Testing release T1.6.1-610, 
 plus some of the features already present in the Unstable release and/or present as pull requests in the OpenRails github.
 Note that this release requires .NET 6.0. 
 
@@ -105,9 +105,7 @@ This version includes some features not (yet) available in the Open Rails testin
   *- NEW: Correction for varying wind speed, by Peter Newell (PR# 1261)
   *- NEW: Steam Locomotive Steam Cylinder Exhaust Sounds, by Peter Newell (PR# 1266)
   *- NEW: Procedural terrain materials, by GokuMK (PR #1270)
-  *- NEW: Fix for FPS drop when F1/Help window is open, by twpol (PR# 1281)
   *- NEW: Add physics-driven head motion to the 3D cab, by commentarykyle (PR# 1283)
-  *- NEW: Remove duplicate content to reduce file size, by twpol (PR# 1289)
   *- NEW: Use system settings for data logger units, including steam loco specific data, by rwf-rr (PR #1290)
   *- NEW: Add STF/JSON reader warnings for values outside expected range, by twpol(PR# 1294)
   *- NEW: Fix switch state not synced in MP, by cesarBLG (PR# 1295)
@@ -116,6 +114,8 @@ NEW: added an option in ORNYMG-only options to disable bloom effect, in order to
 NEW: Fixed ORNYMG error in displaying 3D cabviews and passenger views; fix ORNYMG error in managing head motion in 3Dcabs
 NEW: Fixed ORNYMG error of mouse commands not working in 3D cabs
 NEW: Fixed ORNYMG error of scripts not working
+NEW: Fixed ORNYMG error of static animations not correctly located
+NEW: Fixed error of ORTS_SCREEN_SELECT and ORTS_STATIC_DISPLAY not working
   
 Info about content of the various PR to the Unstable release can be found here
 https://github.com/openrails/openrails/pulls
