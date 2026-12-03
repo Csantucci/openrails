@@ -1105,9 +1105,9 @@ namespace Orts.Viewer3D.RollingStock
                             if (freightAnim.Animation is FreightAnimationStatic)
                             {
                                 var staticFreightAnim = freightAnim.Animation as FreightAnimationStatic;
-                                freightAnim.FreightShape.XNAMatrices[0].M41 = staticFreightAnim.XOffset;
-                                freightAnim.FreightShape.XNAMatrices[0].M42 = staticFreightAnim.YOffset;
-                                freightAnim.FreightShape.XNAMatrices[0].M43 = staticFreightAnim.ZOffset;
+                                freightAnim.FreightShape.XNAMatrices[0].M41 = staticFreightAnim.Offset.X;
+                                freightAnim.FreightShape.XNAMatrices[0].M42 = staticFreightAnim.Offset.Y;
+                                freightAnim.FreightShape.XNAMatrices[0].M43 = staticFreightAnim.Offset.Z;
                             }
 
                         }
