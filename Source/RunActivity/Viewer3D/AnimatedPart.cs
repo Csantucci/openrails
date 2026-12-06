@@ -99,16 +99,12 @@ namespace Orts.Viewer3D
             if (matrix < 0 || MatrixIndexes.Contains(matrix))
                 return;
 
-            if (PoseableShape.SharedShape.HasAnimation(matrix) || this is AnimatedPartMultiState && (this as AnimatedPartMultiState).Type.Type  == CABViewControlTypes.ORTS_STATIC_DISPLAY)
+            if (PoseableShape.SharedShape.HasAnimation(matrix) || this is AnimatedPartMultiState && (this as AnimatedPartMultiState).Type.Type  == CABViewControlTypes.ORTS_STATIC_DISPLAY ||
+                MstsChildrenAnimation && !(PoseableShape.SharedShape is GltfShape) && MatrixIndexes.Contains(PoseableShape.Hierarchy[matrix]))
             {
                 MatrixIndexes.Add(matrix);
                 MaxFrame = Math.Max(MaxFrame, PoseableShape.SharedShape.GetAnimationLength(matrix));
             }
-
-            if (MstsChildrenAnimation && !(PoseableShape.SharedShape is GltfShape))
-                for (var i = 0; i < PoseableShape.Hierarchy.Length; i++)
-                    if (PoseableShape.Hierarchy[i] == matrix)
-                        AddMatrix(i);
         }
 
         public void AddAnimations(bool mstsChildrenAnimation = true) => AddAnimation(null, mstsChildrenAnimation);

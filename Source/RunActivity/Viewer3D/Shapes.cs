@@ -2362,11 +2362,23 @@ namespace Orts.Viewer3D
 
                     foreach (var shapePrimitive in subObject.ShapePrimitives)
                     {
+                        var xnaMatrix = Matrix.Identity;
                         var hi = shapePrimitive.HierarchyIndex;
-                        if (matrixVisible != null && matrixVisible.TryGetValue(hi, out var visible) && !visible) continue;
-
-                        var xnaMatrix = SetRenderMatrices(shapePrimitive, animatedXNAMatrices, ref xnaDTileTranslation);
-
+                        if (this is GltfShape)
+                        {
+                            if (matrixVisible != null && matrixVisible.TryGetValue(hi, out var visible) && !visible) continue;
+                            xnaMatrix = SetRenderMatrices(shapePrimitive, animatedXNAMatrices, ref xnaDTileTranslation);
+                        }
+                        else
+                        {
+                            if (matrixVisible != null && !matrixVisible[hi]) continue;
+                            while (hi >= 0 && hi < shapePrimitive.Hierarchy.Length)
+                            {
+                                Matrix.Multiply(ref xnaMatrix, ref animatedXNAMatrices[hi], out xnaMatrix);
+                                hi = shapePrimitive.Hierarchy[hi];
+                            }
+                            Matrix.Multiply(ref xnaMatrix, ref xnaDTileTranslation, out xnaMatrix);
+                        }
                         if (StoredResultMatrixes.ContainsKey(shapePrimitive.HierarchyIndex))
                             StoredResultMatrixes[shapePrimitive.HierarchyIndex] = xnaMatrix;
 
