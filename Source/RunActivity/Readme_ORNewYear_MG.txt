@@ -1,5 +1,5 @@
-﻿Open Rails NewYear README - Rev.177.4
-December 3rd, 2026
+﻿Open Rails NewYear README - Rev.177.5
+December 6th, 2026
 
 Please note that the installation and use of Open Rails software, even of its unofficial versions, is governed by the Open Rails End User License Agreement. 
 
@@ -116,6 +116,7 @@ NEW: Fixed ORNYMG error of mouse commands not working in 3D cabs
 NEW: Fixed ORNYMG error of scripts not working
 NEW: Fixed ORNYMG error of static animations not correctly located
 NEW: Fixed error of ORTS_SCREEN_SELECT and ORTS_STATIC_DISPLAY not working
+NEW: Fixed https://www.elvastower.com/forums/index.php?/topic/40036-sensitivity-of-controls-in-3d-cabs/
   
 Info about content of the various PR to the Unstable release can be found here
 https://github.com/openrails/openrails/pulls
