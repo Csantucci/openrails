@@ -3019,6 +3019,12 @@ namespace Orts.Simulation.Timetables
                 if (ActivateTime > (24 * 3600) && ActivateTime < presentTime) reqActivate = true;
             }
 
+            bool maystart = true;
+            if (TriggeredActivationRequired)
+            {
+                maystart = false;
+            }
+
             // Check if anything needs to attach or transfer
             if (reqActivate)
             {
@@ -3028,6 +3034,7 @@ namespace Orts.Simulation.Timetables
                     if (needAttachList.Count > 0)
                     {
                         reqActivate = false;
+                        maystart = false;
                     }
                 }
 
@@ -3036,6 +3043,7 @@ namespace Orts.Simulation.Timetables
                     if (NeedTrainTransfer.ContainsKey(occSection.Index))
                     {
                         reqActivate = false;
+                        maystart = false;
                         break;
                     }
                 }
@@ -3094,7 +3102,16 @@ namespace Orts.Simulation.Timetables
                     File.AppendAllText(@"C:\temp\checktrain.txt", "--------\n");
                 }
 
-                // intended player train
+                foreach (var car in Cars)
+                {
+                    if (car is MSTSLocomotive)
+                    {
+                        MSTSLocomotive loco = car as MSTSLocomotive;
+                        loco.SetPower(true);
+                    }
+                }
+                PowerState = true;
+
                 if (TrainType == TRAINTYPE.INTENDED_PLAYER)
                 {
                     if (CheckTrain)
@@ -3103,57 +3120,49 @@ namespace Orts.Simulation.Timetables
                     }
 
                     TrainType = TRAINTYPE.PLAYER;
-                    PostInit(true);
                     RedefinePlayerTrainTriggers();
                 }
-                // AI train
-                else if (TrainType != TRAINTYPE.PLAYER)
-                {
-                    bool allEnginesOn = true;
-                    bool reqStart = false;
 
+                PostInit(true);
+
+                if (TrainType == TRAINTYPE.PLAYER)
+                {
+                    SetupStationStopHandling();
+                }
+
+                return;
+            }
+
+            // Switch off power for all engines until 20 secs before start
+            if (ActivateTime.HasValue && TrainHasPower() && maystart)
+            {
+                if (PowerState && ActivateTime.Value < (presentTime - 20))
+                {
                     foreach (var car in Cars)
                     {
                         if (car is MSTSLocomotive)
                         {
                             MSTSLocomotive loco = car as MSTSLocomotive;
-                            if (loco.HasRequiredEngineState(false)) // engine is stopped
-                            {
-                                allEnginesOn = false;
-                                reqStart = true;
-                            }
-                            else if (!loco.HasRequiredEngineState(true)) // engine not yet running
-                            {
-                                allEnginesOn = false;
-                                loco.UpdateEngineState(elapsedClockSeconds);
-                            }
+                            loco.SetPower(false);
                         }
                     }
-
-                    if (CheckTrain)
-                    {
-                        File.AppendAllText(@"C:\temp\checktrain.txt", "Train " + Number.ToString() + " : start required : " + reqStart + " ; engines on : " + allEnginesOn + "\n");
-                    }
-
-                    if (reqStart)
-                    {
-                        TrainPowerChange(PowerActionType.On, Simulator.PreUpdate);
-                    }
-
-                    if (allEnginesOn)
-                    {
-                        PowerState = true;
-                        PostInit(true);
-                    }
+                    PowerState = false;
                 }
-                // player train
-                else
+                else if (!PowerState) // Switch power on 20 secs before start
                 {
-                    PostInit(true);
-                    SetupStationStopHandling();
+                    foreach (var car in Cars)
+                    {
+                        if (car is MSTSLocomotive)
+                        {
+                            MSTSLocomotive loco = car as MSTSLocomotive;
+                            loco.SetPower(true);
+                        }
+                    }
+                    PowerState = true;
                 }
             }
         }
+
 
         //================================================================================================//
         /// <summary>
