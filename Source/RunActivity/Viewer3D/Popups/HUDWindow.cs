@@ -1987,6 +1987,7 @@ namespace Orts.Viewer3D.Popups
                     Viewer.Catalog.GetString("Signal"),
                     Viewer.Catalog.GetString("Distance"),
                     Viewer.Catalog.GetString("Consist"),
+                    " ",
                     Viewer.Catalog.GetString("Path"));
                 //New added items, here
 
@@ -2089,7 +2090,7 @@ namespace Orts.Viewer3D.Popups
                 if (statusDispatcher.Count > i)
                 {
                     //Calc col number and take in count 2 left columns car and consist name
-                    TextColNumber(statusDispatcher[i][PathHeaderColumn], 2, false);
+                    TextColNumber(statusDispatcher[i][PathHeaderColumn], 3, false);
 
                     var arrow = "";
                     //Add yellow color to string.
@@ -2106,25 +2107,25 @@ namespace Orts.Viewer3D.Popups
                         if (stringStatus.Count > 1 && stringStatus.Count <= hudWindowColumnsActualPage)
                         {
                             arrow = SymbolType.ArrowLeft.ToString();
-                            TableSetCell(table, 2, hudWindowColumnsActualPage > 1 ? stringStatus[(stringStatus.Count < hudWindowColumnsActualPage ? stringStatus.Count - 1 : hudWindowColumnsActualPage - 1)] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
+                            TableSetCell(table, 3, hudWindowColumnsActualPage > 1 ? stringStatus[(stringStatus.Count < hudWindowColumnsActualPage ? stringStatus.Count - 1 : hudWindowColumnsActualPage - 1)] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
                         }
                         else if (stringStatus.Count > 1 && hudWindowColumnsActualPage == 1)
                         {
                             arrow = SymbolType.ArrowRight.ToString();
-                            TableSetCell(table, 2, hudWindowColumnsActualPage > 0 ? stringStatus[hudWindowColumnsActualPage - 1] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
+                            TableSetCell(table, 3, hudWindowColumnsActualPage > 0 ? stringStatus[hudWindowColumnsActualPage - 1] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
                         }
                         else if (stringStatus.Count > 1 && hudWindowColumnsActualPage > 1 && stringStatus.Count >= hudWindowColumnsActualPage)
                         {
                             arrow = SymbolType.ArrowLR.ToString();
-                            TableSetCell(table, 2, hudWindowColumnsActualPage > 0 ? stringStatus[hudWindowColumnsActualPage - 1] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
+                            TableSetCell(table, 3, hudWindowColumnsActualPage > 0 ? stringStatus[hudWindowColumnsActualPage - 1] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
                         }
                         else if (stringStatus.Count == 1 && hudWindowColumnsActualPage == 1 && stringStatus.Count >= hudWindowColumnsActualPage)
                         {
                             arrow = SymbolType.ArrowLeft.ToString();
-                            TableSetCell(table, 2, statusDispatcher[i][PathHeaderColumn]);
+                            TableSetCell(table, 3, statusDispatcher[i][PathHeaderColumn]);
                         }
                         else
-                            TableSetCell(table, table.CurrentRow, 2, statusDispatcher[i][PathHeaderColumn]);
+                            TableSetCell(table, table.CurrentRow, 3, statusDispatcher[i][PathHeaderColumn]);
 
                         //Add yellow color to string.
                         EndText = statusDispatcher[i][0].Length == TextToYellowColor.Length && statusDispatcher[i][0].Contains(TextToYellowColor) ? "???" : "";

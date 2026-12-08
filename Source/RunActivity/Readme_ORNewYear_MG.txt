@@ -117,6 +117,7 @@ NEW: Fixed ORNYMG error of scripts not working
 NEW: Fixed ORNYMG error of static animations not correctly located
 NEW: Fixed error of ORTS_SCREEN_SELECT and ORTS_STATIC_DISPLAY not working
 NEW: Fixed https://www.elvastower.com/forums/index.php?/topic/40036-sensitivity-of-controls-in-3d-cabs/
+NEW: Widened the length of the consist field in the Dispatcher Info HUD to 15 chars
   
 Info about content of the various PR to the Unstable release can be found here
 https://github.com/openrails/openrails/pulls
