@@ -573,8 +573,8 @@ namespace Orts.Viewer3D.RollingStock
                 car.AddBogie(m.Translation, targetNode, id, matrixName.ToString(), numBogie1, numBogie2);
                 bogieMatrix = targetNode; // Bogie matrix needs to be saved for test with axles.
                 // Bogies contain wheels!
-                for (var i = 0; i < TrainCarShape.Hierarchy.Length; i++)
-                    if (TrainCarShape.Hierarchy[i] == matrix)
+                for (var i = 0; i < TrainCarShape.SharedShape.GetAnimationNamesCount(); i++)
+                    if (TrainCarShape.SharedShape.GetAnimationParent(i) == matrix)
                         MatchMatrixToPart(car, i, bogieMatrix);
             }
             else if (matrixName.StartsWith("WIPER")) // wipers
