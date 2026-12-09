@@ -206,7 +206,7 @@ namespace ORTS.Settings
         public int DayAmbientLight { get; set; }
         [Default(AntiAliasingMethod.MSAA2x)]
         public int AntiAliasing { get; set; }
-        [Default(false)]
+        [Default(true)]
         public bool GltfAnimations { get; set; }
 
         // Simulation settings:
