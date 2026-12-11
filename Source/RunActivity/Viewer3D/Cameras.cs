@@ -1054,7 +1054,7 @@ namespace Orts.Viewer3D
             if (attachedCar != null)
             {
                 // Consider that the train car shape might introduce some transformation
-                Matrix carTransform = Matrix.Identity;
+        /*        Matrix carTransform = Matrix.Identity;
                 int shapeIndex = 0;
                 // Account for settings specific to viewpoints (head out, 2D cab, and 3D interior cameras)
                 if (this is InsideThreeDimCamera cam3D)
@@ -1079,7 +1079,7 @@ namespace Orts.Viewer3D
                     shapeIndex = MathHelper.Clamp(shapeIndex, 0, (attachedCarViewer as MSTSWagonViewer).TrainCarShape.ResultMatrices.Length);
                     carTransform = (attachedCarViewer as MSTSWagonViewer).TrainCarShape.ResultMatrices[shapeIndex];
                 }
-
+*/
                 cameraLocation.TileX = attachedCar.WorldPosition.TileX;
                 cameraLocation.TileZ = attachedCar.WorldPosition.TileZ;
 
@@ -1096,7 +1096,8 @@ namespace Orts.Viewer3D
                     cameraLocation.Location.Z = attachedLocation.Z;
                 }
                 cameraLocation.Location.Z *= -1;
-                cameraLocation.Location = Vector3.Transform(cameraLocation.Location, carTransform * attachedCar.WorldPosition.XNAMatrix);
+                cameraLocation.Location = Vector3.Transform(cameraLocation.Location, attachedCar.WorldPosition.XNAMatrix);
+                //               cameraLocation.Location = Vector3.Transform(cameraLocation.Location, carTransform * attachedCar.WorldPosition.XNAMatrix);
                 cameraLocation.Location.Z *= -1;
             }
             UpdateRotation(elapsedTime);

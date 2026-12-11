@@ -430,6 +430,12 @@ namespace Orts.Viewer3D.RollingStock
                 ThreeDimentionCabViewer.PrepareFrame(frame, elapsedTime);
             }
 
+            // Wipers and bell animation
+            Wipers.UpdateLoop(Locomotive.Wiper ? 1 : 0, elapsedTime);
+            Bell.UpdateLoop(Locomotive.Bell ? 1 : 0, elapsedTime);
+            Item1Continuous.UpdateLoop(Locomotive.GenericItem1 ? 1 : 0, elapsedTime);
+            Item2Continuous.UpdateLoop(Locomotive.GenericItem2 ? 1 : 0, elapsedTime);
+
             // Draw 2D CAB View - by GeorgeS
             if (_CabRenderer != null && Viewer.Camera.AttachedCar == this.MSTSWagon && Viewer.Camera.Style == Camera.Styles.Cab)
             {
@@ -1265,6 +1271,24 @@ namespace Orts.Viewer3D.RollingStock
 
             // _Viewer.DisplaySize intercepted to adjust cab view height
             Point DisplaySize = _Viewer.DisplaySize;
+/*            DisplaySize.Y = _Viewer.CabHeightPixels;
+
+            _PrevScreenSize = DisplaySize;
+
+            _LetterboxTexture = new Texture2D(viewer.GraphicsDevice, 1, 1);
+            _LetterboxTexture.SetData(new Color[] { Color.Black });
+
+            // Use same shader for both front-facing and rear-facing cabs.
+            if (_Locomotive.CabViewList[(int)CabViewType.Front].ExtendedCVF != null)
+            {
+                _Shader = new CabShader(viewer.GraphicsDevice,
+                    ExtendedCVF.TranslatedPosition(_Locomotive.CabViewList[(int)CabViewType.Front].ExtendedCVF.Light1Position, DisplaySize),
+                    ExtendedCVF.TranslatedPosition(_Locomotive.CabViewList[(int)CabViewType.Front].ExtendedCVF.Light2Position, DisplaySize),
+                    ExtendedCVF.TranslatedColor(_Locomotive.CabViewList[(int)CabViewType.Front].ExtendedCVF.Light1Color),
+                    ExtendedCVF.TranslatedColor(_Locomotive.CabViewList[(int)CabViewType.Front].ExtendedCVF.Light2Color));
+            }
+
+            _Sprite2DCabView = (SpriteBatchMaterial)viewer.MaterialManager.Load("SpriteBatch", effect: _Shader);		*/											
 
             #region Create Control renderers
             ControlMap = new Dictionary<(CabViewControlType, int), CabViewControlRenderer>();
