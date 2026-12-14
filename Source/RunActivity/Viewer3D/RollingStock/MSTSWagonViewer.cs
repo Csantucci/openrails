@@ -777,7 +777,7 @@ namespace Orts.Viewer3D.RollingStock
             {
                 UpdateCouplers(frame, elapsedTime);
             }
-
+/*
             if (FreightShape?.DontRender == false)
             {
                 // Display freight animation shape if not in 3D cab             
@@ -801,7 +801,7 @@ namespace Orts.Viewer3D.RollingStock
                 InteriorShape.PrepareFrame(frame, elapsedTime); // We are in the passenger cabin
             else if (!(Viewer.Camera.AttachedCar == this.MSTSWagon && (Viewer.Camera.Style == Camera.Styles.Cab || Viewer.Camera.Style == Camera.Styles.ThreeDimCab)))
                 TrainCarShape.PrepareFrame(frame, elapsedTime); // Not inside any interior view, render main shape (cab rendering happens elsewhere)
-
+*/
             // Steam leak in heating hose
             foreach (var drawer in HeatingHose)
             {
