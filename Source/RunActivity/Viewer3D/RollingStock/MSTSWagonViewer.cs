@@ -1075,17 +1075,19 @@ namespace Orts.Viewer3D.RollingStock
             {
                 foreach (var freightAnim in FreightAnimations.Animations)
                 {
+                    var animation = freightAnim.Animation;
                     // Check if the visiblity settings indicate this freight shape should be rendered
-                    if (!((freightAnim.Animation.Visibility[(int)FreightAnimation.VisibleFrom.Cab3D] &&
+                    if (!((animation.Visibility[(int)FreightAnimation.VisibleFrom.Cab3D] &&
                         Viewer.Camera.AttachedCar == this.MSTSWagon && Viewer.Camera.Style == Camera.Styles.ThreeDimCab) ||
-                        (freightAnim.Animation.Visibility[(int)FreightAnimation.VisibleFrom.Cab2D] &&
+                        (animation.Visibility[(int)FreightAnimation.VisibleFrom.Cab2D] &&
                         Viewer.Camera.AttachedCar == this.MSTSWagon && Viewer.Camera.Style == Camera.Styles.Cab) ||
-                        (freightAnim.Animation.Visibility[(int)FreightAnimation.VisibleFrom.Outside] && (Viewer.Camera.AttachedCar != this.MSTSWagon ||
+                        (animation.Visibility[(int)FreightAnimation.VisibleFrom.Outside] && (Viewer.Camera.AttachedCar != this.MSTSWagon ||
                         (Viewer.Camera.Style != Camera.Styles.ThreeDimCab && Viewer.Camera.Style != Camera.Styles.Cab)))))
                     {
                         freightAnim.FreightShape.DontRender = true;
+                        continue;
                     }
-                    else if (!((freightAnim.Animation is FreightAnimationContinuous) && (freightAnim.Animation as FreightAnimationContinuous).LoadPerCent == 0))
+                    if (!((freightAnim.Animation is FreightAnimationContinuous) && (freightAnim.Animation as FreightAnimationContinuous).LoadPerCent == 0))
                     {
                         freightAnim.FreightShape.DontRender = false;
 

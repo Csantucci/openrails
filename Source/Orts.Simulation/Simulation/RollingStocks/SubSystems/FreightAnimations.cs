@@ -1124,7 +1124,6 @@ namespace Orts.Simulation.RollingStocks.SubSystems
         public float FreightWeight = 0;
         public bool Flipped = false;
         public bool Cab3DFreightAnim = false;
-        public bool[] Visibility = { true, false, false };
         public float XOffset = 0;
         public float YOffset = 0;
         public float ZOffset = 0;
