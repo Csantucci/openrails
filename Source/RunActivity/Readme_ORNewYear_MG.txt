@@ -1,5 +1,5 @@
 ﻿Open Rails NewYear README - Rev.177.5
-December 14th, 2026
+December 15th, 2026
 
 Please note that the installation and use of Open Rails software, even of its unofficial versions, is governed by the Open Rails End User License Agreement. 
 
@@ -120,6 +120,8 @@ NEW: Fixed https://www.elvastower.com/forums/index.php?/topic/40036-sensitivity-
 NEW: Widened the length of the consist field in the Dispatcher Info HUD to 15 chars
 NEW: Fixed ORNYMG bug of timetable dieselized trains not starting at correct time
 NEW: Fixed ORNYMG Bell and some other animations not working; fixed 2Dcab viewpoints not oriented correctly; Scott's gltf locomotive should now work correctly
+NEW: Fixed Offset and Flipping of static freight animations
+NEW: Fixed bug of languages different from english not working (By AI)
   
 Info about content of the various PR to the Unstable release can be found here
 https://github.com/openrails/openrails/pulls

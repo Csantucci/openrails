@@ -29,4 +29,5 @@
       <LogicalName>Gnu.Getopt.Properties.Resources.resources</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
+  <Import Project="..\GNU.Gettext\CopyTo3rdPartyLibs.targets" />
 </Project>

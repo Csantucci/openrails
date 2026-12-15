@@ -21,4 +21,5 @@
   <ItemGroup>
     <None Remove="Docs\**" />
   </ItemGroup>
+  <Import Project="..\CopyTo3rdPartyLibs.targets" />
 </Project>

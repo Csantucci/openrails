@@ -26,4 +26,5 @@
     <ProjectReference Include="..\..\GNU.Getopt\GNU.Getopt.csproj" />
     <ProjectReference Include="..\GNU.Gettext\GNU.Gettext.csproj" />
   </ItemGroup>
+  <Import Project="..\CopyTo3rdPartyLibs.targets" />
 </Project>
