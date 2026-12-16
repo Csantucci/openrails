@@ -239,7 +239,17 @@ namespace GNU.Gettext.Msgfmt
 				Console.WriteLine("Satellite assembly: {0}", outputPath);
 		}
 
+		// Loaded once per process and shared (MetadataReference is immutable and thread-safe):
+		// matters in batch mode (--update-dir), where many files are compiled in one run.
+		private static readonly Lazy<List<MetadataReference>> References =
+			new Lazy<List<MetadataReference>>(LoadReferences, System.Threading.LazyThreadSafetyMode.ExecutionAndPublication);
+
 		private static List<MetadataReference> GetReferences()
+		{
+			return References.Value;
+		}
+
+		private static List<MetadataReference> LoadReferences()
 		{
 			List<MetadataReference> references = new List<MetadataReference>();
 			// The GNU.Gettext.dll this tool runs with (GettextResourceSet base class)

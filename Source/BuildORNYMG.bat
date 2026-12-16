@@ -7,5 +7,5 @@ REN Runactivity.exe.config "Runactivity32.exe.config"
 cd ..\Source
 dotnet build ORTS.sln -t:Rebuild -p:Configuration=Release -p:Platform="Any CPU"
 cd Locales
-Update-DLL
+Net6-Update-DLL
 IF "%~1"=="" PAUSE
