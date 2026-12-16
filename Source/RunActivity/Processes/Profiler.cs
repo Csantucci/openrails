@@ -21,6 +21,7 @@ using ORTS.Common;
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Threading;
 
 namespace Orts.Processes
@@ -72,16 +73,24 @@ namespace Orts.Processes
             }
             catch { }
 
-#pragma warning disable 618 // Although obsolete GetCurrentThreadId() is required to link to ProcessThread
+            // ProcessThread.Id is the operating system thread ID. AppDomain.GetCurrentThreadId()
+            // returned it on .NET Framework, but on .NET Core / .NET 5+ it returns the managed
+            // thread ID, so no thread matched and CPU usage was always reported as 0%.
+            var osThreadId = (int)NativeMethods.GetCurrentThreadId();
             foreach (ProcessThread thread in Process.GetCurrentProcess().Threads)
             {
-                if (thread.Id == AppDomain.GetCurrentThreadId())
+                if (thread.Id == osThreadId)
                 {
                     ProcessThread = thread;
                     break;
                 }
             }
-#pragma warning restore 618
+        }
+
+        static class NativeMethods
+        {
+            [DllImport("kernel32.dll")]
+            public static extern uint GetCurrentThreadId();
         }
 
         public void Start()
