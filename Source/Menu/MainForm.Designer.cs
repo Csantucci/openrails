@@ -985,6 +985,7 @@ namespace Menu
             this.pbNotificationsSome.Size = new System.Drawing.Size(37, 31);
             this.pbNotificationsSome.TabIndex = 41;
             this.pbNotificationsSome.TabStop = false;
+            this.pbNotificationsSome.Visible = false;
             this.ttNotifications.SetToolTip(this.pbNotificationsSome, "Notifications published by Open Rails");
             this.pbNotificationsSome.Click += new System.EventHandler(this.pbNotificationsSome_Click);
             // 

@@ -434,6 +434,8 @@ namespace ORTS.Settings
         public int[] WindowPosition_TrainForces { get; set; }
         [Default("")]
         public string LastViewNotificationDate { get; set; }
+        [Default("")]
+        public string ViewedNotifications { get; set; } // Comma-separated fingerprints of the notifications already displayed to the user
 
         // Menu-game communication settings:
         [Default(false)]

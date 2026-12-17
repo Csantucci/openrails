@@ -1734,6 +1734,7 @@ namespace Menu
             if (NotificationManager.ArePagesVisible == false)
             {
                 NotificationManager.ArePagesVisible = true; // Set before calling ShowNotifcations()
+                NotificationManager.GoToFirstNewPage();
                 ShowNotificationPages();
             }
             else

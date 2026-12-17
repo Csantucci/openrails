@@ -49,6 +49,11 @@ namespace Menu.Notifications
         public List<string> IncludeIf { get; set; }
         public List<string> IncludeIfNot { get; set; }
         public List<Item> ItemList { get; set; }
+
+        // Hash of the notification as published (before parameter replacement), so that new or modified notifications can be detected.
+        [Newtonsoft.Json.JsonIgnore]
+        public string Fingerprint { get; set; }
+
         internal void ReplaceParameters(Func<string, string> replaceFunc)
         {
             Date = replaceFunc(Date);

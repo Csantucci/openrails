@@ -115,6 +115,8 @@ namespace Menu.Notifications
                 ArePagesVisible = false;
                 CurrentPageIndex = 0;
                 Notifications = GetNotifications();
+                ComputeFingerprints(Notifications.NotificationList); // Before ReplaceParameters(), so local values don't alter the fingerprint
+                LoadViewedFingerprints(Notifications.NotificationList);
                 ParameterDictionary = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
                 // To support testing, add any overriding values to the ParameterDictionary
@@ -130,8 +132,80 @@ namespace Menu.Notifications
             catch (Exception ex)
             {
                 Error = ex;
+                NewPages.Count = 0;
+                NewPages.Viewed = 0;
             }
         }
+
+        #region Viewed tracking
+        // A notification is "new" if its fingerprint (a hash of its published content) has not yet been displayed to the user.
+        // So both newly published and modified notifications raise the alert, whatever their date.
+        private HashSet<string> ViewedFingerprints = new HashSet<string>();
+        private HashSet<string> PublishedFingerprints = new HashSet<string>();
+
+        private void ComputeFingerprints(List<Notification> list)
+        {
+            PublishedFingerprints.Clear();
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                foreach (var n in list)
+                {
+                    var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(n)));
+                    n.Fingerprint = BitConverter.ToString(bytes, 0, 8).Replace("-", "");
+                    PublishedFingerprints.Add(n.Fingerprint);
+                }
+            }
+        }
+
+        private void LoadViewedFingerprints(List<Notification> list)
+        {
+            var saved = Settings.ViewedNotifications ?? "";
+            ViewedFingerprints = new HashSet<string>(saved.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+
+            // Migration from the date-based tracking: notifications dated up to the last view date count as already viewed.
+            if (saved == "" && !string.IsNullOrEmpty(Settings.LastViewNotificationDate))
+            {
+                foreach (var n in list)
+                    if (n.Date != "none" && String.Compare(n.Date, Settings.LastViewNotificationDate) <= 0)
+                        ViewedFingerprints.Add(n.Fingerprint);
+                SaveViewedFingerprints();
+            }
+        }
+
+        private void SaveViewedFingerprints()
+        {
+            // Forget fingerprints of notifications no longer published, so the setting doesn't grow forever.
+            ViewedFingerprints.IntersectWith(PublishedFingerprints);
+            Settings.ViewedNotifications = string.Join(",", ViewedFingerprints);
+            Settings.Save("ViewedNotifications");
+        }
+
+        private bool IsNew(Notification n) => n.Date != "none" && n.Date != " none" && !ViewedFingerprints.Contains(n.Fingerprint);
+
+        private void UpdateNewCount()
+        {
+            NewPages.Count = Notifications?.NotificationList?.Count(IsNew) ?? 0;
+            NewPages.Viewed = 0;
+        }
+
+        private void MarkViewed(Notification n)
+        {
+            if (n.Fingerprint != null && ViewedFingerprints.Add(n.Fingerprint))
+                SaveViewedFingerprints();
+            UpdateNewCount();
+        }
+
+        /// <summary>
+        /// When the notifications are opened, start from the first one not yet viewed (if any).
+        /// </summary>
+        public void GoToFirstNewPage()
+        {
+            var list = Notifications?.NotificationList;
+            if (list == null || Error != null) return;
+            var index = list.FindIndex(IsNew);
+            if (index >= 0) CurrentPageIndex = index;
+        }
+        #endregion
 
         public Notifications GetNotifications()
         {
@@ -201,7 +275,7 @@ namespace Menu.Notifications
                         n.Date = " none"; // UpdateChannel = "none" found; push this to end of the list
                     else
                     {
-                        if (String.Compare(NewPages.LastViewDate, n.Date) == -1) NewPages.Count++;
+                        if (IsNew(n)) NewPages.Count++;
                     }
                     filteredList.Insert(0, n); // Add to head of list to provide a basic pre-sort.
                 }
@@ -233,6 +307,7 @@ namespace Menu.Notifications
                 var list = Notifications.NotificationList;
                 var n = list[CurrentPageIndex];
                 LogNotification(n);
+                MarkViewed(n); // This notification is now displayed, so it no longer counts as new
 
                 Page.NDetailList.Add(new NTitleControl(Panel, CurrentPageIndex + 1, list.Count, n.Date, n.Title));
 
@@ -638,13 +713,7 @@ namespace Menu.Notifications
 
         public void ChangePage(int step)
         {
-            CurrentPageIndex += step;
-            if (step > 0
-                && CurrentPageIndex > NewPages.Viewed  // and this is a new unviewed page
-                && CurrentPageIndex <= NewPages.Count) // and there are still new unviewed pages to be viewed
-            {
-                NewPages.Viewed++;
-            }
+            CurrentPageIndex += step; // The displayed page is marked as viewed in PopulatePage()
             MainForm.ShowNotificationPages();
         }
 
