@@ -150,6 +150,8 @@ namespace Orts.Common
         ReverserToNeutral,
         SanderOff,
         SanderOn,
+        SandingOff,
+        SandingOn,
         SemaphoreArm,
         ServiceRetentionButtonOff,
         ServiceRetentionButtonOn,
@@ -254,15 +256,6 @@ namespace Orts.Common
         BoilerBlowdownOn,
         BoilerBlowdownOff,
 
-        CylinderExhaust1ValveOpen,
-        CylinderExhaust1ValveClose,
-        CylinderExhaust2ValveOpen,
-        CylinderExhaust2ValveClose,
-        CylinderExhaust3ValveOpen,
-        CylinderExhaust3ValveClose,
-        CylinderExhaust4ValveOpen,
-        CylinderExhaust4ValveClose,
-
         WaterScoopRaiseLower,
         WaterScoopBroken,
 
@@ -345,8 +338,8 @@ namespace Orts.Common
                         // Event 1 is unused in MSTS.
                         case 2: return Event.DynamicBrakeIncrease;
                         case 3: return Event.DynamicBrakeOff;
-                        case 4: return Event.SanderOn;
-                        case 5: return Event.SanderOff;
+                        case 4: return Event.SandingOn;
+                        case 5: return Event.SandingOff;
                         case 6: return Event.WiperOn;
                         case 7: return Event.WiperOff;
                         case 8: return Event.HornOn;
@@ -595,16 +588,6 @@ namespace Orts.Common
                         case 263: return Event.WindowsOpen;
 
                         case 270: return Event.RequestStopAnnounce;
-
-                        // Steam Locomotive Exhaust valves
-                        case 280: return Event.CylinderExhaust1ValveOpen;
-                        case 281: return Event.CylinderExhaust1ValveClose;
-                        case 282: return Event.CylinderExhaust2ValveOpen;
-                        case 283: return Event.CylinderExhaust2ValveClose;
-                        case 284: return Event.CylinderExhaust3ValveOpen;
-                        case 285: return Event.CylinderExhaust3ValveClose;
-                        case 286: return Event.CylinderExhaust4ValveOpen;
-                        case 287: return Event.CylinderExhaust4ValveClose;
 
                         // Cruise Control
                         case 298: return Event.LeverFromZero;

@@ -19,6 +19,7 @@ using GNU.Gettext;
 using Microsoft.Xna.Framework;
 using Orts.Common;
 using Orts.Common.Scripting;
+using Orts.Content;
 using Orts.Formats.Msts;
 using Orts.Formats.OR;
 using Orts.MultiPlayer;
@@ -38,6 +39,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using static ORTS.Settings.ContentRouteSettings;
+using static Orts.Simulation.RollingStocks.SubSystems.PowerTransmissions.Axles;
 using Event = Orts.Common.Event;
 
 namespace Orts.Simulation
@@ -823,6 +825,14 @@ namespace Orts.Simulation
             EOTEmergencyBrakeCommand.Receiver = (MSTSLocomotive)PlayerLocomotive;
             ToggleEOTEmergencyBrakeCommand.Receiver = (MSTSLocomotive)PlayerLocomotive;
             EOTMountCommand.Receiver = (MSTSLocomotive)PlayerLocomotive;
+
+            // Wagon Commands, Receiver is the train so that the command log can use the car position (index)
+            WagonHandbrakeCommand.Receiver = PlayerLocomotive.Train;
+            WagonBrakeHoseConnectCommand.Receiver = PlayerLocomotive.Train;
+            WagonBrakeHoseRearConnectCommand.Receiver = PlayerLocomotive.Train;
+            ToggleAngleCockACommand.Receiver = PlayerLocomotive.Train;
+            ToggleAngleCockBCommand.Receiver = PlayerLocomotive.Train;
+            ToggleBleedOffValveCommand.Receiver = PlayerLocomotive.Train;
         }
 
         public void SetWagonCommandReceivers(MSTSWagon wag)
@@ -881,7 +891,7 @@ namespace Orts.Simulation
         /// Executes in the UpdaterProcess thread.
         /// </summary>
         [CallOnThread("Updater")]
-        public void Update(float elapsedClockSeconds)
+        public void Update(float elapsedClockSeconds, float updateDurationSeconds)
         {
             if (ExtendedPerformanceDump)
             {
@@ -905,6 +915,9 @@ namespace Orts.Simulation
 
             // Must be done before trains so that during turntable rotation train follows it
             if (ActiveMovingTable != null) ActiveMovingTable.Update();
+
+            // Update precision of advanced adhesion system before updating trains
+            AdhesionPrecision.UpdateAxlePrecision(elapsedClockSeconds, updateDurationSeconds, GameTime);
 
             // Represent conditions at the specified clock time.
             List<Train> movingTrains = new List<Train>();
@@ -1400,7 +1413,7 @@ namespace Orts.Simulation
             // place rear of train on starting location of aiPath.
             train.RearTDBTraveller = new Traveller(TSectionDat, TDB.TrackDB.TrackNodes, aiPath);
 
-            ConsistFile conFile = new ConsistFile(conFileName);
+            ConsistFile conFile = ConsistGenerator.IsConsistRecognized(conFileName) ? new ConsistFile(ConsistGenerator.GetConsist(conFileName), conFileName) : new ConsistFile(conFileName);
             CurveDurability = conFile.Train.TrainCfg.Durability;   // Finds curve durability of consist based upon the value in consist file
             train.TcsParametersFileName = conFile.Train.TrainCfg.TcsParametersFileName;
 
@@ -1417,7 +1430,7 @@ namespace Orts.Simulation
                     wagonFilePath = wagonFolder + @"\" + wagon.Name + ".eot";
                 }
 
-                if (!File.Exists(wagonFilePath))
+                if (!File.Exists(wagonFilePath) && !ConsistGenerator.IsWagonRecognized(wagonFilePath))
                 {
                     // First wagon is the player's loco and required, so issue a fatal error message
                     if (wagon == conFile.Train.TrainCfg.WagonList[0])

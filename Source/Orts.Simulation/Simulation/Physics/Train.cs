@@ -157,9 +157,9 @@ namespace Orts.Simulation.Physics
         public bool WagonsAttached = false;    // Wagons are attached to train
         public float LeadPipePressurePSI;       // Keeps record of Lead locomootive brake pipe pressure
 
-        public bool IsWheelSlipWarninq;
+        public bool IsWheelSlipWarning;
         public bool IsWheelSlip;
-        public bool HuDIsWheelSlipWarninq;
+        public bool HuDIsWheelSlipWarning;
         public bool HuDIsWheelSlip;
         public bool IsBrakeSkid;
 
@@ -2184,7 +2184,7 @@ namespace Orts.Simulation.Physics
 
                 if (car.HuDIsWheelSlip)
                     hudwhlslp = true;
-                if (car.HuDIsWheelSlipWarninq)
+                if (car.HuDIsWheelSlipWarning)
                     hudwhlslpwrn = true;
 
                 if (car.BrakeSkid)
@@ -2218,10 +2218,10 @@ namespace Orts.Simulation.Physics
             MassKg = massKg;
 
             IsWheelSlip = whlslp;
-            IsWheelSlipWarninq = whlslpwrn;
+            IsWheelSlipWarning = whlslpwrn;
 
             HuDIsWheelSlip = hudwhlslp;
-            HuDIsWheelSlipWarninq = hudwhlslpwrn;
+            HuDIsWheelSlipWarning = hudwhlslpwrn;
 
             IsBrakeSkid = whlskd;
 
@@ -2744,6 +2744,42 @@ namespace Orts.Simulation.Physics
 
                         car.CarInsideTempC = J.ToKJ(car.CarHeatCurrentCompartmentHeatJ) / (SpecificHeatCapacityAirKJpKgK * DensityAirKgpM3 * car.CarHeatVolumeM3) + car.CarOutsideTempC;
                     }
+                }
+            }
+        }
+
+        protected enum Wheelslip
+        {
+            None,
+            Warning,
+            Occurring
+        };
+        protected Wheelslip WheelslipState = Wheelslip.None;
+
+        public void ConfirmWheelslip()
+        {
+            if (HuDIsWheelSlip)
+            {
+                if (WheelslipState != Wheelslip.Occurring)
+                {
+                    WheelslipState = Wheelslip.Occurring;
+                    Simulator.Confirmer.Warning(CabControl.Wheelslip, CabSetting.On);
+                }
+            }
+            else if (HuDIsWheelSlipWarning)
+            {
+                if (WheelslipState != Wheelslip.Warning)
+                {
+                    WheelslipState = Wheelslip.Warning;
+                    Simulator.Confirmer.Confirm(CabControl.Wheelslip, CabSetting.Warn1);
+                }
+            }
+            else
+            {
+                if (WheelslipState != Wheelslip.None)
+                {
+                    WheelslipState = Wheelslip.None;
+                    Simulator.Confirmer.Confirm(CabControl.Wheelslip, CabSetting.Off);
                 }
             }
         }
@@ -9047,6 +9083,15 @@ namespace Orts.Simulation.Physics
 
             if (reqSwitch != null)
             {
+                if (MPManager.IsClient())
+                {
+                    TrackNode thisNode = Simulator.Signals.trackDB.TrackNodes[reqSwitch.OriginalIndex];
+                    // Aider selects and throws the switch, but need to confirm by the dispatcher
+                    MPManager.Notify(new MSGSwitch(MPManager.GetUserName(),
+                        thisNode.UiD.WorldTileX, thisNode.UiD.WorldTileZ, thisNode.UiD.WorldId, reqSwitch.JunctionLastRoute == 0 ? 1 : 0, true).ToString());
+                    Simulator.Confirmer.Information(Simulator.Catalog.GetString("Switching Request Sent to the Server"));
+                    return true;
+                }
                 // check if switch is clear
                 if (!reqSwitch.CircuitState.HasTrainsOccupying() && reqSwitch.CircuitState.TrainReserved == null && reqSwitch.CircuitState.SignalReserved < 0)
                 {
@@ -10225,6 +10270,15 @@ namespace Orts.Simulation.Physics
 
             if (reqSwitch != null)
             {
+                if (MPManager.IsClient())
+                {
+                    TrackNode thisNode = Simulator.Signals.trackDB.TrackNodes[reqSwitch.OriginalIndex];
+                    // Aider selects and throws the switch, but need to confirm by the dispatcher
+                    MPManager.Notify(new MSGSwitch(MPManager.GetUserName(),
+                        thisNode.UiD.WorldTileX, thisNode.UiD.WorldTileZ, thisNode.UiD.WorldId, reqSwitch.JunctionLastRoute == 0 ? 1 : 0, true).ToString());
+                    Simulator.Confirmer.Information(Simulator.Catalog.GetString("Switching Request Sent to the Server"));
+                    return true;
+                }
                 // check if switch is clear
                 if (!reqSwitch.CircuitState.HasTrainsOccupying() && reqSwitch.CircuitState.TrainReserved == null && reqSwitch.CircuitState.SignalReserved < 0)
                 {
@@ -14279,7 +14333,7 @@ namespace Orts.Simulation.Physics
 
             int iColumn = 0;
 
-            string[] statusString = new string[13];
+            string[] statusString = new string[14];
 
             //  0, "Train"
             statusString[iColumn] = Number.ToString();
@@ -14603,18 +14657,19 @@ namespace Orts.Simulation.Physics
             iColumn++;
             //  10, "Consist"
             statusString[iColumn] = "PLAYER";
-            if (!Simulator.TimetableMode && this != Simulator.OriginalPlayerTrain) statusString[iColumn] = Name.Substring(0, Math.Min(Name.Length, 7));
+            if (!Simulator.TimetableMode && this != Simulator.OriginalPlayerTrain) statusString[iColumn] = Name.Substring(0, Math.Min(Name.Length, 15));
             if (TrainType == TRAINTYPE.REMOTE)
             {
                 var trainName = "";
                 if (LeadLocomotive != null) trainName = GetTrainName(LeadLocomotive.CarID);
                 else if (Cars != null && Cars.Count > 0) trainName = GetTrainName(Cars[0].CarID);
                 else trainName = "REMOTE";
-                statusString[iColumn] = trainName.Substring(0, Math.Min(trainName.Length, 7));
+                statusString[iColumn] = trainName.Substring(0, Math.Min(trainName.Length, 20));
             }
 
             iColumn++;
-            //  11, "Path"
+            iColumn++;      //Empty to allow for double tab space for consist name
+            //  12, "Path"
             string circuitString = String.Empty;
 
             if ((ControlMode != TRAIN_CONTROL.MANUAL && ControlMode != TRAIN_CONTROL.EXPLORER) || ValidRoute[1] == null)
@@ -17081,6 +17136,38 @@ namespace Orts.Simulation.Physics
                 locoUnpowered = true;
             }
             return locoUnpowered;
+        }
+
+        /// <summary>
+        /// Get the position (index) of the train car, using object reference equality.
+        /// Returns a valid index. When the car reference is not found in the list,
+        /// returns the index of the first car (0), or if defaultToEnd is true, the last car (Count - 1).
+        /// </summary>
+        public int GetCarPosition(TrainCar car, bool defaultToEnd = false)
+        {
+            int carIdx = Cars.IndexOf(car);
+            if (carIdx < 0)
+            {
+                carIdx = defaultToEnd ? Cars.Count - 1 : 0;
+                Debug.WriteLine($"Warning: car {car.CarID} not found in train {Name}; using index {carIdx}");
+            }
+            return carIdx;
+        }
+
+        /// <summary>
+        /// Get the position (index) of the train car using the car-id.
+        /// Returns a valid index. When the car-id is not found, returns the first car (0),
+        /// or if defaultToEnd is true, the last car (Count - 1).
+        /// </summary>
+        public int GetCarPositionByCarID( string carID, bool defaultToEnd = false)
+        {
+            int carIdx = Cars.FindIndex(x => x.CarID == carID);
+            if (carIdx < 0)
+            {
+                Debug.WriteLine($"Warning: car {carID} not found in train {Name}");
+                carIdx = defaultToEnd ? Cars.Count - 1 : 0;
+            }
+            return carIdx;
         }
 
         //================================================================================================//

@@ -131,7 +131,6 @@ namespace Orts.Simulation.Timetables
         public int OrgAINumber = -1;                        // Original AI number of formed player train
         public bool SetStop = false;                        // Indicates train must copy station stop from formed train
         public bool FormsAtStation = false;                 // Indicates train must form into next service at last station, route must be curtailed to that stop
-        public bool leadLocoAntiSlip = false;               // Anti slip indication for original leading engine
         public PowerActionType PowerOffOnFormed = PowerActionType.On;     //indicates required power state on forms
         public int FormedPowerOffDelay = 0;                               //power off delay on formed
         public bool HasDirectionalPantographs = false;                    //train has engines or wagons with directional pantographs
@@ -3020,6 +3019,12 @@ namespace Orts.Simulation.Timetables
                 if (ActivateTime > (24 * 3600) && ActivateTime < presentTime) reqActivate = true;
             }
 
+            bool maystart = true;
+            if (TriggeredActivationRequired)
+            {
+                maystart = false;
+            }
+
             // Check if anything needs to attach or transfer
             if (reqActivate)
             {
@@ -3029,6 +3034,7 @@ namespace Orts.Simulation.Timetables
                     if (needAttachList.Count > 0)
                     {
                         reqActivate = false;
+                        maystart = false;
                     }
                 }
 
@@ -3037,6 +3043,7 @@ namespace Orts.Simulation.Timetables
                     if (NeedTrainTransfer.ContainsKey(occSection.Index))
                     {
                         reqActivate = false;
+                        maystart = false;
                         break;
                     }
                 }
@@ -3095,7 +3102,16 @@ namespace Orts.Simulation.Timetables
                     File.AppendAllText(@"C:\temp\checktrain.txt", "--------\n");
                 }
 
-                // intended player train
+                foreach (var car in Cars)
+                {
+                    if (car is MSTSLocomotive)
+                    {
+                        MSTSLocomotive loco = car as MSTSLocomotive;
+                        loco.SetPower(true);
+                    }
+                }
+                PowerState = true;
+
                 if (TrainType == TRAINTYPE.INTENDED_PLAYER)
                 {
                     if (CheckTrain)
@@ -3104,57 +3120,49 @@ namespace Orts.Simulation.Timetables
                     }
 
                     TrainType = TRAINTYPE.PLAYER;
-                    PostInit(true);
                     RedefinePlayerTrainTriggers();
                 }
-                // AI train
-                else if (TrainType != TRAINTYPE.PLAYER)
-                {
-                    bool allEnginesOn = true;
-                    bool reqStart = false;
 
+                PostInit(true);
+
+                if (TrainType == TRAINTYPE.PLAYER)
+                {
+                    SetupStationStopHandling();
+                }
+
+                return;
+            }
+
+            // Switch off power for all engines until 20 secs before start
+            if (ActivateTime.HasValue && TrainHasPower() && maystart)
+            {
+                if (PowerState && ActivateTime.Value < (presentTime - 20))
+                {
                     foreach (var car in Cars)
                     {
                         if (car is MSTSLocomotive)
                         {
                             MSTSLocomotive loco = car as MSTSLocomotive;
-                            if (loco.HasRequiredEngineState(false)) // engine is stopped
-                            {
-                                allEnginesOn = false;
-                                reqStart = true;
-                            }
-                            else if (!loco.HasRequiredEngineState(true)) // engine not yet running
-                            {
-                                allEnginesOn = false;
-                                loco.UpdateEngineState(elapsedClockSeconds);
-                            }
+                            loco.SetPower(false);
                         }
                     }
-
-                    if (CheckTrain)
-                    {
-                        File.AppendAllText(@"C:\temp\checktrain.txt", "Train " + Number.ToString() + " : start required : " + reqStart + " ; engines on : " + allEnginesOn + "\n");
-                    }
-
-                    if (reqStart)
-                    {
-                        TrainPowerChange(PowerActionType.On, Simulator.PreUpdate);
-                    }
-
-                    if (allEnginesOn)
-                    {
-                        PowerState = true;
-                        PostInit(true);
-                    }
+                    PowerState = false;
                 }
-                // player train
-                else
+                else if (!PowerState) // Switch power on 20 secs before start
                 {
-                    PostInit(true);
-                    SetupStationStopHandling();
+                    foreach (var car in Cars)
+                    {
+                        if (car is MSTSLocomotive)
+                        {
+                            MSTSLocomotive loco = car as MSTSLocomotive;
+                            loco.SetPower(true);
+                        }
+                    }
+                    PowerState = true;
                 }
             }
         }
+
 
         //================================================================================================//
         /// <summary>
@@ -6785,7 +6793,6 @@ namespace Orts.Simulation.Timetables
                 {
                     MSTSLocomotive loco = tcar as MSTSLocomotive;
                     loco.SetPower(true);
-                    loco.AntiSlip = leadLocoAntiSlip;
                 }
             }
 
@@ -9966,17 +9973,6 @@ namespace Orts.Simulation.Timetables
                         {
                             throw new InvalidDataException("Can't find player locomotive in " + formedTrain.Name);
                         }
-                        else
-                        {
-                            foreach (TrainCar car in formedTrain.Cars)
-                            {
-                                if (car.WagonType == TrainCar.WagonTypes.Engine)
-                                {
-                                    MSTSLocomotive loco = car as MSTSLocomotive;
-                                    loco.AntiSlip = formedTrain.leadLocoAntiSlip;
-                                }
-                            }
-                        }
                     }
                     else
                     {
@@ -10649,7 +10645,7 @@ namespace Orts.Simulation.Timetables
                 }
             }
 
-            string nameString = Name.Substring(0, Math.Min(Name.Length, 6));
+            string nameString = Name.Substring(0, Math.Min(Name.Length, 20));
 
             string actString = "";
 
@@ -12758,14 +12754,6 @@ namespace Orts.Simulation.Timetables
                     attachTrain.Simulator.OnPlayerTrainChanged(this, attachTrain);
                     attachTrain.Simulator.PlayerLocomotive.Train = attachTrain;
                 }
-                foreach (TrainCar car in attachTrain.Cars)
-                {
-                    if (car.WagonType == TrainCar.WagonTypes.Engine)
-                    {
-                        MSTSLocomotive loco = car as MSTSLocomotive;
-                        loco.AntiSlip = attachTrain.leadLocoAntiSlip;
-                    }
-                }
             }
             if (!attachTrain.Autopilot)
                 attachTrain.Autopilot = Autopilot;
@@ -13794,7 +13782,6 @@ namespace Orts.Simulation.Timetables
                 {
                     var loco = car as MSTSLocomotive;
                     loco.LocomotiveAxles.InitializeMoving();
-                    loco.AntiSlip = false; // <CSComment> TODO Temporary patch until AntiSlip is re-implemented
                 }
                 if (car == Simulator.PlayerLocomotive) { leadLocomotiveIndex = j; }
                 j++;

@@ -66,6 +66,8 @@ namespace Orts.Viewer3D
         Vector3 frustumLeft;
         Vector3 frustumRight;
 
+        public float Exposure { get; protected set; } = 1.0f;
+
         // This sucks. It's really not camera-related at all.
         public static Matrix XNASkyProjection;
 
@@ -205,6 +207,30 @@ namespace Orts.Viewer3D
             frustumRight.Y = xnaView.M21 * frustumRightProjected.X + xnaView.M23 * frustumRightProjected.Z;
             frustumRight.Z = xnaView.M31 * frustumRightProjected.X + xnaView.M33 * frustumRightProjected.Z;
             frustumRight.Normalize();
+
+            UpdateExposure(frame.SolarDirection, elapsedTime);
+        }
+
+        public void UpdateExposure(Vector3 solarDirection, ElapsedTime elapsedTime)
+        {
+            const float maxDayExposure = 0.8f;
+            const float nightExposure = 2.5f;
+            const float overcastMultiplier = 0.7f;
+            const float adaptationSpeed = 2.0f;
+
+            // By Sun height
+            float sunHeight = MathHelper.Clamp(solarDirection.Y, -1f, 1f);
+            float dayNightLerp = MathHelper.Clamp((-sunHeight + 1f) / 2f, 0f, 1f);
+            float baseExposure = MathHelper.Lerp(maxDayExposure, nightExposure, dayNightLerp);
+
+            // By weather
+            float weatherMultiplier = MathHelper.Lerp(1.0f, overcastMultiplier, Viewer.Simulator.Weather.OverallDimmingFactor);
+            weatherMultiplier = Math.Max(weatherMultiplier, 0.5f);
+
+            float targetExposure = baseExposure / weatherMultiplier;
+
+            float dt = elapsedTime.RealSeconds;
+            Exposure = MathHelper.Lerp(Exposure, targetExposure, dt * adaptationSpeed);
         }
 
         // Cull for fov
@@ -235,6 +261,30 @@ namespace Orts.Viewer3D
             var distanceSquared = mstsObjectCenter.X * mstsObjectCenter.X + mstsObjectCenter.Z * mstsObjectCenter.Z;
 
             return distanceSquared < (objectRadius + objectViewingDistance) * (objectRadius + objectViewingDistance);
+        }
+
+        // Cull for screen coverage
+        public bool BiggerThan(Matrix worldTileTranslation, Vector4[] boundingBoxNodes, float objectMinimumScreenCoverage)
+        {
+            // Following the Unity standard we check only the object's heigth as the culling prerequisite.
+            // The screen projection gives the height in the -1..1 range, so we compare that with the double of the 0..1 screen coverage.
+            objectMinimumScreenCoverage *= 2;
+
+            var wvp = worldTileTranslation * XnaView * XnaProjection;
+
+            var minY = float.MaxValue;
+            var maxY = float.MinValue;
+            for (var i = 0; i < boundingBoxNodes.Length; i++)
+            {
+                var screenPosition = Vector4.Transform(boundingBoxNodes[i], wvp);
+                // Coordinates need to be divided by w at perspective projections:
+                var y = screenPosition.Y / screenPosition.W;
+                minY = Math.Min(minY, y);
+                maxY = Math.Max(maxY, y);
+                if (maxY - minY > objectMinimumScreenCoverage)
+                    return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -841,8 +891,7 @@ namespace Orts.Viewer3D
 
         protected override void OnActivate(bool sameCamera, bool cameraFollowCutCar = false)
         {
-//            if (attachedCar == null || attachedCar.Train != Viewer.SelectedTrain)
-            if (attachedCar == null || attachedCar.Train != Viewer.SelectedTrain && !cameraFollowCutCar)
+            if (attachedCar == null || (attachedCar.Train != Viewer.SelectedTrain || !Viewer.SelectedTrain.Cars.Contains(attachedCar)) && !cameraFollowCutCar)
             {
                 if (Viewer.SelectedTrain.MUDirection != Direction.Reverse)
                     SetCameraCar(GetCameraCars().First());
@@ -946,34 +995,6 @@ namespace Orts.Viewer3D
             var lookAtPosition = Vector3.UnitZ;
             lookAtPosition = Vector3.Transform(lookAtPosition, Matrix.CreateRotationX(RotationXRadians));
             lookAtPosition = Vector3.Transform(lookAtPosition, Matrix.CreateRotationY(RotationYRadians + (flipped ? MathHelper.Pi : 0)));
-
-            // Consider that the train car shape might introduce some transformation
-            Matrix carTransform = Matrix.Identity;
-            int shapeIndex = 0;
-            // Account for settings specific to viewpoints (head out, 2D cab, and 3D interior cameras)
-            if (this is InsideThreeDimCamera cam3D)
-            {
-                if (cam3D is PassengerCamera)
-                    shapeIndex = attachedCar.PassengerViewpoints[cam3D.ActViewPoint].ShapeIndex;
-                else if (cam3D is ThreeDimCabCamera)
-                    shapeIndex = attachedCar.CabViewpoints[cam3D.ActViewPoint].ShapeIndex;
-            }
-            else if (this is HeadOutCamera camHead)
-            {
-                shapeIndex = attachedCar.HeadOutViewpoints[camHead.CurrentViewpointIndex].ShapeIndex;
-            }
-            else if (this is CabCamera camCab)
-            {
-                // Need to consider that front and rear cab may not be the same
-                shapeIndex = (attachedCar as MSTSLocomotive).CabViewList[(attachedCar as MSTSLocomotive).UsingRearCab ? (int)CabViewType.Rear :
-                    (int)CabViewType.Front].ViewPointList[camCab.SideLocation].ShapeIndex;
-            }
-            if ((attachedCarViewer as MSTSWagonViewer)?.TrainCarShape.ResultMatrices != null)
-            {
-                shapeIndex = MathHelper.Clamp(shapeIndex, 0, (attachedCarViewer as MSTSWagonViewer).TrainCarShape.ResultMatrices.Length);
-                carTransform = (attachedCarViewer as MSTSWagonViewer).TrainCarShape.ResultMatrices[shapeIndex];
-            }
-
             if (flipped)
             {
                 lookAtPosition.X -= attachedLocation.X;
@@ -987,27 +1008,86 @@ namespace Orts.Viewer3D
                 lookAtPosition.Z += attachedLocation.Z;
             }
             lookAtPosition.Z *= -1;
-            lookAtPosition = Vector3.Transform(lookAtPosition, Viewer.Camera is TrackingCamera ? LookedAtPosition.XNAMatrix :
-                carTransform * attachedCar.WorldPosition.XNAMatrix);
+            lookAtPosition = Vector3.Transform(lookAtPosition, Viewer.Camera is TrackingCamera ? LookedAtPosition.XNAMatrix : attachedCar.WorldPosition.XNAMatrix);
             // Don't forget to rotate the up vector so the camera rotates with us.
             Vector3 up;
             if (Viewer.Camera is TrackingCamera)
                 up = Vector3.Up;
             else
             {
-                var upRotation = carTransform * attachedCar.WorldPosition.XNAMatrix;
+                var upRotation = attachedCar.WorldPosition.XNAMatrix;
                 upRotation.Translation = Vector3.Zero;
                 up = Vector3.Transform(Vector3.Up, upRotation);
             }
             return Matrix.CreateLookAt(XnaLocation(cameraLocation), lookAtPosition, up);
         }
+        /*        {
+                    var flipped = IsCameraFlipped();
+                    var lookAtPosition = Vector3.UnitZ;
+                    lookAtPosition = Vector3.Transform(lookAtPosition, Matrix.CreateRotationX(RotationXRadians));
+                    lookAtPosition = Vector3.Transform(lookAtPosition, Matrix.CreateRotationY(RotationYRadians + (flipped ? MathHelper.Pi : 0)));
+
+                    // Consider that the train car shape might introduce some transformation
+                    Matrix carTransform = Matrix.Identity;
+                    int shapeIndex = 0;
+                    // Account for settings specific to viewpoints (head out, 2D cab, and 3D interior cameras)
+                    if (this is InsideThreeDimCamera cam3D)
+                    {
+                        if (cam3D is PassengerCamera)
+                            shapeIndex = attachedCar.PassengerViewpoints[cam3D.ActViewPoint].ShapeIndex;
+                        else if (cam3D is ThreeDimCabCamera)
+                            shapeIndex = attachedCar.CabViewpoints[cam3D.ActViewPoint].ShapeIndex;
+                    }
+                    else if (this is HeadOutCamera camHead)
+                    {
+                        shapeIndex = attachedCar.HeadOutViewpoints[camHead.CurrentViewpointIndex].ShapeIndex;
+                    }
+                    else if (this is CabCamera camCab)
+                    {
+                        // Need to consider that front and rear cab may not be the same
+                        shapeIndex = (attachedCar as MSTSLocomotive).CabViewList[(attachedCar as MSTSLocomotive).UsingRearCab ? (int)CabViewType.Rear :
+                            (int)CabViewType.Front].ViewPointList[camCab.SideLocation].ShapeIndex;
+                    }
+                    if ((attachedCarViewer as MSTSWagonViewer)?.TrainCarShape.ResultMatrices != null)
+                    {
+                        shapeIndex = MathHelper.Clamp(shapeIndex, 0, (attachedCarViewer as MSTSWagonViewer).TrainCarShape.ResultMatrices.Length);
+                        carTransform = (attachedCarViewer as MSTSWagonViewer).TrainCarShape.ResultMatrices[shapeIndex];
+                    }
+
+                    if (flipped)
+                    {
+                        lookAtPosition.X -= attachedLocation.X;
+                        lookAtPosition.Y += attachedLocation.Y;
+                        lookAtPosition.Z -= attachedLocation.Z;
+                    }
+                    else
+                    {
+                        lookAtPosition.X += attachedLocation.X;
+                        lookAtPosition.Y += attachedLocation.Y;
+                        lookAtPosition.Z += attachedLocation.Z;
+                    }
+                    lookAtPosition.Z *= -1;
+                    lookAtPosition = Vector3.Transform(lookAtPosition, Viewer.Camera is TrackingCamera ? LookedAtPosition.XNAMatrix :
+                        carTransform * attachedCar.WorldPosition.XNAMatrix);
+                    // Don't forget to rotate the up vector so the camera rotates with us.
+                    Vector3 up;
+                    if (Viewer.Camera is TrackingCamera)
+                        up = Vector3.Up;
+                    else
+                    {
+                        var upRotation = carTransform * attachedCar.WorldPosition.XNAMatrix;
+                        upRotation.Translation = Vector3.Zero;
+                        up = Vector3.Transform(Vector3.Up, upRotation);
+                    }
+                    return Matrix.CreateLookAt(XnaLocation(cameraLocation), lookAtPosition, up);
+                }*/
 
         public override void Update(ElapsedTime elapsedTime)
         {
             if (attachedCar != null)
             {
                 // Consider that the train car shape might introduce some transformation
-                Matrix carTransform = Matrix.Identity;
+        /*        Matrix carTransform = Matrix.Identity;
                 int shapeIndex = 0;
                 // Account for settings specific to viewpoints (head out, 2D cab, and 3D interior cameras)
                 if (this is InsideThreeDimCamera cam3D)
@@ -1032,7 +1112,7 @@ namespace Orts.Viewer3D
                     shapeIndex = MathHelper.Clamp(shapeIndex, 0, (attachedCarViewer as MSTSWagonViewer).TrainCarShape.ResultMatrices.Length);
                     carTransform = (attachedCarViewer as MSTSWagonViewer).TrainCarShape.ResultMatrices[shapeIndex];
                 }
-
+*/
                 cameraLocation.TileX = attachedCar.WorldPosition.TileX;
                 cameraLocation.TileZ = attachedCar.WorldPosition.TileZ;
 
@@ -1049,7 +1129,8 @@ namespace Orts.Viewer3D
                     cameraLocation.Location.Z = attachedLocation.Z;
                 }
                 cameraLocation.Location.Z *= -1;
-                cameraLocation.Location = Vector3.Transform(cameraLocation.Location, carTransform * attachedCar.WorldPosition.XNAMatrix);
+                cameraLocation.Location = Vector3.Transform(cameraLocation.Location, attachedCar.WorldPosition.XNAMatrix);
+                //               cameraLocation.Location = Vector3.Transform(cameraLocation.Location, carTransform * attachedCar.WorldPosition.XNAMatrix);
                 cameraLocation.Location.Z *= -1;
             }
             UpdateRotation(elapsedTime);
@@ -1086,10 +1167,8 @@ namespace Orts.Viewer3D
         public int oldCarPosition;
         public bool IsCameraFront;
         public bool IsVisibleTrainCarViewerOrWebpage;
-        public bool IsVisibleTrainCarWebPage;
         public bool IsDownCameraOutsideFront;
         public bool IsDownCameraOutsideRear;
-        public UserCommand? CameraCommand;
         private static UserCommand? GetPressedKey(params UserCommand[] keysToTest) => keysToTest
             .Where((UserCommand key) => UserInput.IsDown(key))
             .FirstOrDefault();
@@ -1168,6 +1247,19 @@ namespace Orts.Viewer3D
         {
             BrowseMode = BrowseForwards = BrowseBackwards = false;
             var trainCars = GetCameraCars();
+
+            // temporary fix for stale outside camera position
+            if (Viewer.CameraOutsideFrontPosition >= trainCars.Count)
+            {
+                Debug.WriteLine($"Warning: CameraOutsideFrontPosition {Viewer.CameraOutsideFrontPosition} is out of range 0..{trainCars.Count}");
+                Viewer.CameraOutsideFrontPosition = 0;
+            }
+            if (Viewer.CameraOutsideRearPosition >= trainCars.Count)
+            {
+                Debug.WriteLine($"Warning: CameraOutsideRearPosition {Viewer.CameraOutsideRearPosition} is out of range 0..{trainCars.Count}");
+                Viewer.CameraOutsideRearPosition = trainCars.Count - 1;
+            }
+
             var TrainCarViewer = Viewer.TrainCarOperationsViewerWindow;
             var carPosition = !(TrainCarViewer.CarPosition < trainCars.Count()) ? TrainCarViewer.CarPosition - 1 : TrainCarViewer.CarPosition;
             var isDownCameraOutsideFront = UserInput.IsDown(UserCommand.CameraOutsideFront);
@@ -1228,7 +1320,8 @@ namespace Orts.Viewer3D
                 Viewer.IsCameraPositionUpdated = Viewer.CameraFrontUpdated && Viewer.CameraRearUpdated;
             }
 
-            if (attachedCar == null || ((attachedCar.Train != Viewer.SelectedTrain  || carPosition != oldCarPosition) && !cameraFollowCutCar))
+            if (attachedCar == null || attachedCar.Train != Viewer.SelectedTrain || (!Viewer.SelectedTrain.Cars.Contains(attachedCar) ||
+                carPosition != oldCarPosition) && !cameraFollowCutCar)
             {
                 if (Front)
                 {
@@ -1282,14 +1375,14 @@ namespace Orts.Viewer3D
 
         public void CameraOutsidePosition()
         {
-            if (!IsVisibleTrainCarViewerOrWebpage)
+            if (!IsVisibleTrainCarViewerOrWebpage && attachedCar != null)
             {
-                var attachedCarIdPos = attachedCar.Train.Cars.TakeWhile(x => x.CarID != attachedCar.CarID).Count();
+                var attachedCarIdPos = attachedCar.Train.GetCarPositionByCarID(attachedCar.CarID, !Front);
                 if (Front)
                 {
                     Viewer.CameraOutsideFrontPosition = attachedCarIdPos;
                 }
-                else if (!Front)
+                else
                 {
                     Viewer.CameraOutsideRearPosition = attachedCarIdPos;
                 }
@@ -2151,6 +2244,134 @@ namespace Orts.Viewer3D
             if (ActViewPoint >= car.CabViewpoints.Count) ActViewPoint = 0;
             SetCameraCar(car);
         }
+
+        protected override void OnActivate(bool sameCamera, bool cameraFollowCutCar = false)
+        {
+            // Restart head motion, as its history is stale after another camera was in use.
+            HeadMotionCar = null;
+            HeadOffsetM = Vector3.Zero;
+            base.OnActivate(sameCamera);
+        }
+
+        #region Head motion
+        // The driver's head is modelled as a damped spring which lags behind the cab under acceleration.
+        // Damping ratios per axis (lateral, vertical, longitudinal) come from ORTS3DCabDamping in the .eng file.
+        const float HeadMotionFrequencyHz = 1.0f;
+        const float HeadMotionMaxOffsetM = 0.1f;
+        const float HeadMotionMaxElapsedTimeS = 0.25f;
+        const float HeadMotionForceFilterS = 0.15f; // Smooths the impulses from track vibration
+        const float HeadMotionLeanHeightM = 1.0f; // Height of the head above the point the upper body leans from
+        static readonly Vector3 HeadMotionStrength = new Vector3(0.5f, 0.5f, 0.65f); // Lateral, vertical, longitudinal
+        const float GravityMpSS = 9.81f;
+
+        Vector3 HeadOffsetM; // In cab coordinates, +Z forward
+        Vector3 HeadVelocityMpS;
+        Vector3 HeadForceMpSS;
+        TrainCar HeadMotionCar;
+        Vector3 HeadMotionReferenceM;
+        Vector3 HeadPreviousPositionM;
+        Vector3 HeadPreviousVelocityMpS;
+        int HeadPreviousTileX;
+        int HeadPreviousTileZ;
+        int HeadMotionSamples;
+
+        public override void Update(ElapsedTime elapsedTime)
+        {
+            base.Update(elapsedTime);
+            UpdateHeadMotion(elapsedTime.ClockSeconds);
+        }
+
+        void UpdateHeadMotion(float elapsedTimeS)
+        {
+            if (elapsedTimeS <= 0)
+                return;
+            if (attachedCar == null || elapsedTimeS > HeadMotionMaxElapsedTimeS || attachedCar != HeadMotionCar || StartViewPointLocation != HeadMotionReferenceM)
+                ResetHeadMotion();
+            if (attachedCar != null && TryMeasureCabForce(elapsedTimeS, out var forceMpSS))
+                IntegrateHeadMotion(forceMpSS, elapsedTimeS);
+        }
+
+        void ResetHeadMotion()
+        {
+            HeadOffsetM = HeadVelocityMpS = HeadForceMpSS = Vector3.Zero;
+            HeadMotionSamples = 0;
+            HeadMotionCar = attachedCar;
+            HeadMotionReferenceM = StartViewPointLocation;
+        }
+
+        /// <summary>
+        /// Measures the specific force at the default head position, in cab coordinates (+Z forward), once enough samples are available.
+        /// The default head position is used so that moving the camera within the cab does not cause motion.
+        /// </summary>
+        bool TryMeasureCabForce(float elapsedTimeS, out Vector3 forceMpSS)
+        {
+            forceMpSS = Vector3.Zero;
+            var carMatrix = attachedCar.WorldPosition.XNAMatrix;
+            var positionM = Vector3.Transform(new Vector3(HeadMotionReferenceM.X, HeadMotionReferenceM.Y, -HeadMotionReferenceM.Z), carMatrix);
+            var tileX = attachedCar.WorldPosition.TileX;
+            var tileZ = attachedCar.WorldPosition.TileZ;
+            var tileSizeM = (float)WorldPosition.TileSize;
+
+            var measured = false;
+            if (HeadMotionSamples > 0)
+            {
+                // Velocity and acceleration by backward finite differences: https://en.wikipedia.org/wiki/Finite_difference
+                var displacementM = positionM - HeadPreviousPositionM + new Vector3(tileSizeM * (tileX - HeadPreviousTileX), 0, -tileSizeM * (tileZ - HeadPreviousTileZ));
+                var velocityMpS = displacementM / elapsedTimeS;
+                if (HeadMotionSamples > 1)
+                {
+                    // Specific force is the acceleration felt by an occupant, f = a - g: https://en.wikipedia.org/wiki/Specific_force
+                    // With g pointing down, f = a + (0, g, 0) in world axes; the static 1g is then removed in cab axes.
+                    var accelerationMpSS = (velocityMpS - HeadPreviousVelocityMpS) / elapsedTimeS;
+                    var rotation = carMatrix;
+                    rotation.Translation = Vector3.Zero;
+                    forceMpSS = Vector3.TransformNormal(accelerationMpSS + new Vector3(0, GravityMpSS, 0), Matrix.Transpose(rotation));
+                    forceMpSS.Y -= GravityMpSS;
+                    forceMpSS.Z *= -1;
+                    measured = true;
+                }
+                HeadPreviousVelocityMpS = velocityMpS;
+            }
+            HeadPreviousPositionM = positionM;
+            HeadPreviousTileX = tileX;
+            HeadPreviousTileZ = tileZ;
+            HeadMotionSamples = Math.Min(HeadMotionSamples + 1, 2);
+            return measured;
+        }
+
+        /// <summary>
+        /// Moves the head as a damped harmonic oscillator driven by the specific force in the cab.
+        /// </summary>
+        void IntegrateHeadMotion(Vector3 forceMpSS, float elapsedTimeS)
+        {
+            var attachedWagon = (MSTSWagon)attachedCar;
+            // First-order low-pass filter (exponential smoothing): https://en.wikipedia.org/wiki/Low-pass_filter#Discrete-time_realization
+            HeadForceMpSS += (forceMpSS * (attachedWagon.CustomizedCab3DDamping ? HeadMotionStrength : attachedWagon.CurrentCab3DHeadMotionIntensity) - HeadForceMpSS) * Math.Min(1, elapsedTimeS / HeadMotionForceFilterS);
+
+            // Damped harmonic oscillator, x'' = -w^2 x - 2 z w x' - f: https://en.wikipedia.org/wiki/Harmonic_oscillator#Damped_harmonic_oscillator
+            // where w is the natural angular frequency and z the damping ratio; integrated with semi-implicit Euler.
+            var angularFrequencyRadpS = MathHelper.TwoPi * HeadMotionFrequencyHz;
+            var accelerationMpSS = -angularFrequencyRadpS * angularFrequencyRadpS * HeadOffsetM - 2 * angularFrequencyRadpS * attachedWagon.Cab3DDamping * HeadVelocityMpS - HeadForceMpSS;
+            HeadVelocityMpS += accelerationMpSS * elapsedTimeS;
+            HeadOffsetM = Vector3.Clamp(HeadOffsetM + HeadVelocityMpS * elapsedTimeS, new Vector3(-HeadMotionMaxOffsetM), new Vector3(HeadMotionMaxOffsetM));
+        }
+
+        protected override Matrix GetCameraView()
+        {
+            var view = base.GetCameraView();
+            if (attachedCar == null || HeadOffsetM == Vector3.Zero)
+                return view;
+            var carRotation = attachedCar.WorldPosition.XNAMatrix;
+            carRotation.Translation = Vector3.Zero;
+            var offsetM = Vector3.TransformNormal(new Vector3(HeadOffsetM.X, HeadOffsetM.Y, -HeadOffsetM.Z), carRotation);
+            // The head pitches and rolls with the upper body as it leans about a point below the eye.
+            // Small-angle approximation, angle = arc length / radius: https://en.wikipedia.org/wiki/Small-angle_approximation
+            var lean = Matrix.CreateRotationX(-HeadOffsetM.Z / HeadMotionLeanHeightM) * Matrix.CreateRotationZ(-HeadOffsetM.X / HeadMotionLeanHeightM);
+            var leanWorld = Matrix.Transpose(carRotation) * lean * carRotation;
+            var eyeM = XnaLocation(cameraLocation);
+            return Matrix.CreateTranslation(-offsetM - eyeM) * Matrix.Transpose(leanWorld) * Matrix.CreateTranslation(eyeM) * view;
+        }
+        #endregion
     }
 
     public class HeadOutCamera : NonTrackingCamera
@@ -2503,7 +2724,7 @@ namespace Orts.Viewer3D
                 cameraLocation.TileX = 0;
                 cameraLocation.TileZ = 0;
             }
-            if (attachedCar == null || attachedCar.Train != Viewer.SelectedTrain && !cameraFollowCutCar)
+            if (attachedCar == null || (attachedCar.Train != Viewer.SelectedTrain || !Viewer.SelectedTrain.Cars.Contains(attachedCar)) && !cameraFollowCutCar)
             {
                 if (Viewer.SelectedTrain.MUDirection != Direction.Reverse)
                     attachedCar = Viewer.SelectedTrain.Cars.First();

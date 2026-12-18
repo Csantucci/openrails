@@ -505,10 +505,10 @@ namespace Orts.Viewer3D
             SkyShader = Viewer.MaterialManager.SkyShader;
             // TODO: This should happen on the loader thread.
             var VRG = viewer.RenderProcess.GraphicsDevice;
-            StarTextureN = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Starmap_N.png"));
-            StarTextureS = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Starmap_S.png"));
-            MoonTexture  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "MoonMap.png"));
-            MoonMask     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "MoonMask.png"));
+            StarTextureN = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Starmap_N.png"));
+            StarTextureS = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Starmap_S.png"));
+            MoonTexture  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "MoonMap.png"));
+            MoonMask     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "MoonMask.png"));
 
             SkyShader.StarMapTexture  = StarTextureN;
             SkyShader.MoonMapTexture  = MoonTexture;
@@ -542,76 +542,76 @@ namespace Orts.Viewer3D
             switch (Viewer.Simulator.WeatherType)
             {
                 case Orts.Formats.Msts.WeatherType.Clear:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Clear_Clouds3.png"));
                     break;
                 case Orts.Formats.Msts.WeatherType.Rain:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Rain_Clouds3.png"));
                     break;
                 case Orts.Formats.Msts.WeatherType.Snow:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Snow_Clouds3.png"));
                     break;
                 case Orts.Formats.Msts.WeatherType.Few:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Few_Clouds3.png"));
                     break;
                 case Orts.Formats.Msts.WeatherType.Cloudy:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Cloudy_Clouds3.png"));
                     break;
                 case Orts.Formats.Msts.WeatherType.Desert:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Desert_Clouds3.png"));
                     break;
                 case Orts.Formats.Msts.WeatherType.SnowStorm:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/SnowStorm_Clouds3.png"));
                     break;
                 case Orts.Formats.Msts.WeatherType.Foggy:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/Foggy_Clouds3.png"));
                     break;
                 case Orts.Formats.Msts.WeatherType.PartlyCloudy:
-                    SkyTextureSunrise = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_SkyDome_Sunrise.png"));
-                    SkyTextureNoon    = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_SkyDome_Noon.png"));
-                    SkyTextureSunset  = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_SkyDome_Sunset.png"));
-                    CloudTexture1     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_Clouds1.png"));
-                    CloudTexture2     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_Clouds2.png"));
-                    CloudTexture3     = SharedTextureManager.Get(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_Clouds3.png"));
+                    SkyTextureSunrise = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_SkyDome_Sunrise.png"));
+                    SkyTextureNoon    = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_SkyDome_Noon.png"));
+                    SkyTextureSunset  = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_SkyDome_Sunset.png"));
+                    CloudTexture1     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_Clouds1.png"));
+                    CloudTexture2     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_Clouds2.png"));
+                    CloudTexture3     = SharedTextureManager.LoadInternal(VRG, System.IO.Path.Combine(Viewer.ContentPath, "Weather/PartlyCloudy_Clouds3.png"));
                 break;
                 
             }

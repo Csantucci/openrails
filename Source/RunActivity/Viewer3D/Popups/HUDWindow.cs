@@ -197,10 +197,10 @@ namespace Orts.Viewer3D.Popups
         protected internal override void Initialize()
         {
             base.Initialize();
-            SymbolArrowLeft = SharedTextureManager.Get(Owner.Viewer.RenderProcess.GraphicsDevice, System.IO.Path.Combine(Owner.Viewer.ContentPath, "ArrowLeft.png"));
-            SymbolArrowRight = SharedTextureManager.Get(Owner.Viewer.RenderProcess.GraphicsDevice, System.IO.Path.Combine(Owner.Viewer.ContentPath, "ArrowRight.png"));
-            SymbolArrowLR = SharedTextureManager.Get(Owner.Viewer.RenderProcess.GraphicsDevice, System.IO.Path.Combine(Owner.Viewer.ContentPath, "ArrowLR.png"));
-            SymbolFenceDPU = SharedTextureManager.Get(Owner.Viewer.RenderProcess.GraphicsDevice, System.IO.Path.Combine(Owner.Viewer.ContentPath, "FenceDPU.png"));
+            SymbolArrowLeft = SharedTextureManager.LoadInternal(Owner.Viewer.RenderProcess.GraphicsDevice, System.IO.Path.Combine(Owner.Viewer.ContentPath, "ArrowLeft.png"));
+            SymbolArrowRight = SharedTextureManager.LoadInternal(Owner.Viewer.RenderProcess.GraphicsDevice, System.IO.Path.Combine(Owner.Viewer.ContentPath, "ArrowRight.png"));
+            SymbolArrowLR = SharedTextureManager.LoadInternal(Owner.Viewer.RenderProcess.GraphicsDevice, System.IO.Path.Combine(Owner.Viewer.ContentPath, "ArrowLR.png"));
+            SymbolFenceDPU = SharedTextureManager.LoadInternal(Owner.Viewer.RenderProcess.GraphicsDevice, System.IO.Path.Combine(Owner.Viewer.ContentPath, "FenceDPU.png"));
         }
 
         protected internal override void Save(BinaryWriter outf)
@@ -594,7 +594,7 @@ namespace Orts.Viewer3D.Popups
 
             if (Viewer.PlayerTrain.HuDIsWheelSlip)
                 TableAddLine(table, Viewer.Catalog.GetString("Wheel slip") + "!!!");
-            else if (Viewer.PlayerTrain.HuDIsWheelSlipWarninq)
+            else if (Viewer.PlayerTrain.HuDIsWheelSlipWarning)
                 TableAddLine(table, Viewer.Catalog.GetString("Wheel slip warning") + "???");
 
             if (Viewer.PlayerTrain.IsBrakeSkid)
@@ -602,7 +602,7 @@ namespace Orts.Viewer3D.Popups
 
             if (Viewer.PlayerLocomotive.GetSanderOn())
             {
-                var sanderBlocked = Viewer.PlayerLocomotive is MSTSLocomotive && Math.Abs(playerTrain.SpeedMpS) > ((MSTSLocomotive)Viewer.PlayerLocomotive).SanderSpeedOfMpS;
+                bool sanderBlocked = !Viewer.PlayerLocomotive.GetSandingOn();
                 if (sanderBlocked)
                     TableAddLine(table, Viewer.Catalog.GetString("Sander blocked") + "!!!");
                 else
@@ -1987,6 +1987,7 @@ namespace Orts.Viewer3D.Popups
                     Viewer.Catalog.GetString("Signal"),
                     Viewer.Catalog.GetString("Distance"),
                     Viewer.Catalog.GetString("Consist"),
+                    " ",
                     Viewer.Catalog.GetString("Path"));
                 //New added items, here
 
@@ -2089,7 +2090,7 @@ namespace Orts.Viewer3D.Popups
                 if (statusDispatcher.Count > i)
                 {
                     //Calc col number and take in count 2 left columns car and consist name
-                    TextColNumber(statusDispatcher[i][PathHeaderColumn], 2, false);
+                    TextColNumber(statusDispatcher[i][PathHeaderColumn], 3, false);
 
                     var arrow = "";
                     //Add yellow color to string.
@@ -2106,25 +2107,25 @@ namespace Orts.Viewer3D.Popups
                         if (stringStatus.Count > 1 && stringStatus.Count <= hudWindowColumnsActualPage)
                         {
                             arrow = SymbolType.ArrowLeft.ToString();
-                            TableSetCell(table, 2, hudWindowColumnsActualPage > 1 ? stringStatus[(stringStatus.Count < hudWindowColumnsActualPage ? stringStatus.Count - 1 : hudWindowColumnsActualPage - 1)] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
+                            TableSetCell(table, 3, hudWindowColumnsActualPage > 1 ? stringStatus[(stringStatus.Count < hudWindowColumnsActualPage ? stringStatus.Count - 1 : hudWindowColumnsActualPage - 1)] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
                         }
                         else if (stringStatus.Count > 1 && hudWindowColumnsActualPage == 1)
                         {
                             arrow = SymbolType.ArrowRight.ToString();
-                            TableSetCell(table, 2, hudWindowColumnsActualPage > 0 ? stringStatus[hudWindowColumnsActualPage - 1] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
+                            TableSetCell(table, 3, hudWindowColumnsActualPage > 0 ? stringStatus[hudWindowColumnsActualPage - 1] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
                         }
                         else if (stringStatus.Count > 1 && hudWindowColumnsActualPage > 1 && stringStatus.Count >= hudWindowColumnsActualPage)
                         {
                             arrow = SymbolType.ArrowLR.ToString();
-                            TableSetCell(table, 2, hudWindowColumnsActualPage > 0 ? stringStatus[hudWindowColumnsActualPage - 1] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
+                            TableSetCell(table, 3, hudWindowColumnsActualPage > 0 ? stringStatus[hudWindowColumnsActualPage - 1] + EndText : stringStatus[hudWindowColumnsActualPage - 1] + EndText);
                         }
                         else if (stringStatus.Count == 1 && hudWindowColumnsActualPage == 1 && stringStatus.Count >= hudWindowColumnsActualPage)
                         {
                             arrow = SymbolType.ArrowLeft.ToString();
-                            TableSetCell(table, 2, statusDispatcher[i][PathHeaderColumn]);
+                            TableSetCell(table, 3, statusDispatcher[i][PathHeaderColumn]);
                         }
                         else
-                            TableSetCell(table, table.CurrentRow, 2, statusDispatcher[i][PathHeaderColumn]);
+                            TableSetCell(table, table.CurrentRow, 3, statusDispatcher[i][PathHeaderColumn]);
 
                         //Add yellow color to string.
                         EndText = statusDispatcher[i][0].Length == TextToYellowColor.Length && statusDispatcher[i][0].Contains(TextToYellowColor) ? "???" : "";
@@ -2215,7 +2216,7 @@ namespace Orts.Viewer3D.Popups
             TableAddLabelValue(table, Viewer.Catalog.GetString("Cloud cover"), Viewer.Catalog.GetStringFmt("{0:F0} %", Viewer.Simulator.Weather.OvercastFactor * 100));
             TableAddLabelValue(table, Viewer.Catalog.GetString("Intensity"), Viewer.Catalog.GetStringFmt("{0:F4} p/s/m^2", Viewer.Simulator.Weather.PrecipitationIntensityPPSPM2));
             TableAddLabelValue(table, Viewer.Catalog.GetString("Liquidity"), Viewer.Catalog.GetStringFmt("{0:F0} %", Viewer.Simulator.Weather.PrecipitationLiquidity * 100));
-            TableAddLabelValue(table, Viewer.Catalog.GetString("Wind"), Viewer.Catalog.GetStringFmt("{0:F0} ° / {1:F1} m/s ({2:F0} ° / {3:F1} m/s gusts)", MathHelper.ToDegrees(Viewer.Simulator.Weather.WindAverageDirectionRad), Viewer.Simulator.Weather.WindAverageSpeedMpS, MathHelper.ToDegrees(Viewer.Simulator.Weather.WindInstantaneousDirectionRad), Viewer.Simulator.Weather.WindInstantaneousSpeedMpS));
+            TableAddLabelValue(table, Viewer.Catalog.GetString("Wind"), Viewer.Catalog.GetStringFmt("{0:F0} ° / {1:F1} m/s ({2:F0} ° / {3:F1} m/s gusts) Beaufort - {4}", MathHelper.ToDegrees(Viewer.Simulator.Weather.WindAverageDirectionRad), Viewer.Simulator.Weather.WindAverageSpeedMpS, MathHelper.ToDegrees(Viewer.Simulator.Weather.WindInstantaneousDirectionRad), Viewer.Simulator.Weather.WindInstantaneousSpeedMpS, Viewer.Simulator.Weather.BeaufortScale));
             // TODO: Move ambient temperature into Orts.Simulation.Weather
             TableAddLabelValue(table, Viewer.Catalog.GetString("Amb Temp"), FormatStrings.FormatTemperature(Viewer.PlayerLocomotive.CarOutsideTempC, Viewer.PlayerLocomotive.IsMetric, false));
 
@@ -2253,6 +2254,7 @@ namespace Orts.Viewer3D.Popups
             }
             TableSetCells(table, 3, Viewer.RenderProcess.PrimitivePerFrame.Select(p => p.ToString("F0")).ToArray());
             TableAddLabelValue(table, Viewer.Catalog.GetString("Render primitives"), Viewer.Catalog.GetStringFmt("{0:F0}", Viewer.RenderProcess.PrimitivePerFrame.Sum()));
+            TableAddLabelValue(table, Viewer.Catalog.GetString("Light sources"), Viewer.Catalog.GetStringFmt("{0:F0}", Viewer.RenderProcess.LightSourcesCount));
             TableAddLabelValue(table, Viewer.Catalog.GetString("Render process"), Viewer.Catalog.GetStringFmt("{0:F0}% ({1:F0}% {2})", Viewer.RenderProcess.Profiler.Wall.SmoothedValue, Viewer.RenderProcess.Profiler.Wait.SmoothedValue, Viewer.Catalog.GetString("wait")));
             TableAddLabelValue(table, Viewer.Catalog.GetString("Updater process"), Viewer.Catalog.GetStringFmt("{0:F0}% ({1:F0}% {2})", Viewer.UpdaterProcess.Profiler.Wall.SmoothedValue, Viewer.UpdaterProcess.Profiler.Wait.SmoothedValue, Viewer.Catalog.GetString("wait")));
             TableAddLabelValue(table, Viewer.Catalog.GetString("Loader process"), Viewer.Catalog.GetStringFmt("{0:F0}% ({1:F0}% {2})", Viewer.LoaderProcess.Profiler.Wall.SmoothedValue, Viewer.LoaderProcess.Profiler.Wait.SmoothedValue, Viewer.Catalog.GetString("wait")));
@@ -2904,18 +2906,19 @@ namespace Orts.Viewer3D.Popups
 
     public class HUDGraphMaterial : Material
     {
-        IEnumerator<EffectPass> ShaderPassesGraph;
+        EffectTechnique Technique;
 
         public HUDGraphMaterial(Viewer viewer)
             : base(viewer, null)
         {
+            Technique = Viewer.MaterialManager.DebugShader.Techniques["Graph"];
+            SetSortingEffectId(Technique);
         }
 
         public override void SetState(GraphicsDevice graphicsDevice, Material previousMaterial)
         {
             var shader = Viewer.MaterialManager.DebugShader;
-            shader.CurrentTechnique = shader.Techniques["Graph"];
-            if (ShaderPassesGraph == null) ShaderPassesGraph = shader.Techniques["Graph"].Passes.GetEnumerator();
+            shader.CurrentTechnique = Technique;
             shader.ScreenSize = new Vector2(Viewer.DisplaySize.X, Viewer.DisplaySize.Y);
 
             graphicsDevice.RasterizerState = RasterizerState.CullNone;
@@ -2926,8 +2929,8 @@ namespace Orts.Viewer3D.Popups
         {
             var shader = Viewer.MaterialManager.DebugShader;
 
-            ShaderPassesGraph.Reset();
-            while (ShaderPassesGraph.MoveNext())
+            var passes = shader.CurrentTechnique.Passes;
+            for (int i = 0; i < passes.Count; i++)
             {
                 foreach (var item in renderItems)
                 {
@@ -2936,7 +2939,7 @@ namespace Orts.Viewer3D.Popups
                     {
                         shader.GraphPos = graphMesh.GraphPos;
                         shader.GraphSample = graphMesh.Sample;
-                        ShaderPassesGraph.Current.Apply();
+                        passes[i].Apply();
                     }
                     item.RenderPrimitive.Draw(graphicsDevice);
                 }

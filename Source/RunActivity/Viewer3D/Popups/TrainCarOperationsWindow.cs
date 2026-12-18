@@ -217,7 +217,56 @@ namespace Orts.Viewer3D.Popups
 
                 // TO DO: This should happen on the loader thread.
                 //                                                                        texture rectangles : X, Y, width, height
-                ArrowRight = SharedTextureManager.Get(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 112, 16, 16));
+
+                ArrowRight = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 112, 16, 16));
+                ArrowLeft = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 64, 16, 16));
+
+                Coupler = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 48, 16, 16));
+                CouplerFront = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 48, 16, 16));
+                CouplerRear = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 48, 16, 16));
+                CouplerNotAvailable = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 48, 16, 16));
+
+                Empty = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 0, 16, 16));
+
+                HandBrakeNotAvailable = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 64, 16, 16));
+                HandBrakeNotSet = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 64, 16, 16));
+                HandBrakeSet = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 64, 16, 16));
+
+                BrakeHoseCon = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 32, 16, 16));
+                BrakeHoseDis = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 32, 16, 16));
+                BrakeHoseFirstDis = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 32, 16, 16));
+                BrakeHoseRearDis = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 32, 16, 16));
+                BrakeHoseFirstCon = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 144, 16, 16));
+                BrakeHoseRearCon = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 144, 16, 16));
+
+                FrontAngleCockOpened = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 96, 16, 16));
+                FrontAngleCockClosed = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 96, 16, 16));
+                FrontAngleCockPartial = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 128, 16, 16));
+                FrontAngleCockNotAvailable = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 128, 16, 16));
+
+                BleedOffValveClosed = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 16, 16, 16));
+                BleedOffValveOpened = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 16, 16, 16));
+                BleedOffValveNotAvailable = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 16, 16, 16));
+
+                RearAngleCockClosed = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 96, 16, 16));
+                RearAngleCockOpened = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 96, 16, 16));
+                RearAngleCockPartial = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 128, 16, 16));
+                RearAngleCockNotAvailable = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 128, 16, 16));
+
+                PowerChanging = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 112, 16, 16));
+                PowerOff = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 112, 16, 16));
+                PowerOn = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 112, 16, 16));
+
+                MUconnected = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 80, 16, 16));
+                MUdisconnected = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 80, 16, 16));
+
+                ETSconnected = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 80, 16, 16));
+                ETSdisconnected = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 80, 16, 16));
+
+                BattOff = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 0, 16, 16));
+                BattOn = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 0, 16, 16));
+                BattAlwaysOn = SharedTextureManager.LoadInternal(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 0, 16, 16));
+ /*               ArrowRight = SharedTextureManager.Get(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 112, 16, 16));
                 ArrowLeft = SharedTextureManager.Get(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(48, 64, 16, 16));
 
                 Coupler = SharedTextureManager.Get(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 48, 16, 16));
@@ -264,7 +313,7 @@ namespace Orts.Viewer3D.Popups
 
                 BattOff = SharedTextureManager.Get(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(16, 0, 16, 16));
                 BattOn = SharedTextureManager.Get(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(32, 0, 16, 16));
-                BattAlwaysOn = SharedTextureManager.Get(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 0, 16, 16));
+                BattAlwaysOn = SharedTextureManager.Get(GraphicsDeviceRender, TrainOperationsPath, new Rectangle(0, 0, 16, 16));*/
             }
         }
         private void UpdateWindowSize()
@@ -351,6 +400,13 @@ namespace Orts.Viewer3D.Popups
             {
                 int carPosition = 0;
                 ControlLayout scrollbox;
+
+                if (SelectedCarPosition >= PlayerTrain.Cars.Count)
+                {
+                    SelectedCarPosition = PlayerTrain.Cars.Count - 1;
+                    LastCarIDSelected = null;  // will be initialized below
+                    CarPosition = trainCarViewer.CarPosition = SelectedCarPosition;
+                }
 
                 scrollbox = PlayerTrain.Cars.Count == 1 ? Vbox.AddLayoutHorizontal(Vbox.RemainingHeight)
                             : Vbox.AddLayoutScrollboxVertical(Vbox.RemainingWidth);
@@ -591,7 +647,7 @@ namespace Orts.Viewer3D.Popups
                     var currentCameraPosition = 0;
                     if (PlayerTrain != null && Owner.Viewer.Camera.AttachedCar != null)
                     {
-                        currentCameraPosition = PlayerTrain.Cars.TakeWhile(x => x.CarID != Owner.Viewer.Camera.AttachedCar.CarID).Count();
+                        currentCameraPosition = PlayerTrain.GetCarPositionByCarID(Owner.Viewer.Camera.AttachedCar.CarID);
                     }
 
 
@@ -618,7 +674,7 @@ namespace Orts.Viewer3D.Popups
                     if (PlayerTrain != null && (currentCameraCarID != trainCarViewer.CurrentCarID || CarPosition != trainCarViewer.CarPosition))
                     {
                         trainCarViewer.CurrentCarID = LastCarIDSelected = currentCameraCarID;
-                        trainCarViewer.CarPosition = CarPosition = PlayerTrain.Cars.TakeWhile(x => x.CarID != currentCameraCarID).Count();
+                        trainCarViewer.CarPosition = CarPosition = PlayerTrain.GetCarPositionByCarID(currentCameraCarID);
                         SelectedCarPosition = CarPosition;
                         CarPositionChanged = true;
                     }
@@ -651,7 +707,7 @@ namespace Orts.Viewer3D.Popups
                 if (CarIdClicked && Owner.Viewer.Camera.AttachedCar != null && Owner.Viewer.Camera.AttachedCar.CarID != LastCarIDSelected)
                 {
                     trainCarViewer.CurrentCarID = LastCarIDSelected;
-                    trainCarViewer.CarPosition = CarPosition = PlayerTrain.Cars.TakeWhile(x => x.CarID != LastCarIDSelected).Count();
+                    trainCarViewer.CarPosition = CarPosition = PlayerTrain.GetCarPositionByCarID(LastCarIDSelected);
                     SelectedCarPosition = CarPosition;
                     trainCarViewer.TrainCarOperationsChanged = true;
                     SetCameraView();
@@ -682,25 +738,30 @@ namespace Orts.Viewer3D.Popups
                     LastPlayerTrainCars = PlayerTrain.Cars.Count;
 
                     // Checks if the lead locomotive is at the front of the train.
-                    var LeadLocoIndex = PlayerTrain.Cars.FindIndex(x => x.CarID == Owner.Viewer.PlayerLocomotive.CarID);
-                    var firstCarIdIndex = PlayerTrain.Cars.FindIndex(x => x.CarID == PlayerTrain.Cars[0].CarID);
-                    var lastCarIdSelectedIndex = PlayerTrain.Cars.FindIndex(x => x.CarID == LastCarIDSelected);
+                    var LeadLocoIndex = PlayerTrain.GetCarPositionByCarID(Owner.Viewer.PlayerLocomotive.CarID);
+                    var lastCarIdSelectedIndex = PlayerTrain.Cars.FindIndex(x => x.CarID == LastCarIDSelected);  // need to know when not found
                     lastCarIdSelectedIndex = lastCarIdSelectedIndex < 0 && CouplerClicked ? 0 : lastCarIdSelectedIndex;
 
-                    IsLocoAtFront = (!IsLocoAtFront && LeadLocoIndex == firstCarIdIndex)
-                        || (IsLocoAtFront && LeadLocoIndex <= firstCarIdIndex)
+                    IsLocoAtFront = (!IsLocoAtFront && LeadLocoIndex == 0)
+                        || (IsLocoAtFront && LeadLocoIndex <= 0)
                         || LeadLocoIndex < lastCarIdSelectedIndex;
 
                     if (lastCarIdSelectedIndex < 0)
                     {// It assigns a valid value to the lastCarIdSelectedIndex variable.
                         var currentCarID = trainCarViewer.CurrentCarID != null ? trainCarViewer.CurrentCarID : PlayerTrain.Cars[LastPlayerTrainCars - 1].CarID;
-                        lastCarIdSelectedIndex = PlayerTrain.Cars.FindIndex(x => x.CarID == currentCarID);
+                        lastCarIdSelectedIndex = PlayerTrain.Cars.FindIndex(x => x.CarID == currentCarID);  // need to know when not found
                     }
 
                     SelectedCarPosition = IsLocoAtFront
                         ? CouplerClicked && lastCarIdSelectedIndex != 0 ? LastPlayerTrainCars - 1
                         : lastCarIdSelectedIndex < 0 ? LastPlayerTrainCars - 1 : lastCarIdSelectedIndex
                         : CouplerClicked ? 0 : lastCarIdSelectedIndex;
+
+                    if (SelectedCarPosition < 0 || SelectedCarPosition >= PlayerTrain.Cars.Count)
+                    {
+                        Debug.WriteLine($"Warning: SelectedCarPosition {SelectedCarPosition} is out of range 0..{PlayerTrain.Cars.Count - 1} for train {PlayerTrain.Name}");
+                        SelectedCarPosition = 0;
+                    }
 
                     CouplerClicked = false; CarPosition = trainCarViewer.CarPosition = SelectedCarPosition;
                     trainCarViewer.CurrentCarID = PlayerTrain.Cars.Count > CarPosition ? PlayerTrain.Cars[CarPosition].CarID : "";
@@ -816,7 +877,7 @@ namespace Orts.Viewer3D.Popups
             var currentCameraCarID = Viewer.Camera.AttachedCar != null ? Viewer.Camera.AttachedCar.CarID : TrainCar.LastCarIDSelected;
 
             TrainCarViewer.CurrentCarID = TrainCar.LastCarIDSelected;
-            TrainCarViewer.CarPosition = TrainCar.CarPosition = PlayerTrain.Cars.TakeWhile(x => x.CarID != TrainCar.LastCarIDSelected).Count();
+            TrainCarViewer.CarPosition = TrainCar.CarPosition = PlayerTrain.GetCarPositionByCarID(TrainCar.LastCarIDSelected);
 
             if (TrainCar.CabCameraEnabled)// Displays camera 1
             {  // Setting the camera view
@@ -830,7 +891,7 @@ namespace Orts.Viewer3D.Popups
 
             if (PlayerTrain.Cars.Count > TrainCar.CarPosition)
             {
-                TrainCarViewer.CarPosition = TrainCar.SelectedCarPosition = TrainCar.CarPosition = PlayerTrain.Cars.TakeWhile(x => x.CarID != TrainCar.LastCarIDSelected).Count();
+                TrainCarViewer.CarPosition = TrainCar.SelectedCarPosition = TrainCar.CarPosition = PlayerTrain.GetCarPositionByCarID(TrainCar.LastCarIDSelected);
             }
             else
             {
@@ -1001,7 +1062,7 @@ namespace Orts.Viewer3D.Popups
             Control control = arg1;
 
             TrainCar.CarLabelText = TrainCarViewer.CurrentCarID = TrainCar.LastCarIDSelected = Text;
-            TrainCarViewer.CarPosition = TrainCar.SelectedCarPosition = Viewer.PlayerTrain.Cars.TakeWhile(x => x.CarID != Text).Count();
+            TrainCarViewer.CarPosition = TrainCar.SelectedCarPosition = Viewer.PlayerTrain.GetCarPositionByCarID(Text);
             TrainCarViewer.Visible = true;
             TrainCar.CarIdClicked = true;
 
@@ -1056,12 +1117,12 @@ namespace Orts.Viewer3D.Popups
                 var rearBrakeHose = CarOperations.RearBrakeHoseChanged;
                 if (rearBrakeHose)
                 {
-                    new WagonBrakeHoseRearConnectCommand(Viewer.Log, (Viewer.PlayerTrain.Cars[CarOperations.CarPosition] as MSTSWagon), !(Viewer.PlayerTrain.Cars[CarOperations.CarPosition] as MSTSWagon).BrakeSystem.RearBrakeHoseConnected);
+                    new WagonBrakeHoseRearConnectCommand(Viewer.Log, CarOperations.CarPosition, !(Viewer.PlayerTrain.Cars[CarOperations.CarPosition] as MSTSWagon).BrakeSystem.RearBrakeHoseConnected);
                     CarOperations.RearBrakeHoseChanged = false;
                 }
                 else
                 {
-                    new WagonBrakeHoseRearConnectCommand(Viewer.Log, (Viewer.PlayerTrain.Cars[CarOperations.CarPosition - 1] as MSTSWagon), !(Viewer.PlayerTrain.Cars[CarOperations.CarPosition - 1] as MSTSWagon).BrakeSystem.RearBrakeHoseConnected);
+                    new WagonBrakeHoseRearConnectCommand(Viewer.Log, CarOperations.CarPosition - 1, !(Viewer.PlayerTrain.Cars[CarOperations.CarPosition - 1] as MSTSWagon).BrakeSystem.RearBrakeHoseConnected);
                     CarOperations.FrontBrakeHoseChanged = false;
                 }
                 Viewer.TrainCarOperationsWindow.ModifiedSetting = true;
@@ -1072,7 +1133,7 @@ namespace Orts.Viewer3D.Popups
             var viewerCarposition = TrainCarViewer.CarPosition;
             if (TrainCarViewer.Visible && TrainCarViewer.FrontBrakeHoseChanged && viewerCarposition >= 1)
             {
-                new WagonBrakeHoseRearConnectCommand(Viewer.Log, (Viewer.PlayerTrain.Cars[viewerCarposition - 1] as MSTSWagon), !(Viewer.PlayerTrain.Cars[viewerCarposition - 1] as MSTSWagon).BrakeSystem.RearBrakeHoseConnected);
+                new WagonBrakeHoseRearConnectCommand(Viewer.Log, viewerCarposition - 1, !(Viewer.PlayerTrain.Cars[viewerCarposition - 1] as MSTSWagon).BrakeSystem.RearBrakeHoseConnected);
                 TrainCarViewer.FrontBrakeHoseChanged = false;
             }
             Source = new Rectangle(0, 0, size, size);
@@ -1101,7 +1162,7 @@ namespace Orts.Viewer3D.Popups
             var viewerCarposition = TrainCarViewer.CarPosition;
             if (TrainCarViewer.Visible && TrainCarViewer.RearBrakeHoseChanged && viewerCarposition < Viewer.PlayerTrain.Cars.Count - 1)
             {
-                new WagonBrakeHoseConnectCommand(Viewer.Log, (Viewer.PlayerTrain.Cars[viewerCarposition + 1] as MSTSWagon), !(Viewer.PlayerTrain.Cars[viewerCarposition + 1] as MSTSWagon).BrakeSystem.FrontBrakeHoseConnected);
+                new WagonBrakeHoseConnectCommand(Viewer.Log, viewerCarposition + 1, !(Viewer.PlayerTrain.Cars[viewerCarposition + 1] as MSTSWagon).BrakeSystem.FrontBrakeHoseConnected);
                 TrainCarViewer.RearBrakeHoseChanged = false;
             }
             Source = new Rectangle(0, 0, size, size);

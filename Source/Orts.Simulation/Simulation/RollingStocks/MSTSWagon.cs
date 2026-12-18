@@ -38,6 +38,7 @@
 
 using Microsoft.Xna.Framework;
 using Orts.Common;
+using Orts.Content;
 using Orts.Formats.Msts;
 using Orts.Parsers.Msts;
 using Orts.Simulation.RollingStocks.SubSystems;
@@ -123,6 +124,7 @@ namespace Orts.Simulation.RollingStocks
         public float[] EnginesRPM = new float[1];
         public float[] EnginesPower = new float[1];
         public float[] EnginesTorque = new float[1];
+        public float SteamLocomotiveNormalisedMEP;
 
         // wag file data
         public string MainShapeFileName;
@@ -131,6 +133,11 @@ namespace Orts.Simulation.RollingStocks
         public float FreightAnimMinLevelM;
         public float FreightAnimFlag = 1;   // if absent or >= 0 causes the freightanim to drop in tenders
         public string Cab3DShapeFileName; // 3DCab view shape file name
+        public Vector3 Cab3DDamping = new Vector3(0.5f, 0.5f, 0.5f); // 3DCab head motion damping ratio (lateral, vertical, longitudinal)
+        public bool CustomizedCab3DDamping = false; // Indicates whether the cab 3D damping has been customized in the wag file
+        public Vector3 Cab3DHeadMotionIntensity = new Vector3(0f, 0f, 0f); // 3DCab head motion intensity (lateral, vertical, longitudinal)
+        public Vector3 CurrentCab3DHeadMotionIntensity = new Vector3(0f, 0f, 0f); // current 3DCab head motion intensity (lateral, vertical, longitudinal)
+
         public string InteriorShapeFileName; // passenger view shape file name
         public List<string> MainSoundFileNames;
         public List<string> InteriorSoundFileNames;
@@ -399,7 +406,9 @@ namespace Orts.Simulation.RollingStocks
             // Get the path starting at the TRAINS folder, in order to produce a shorter, more legible, path
             string shortPath = wagFilePath.Remove(0, Simulator.BasePath.Length);
 
-            using (STFReader stf = new STFReader(wagFilePath, true))
+            using (STFReader stf = ConsistGenerator.IsWagonRecognized(wagFilePath)
+                ? new STFReader(ConsistGenerator.GetWagon(wagFilePath), wagFilePath, System.Text.Encoding.UTF8, true)
+                : new STFReader(wagFilePath, true))
             {
                 while (!stf.Eof)
                 {
@@ -1104,9 +1113,9 @@ namespace Orts.Simulation.RollingStocks
                     break;
                 case "wagon(size":
                     stf.MustMatch("(");
-                    CarWidthM = stf.ReadFloat(STFReader.UNITS.Distance, null);
-                    CarHeightM = stf.ReadFloat(STFReader.UNITS.Distance, null);
-                    CarLengthM = stf.ReadFloat(STFReader.UNITS.Distance, null);
+                    CarWidthM = stf.ReadFloat(STFReader.UNITS.Distance, null, 1, 10);
+                    CarHeightM = stf.ReadFloat(STFReader.UNITS.Distance, null, 1, 10);
+                    CarLengthM = stf.ReadFloat(STFReader.UNITS.Distance, null, 1, 100);
                     stf.SkipRestOfBlock();
                     break;
                 case "wagon(ortsfrontarticulation": FrontArticulation = stf.ReadIntBlock(null); break;
@@ -1718,6 +1727,9 @@ namespace Orts.Simulation.RollingStocks
             InteriorShapeFileName = copy.InteriorShapeFileName;
             InteriorSoundFileNames = copy.InteriorSoundFileNames;
             Cab3DShapeFileName = copy.Cab3DShapeFileName;
+            Cab3DDamping = copy.Cab3DDamping;
+            Cab3DHeadMotionIntensity = copy.Cab3DHeadMotionIntensity;
+            CurrentCab3DHeadMotionIntensity = copy.CurrentCab3DHeadMotionIntensity;
             Cab3DSoundFileNames = copy.Cab3DSoundFileNames;
             Adhesion1 = copy.Adhesion1;
             Adhesion2 = copy.Adhesion2;
@@ -1855,6 +1867,13 @@ namespace Orts.Simulation.RollingStocks
                 }),
                 new STFReader.TokenProcessor("orts3dcabfile", ()=>{ Cab3DShapeFileName = stf.ReadStringBlock(null); }),
                 new STFReader.TokenProcessor("orts3dcabheadpos", ()=>{ cabViewPoint.Location = stf.ReadVector3Block(STFReader.UNITS.Distance, new Vector3()); }),
+                new STFReader.TokenProcessor("orts3dcabdamping", ()=>{
+                    Cab3DDamping = stf.ReadVector3Block(STFReader.UNITS.None, Cab3DDamping);
+                    CustomizedCab3DDamping = true;
+                }),
+                new STFReader.TokenProcessor("orts3dcabheadmotionintensity", ()=>{ 
+                    Cab3DHeadMotionIntensity = stf.ReadVector3Block(STFReader.UNITS.None, Cab3DHeadMotionIntensity);
+                    CurrentCab3DHeadMotionIntensity = Cab3DHeadMotionIntensity; }),
                 new STFReader.TokenProcessor("ortsshapeoffset", ()=>{ cabViewPoint.ShapeOffset = stf.ReadVector3Block(STFReader.UNITS.Distance, new Vector3()); }),
                 new STFReader.TokenProcessor("ortsshapeindex", ()=>{ cabViewPoint.ShapeIndex = stf.ReadIntBlock(null); }),
                 new STFReader.TokenProcessor("ortsshapehierarchy", ()=>{ cabViewPoint.ShapeHierarchy = stf.ReadStringBlock(null); }),
@@ -1967,6 +1986,9 @@ namespace Orts.Simulation.RollingStocks
 
             LocomotiveAxles.Save(outf);
             outf.Write(TempMassDiffRatio);
+            outf.Write(CurrentCab3DHeadMotionIntensity.X);
+            outf.Write(CurrentCab3DHeadMotionIntensity.Y);
+            outf.Write(CurrentCab3DHeadMotionIntensity.Z);
 
             base.Save(outf);
         }
@@ -2038,6 +2060,8 @@ namespace Orts.Simulation.RollingStocks
             MoveParamsToAxle();
             LocomotiveAxles.Restore(inf);
             TempMassDiffRatio = inf.ReadSingle();
+            
+            CurrentCab3DHeadMotionIntensity = new Vector3(inf.ReadSingle(), inf.ReadSingle(), inf.ReadSingle());
 
             base.Restore(inf);
         }

@@ -21,11 +21,13 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Packaging;
 using System.Linq;
 using System.Management;
 using System.Threading;
 using System.Windows.Forms;
 using GNU.Gettext;
+using Microsoft.CodeAnalysis;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -36,19 +38,18 @@ using Orts.Simulation;
 using Orts.Simulation.AIs;
 using Orts.Simulation.Physics;
 using Orts.Simulation.RollingStocks;
+using Orts.Simulation.Signalling;
 using Orts.Simulation.Timetables;
 using Orts.Viewer3D.Popups;
 using Orts.Viewer3D.Processes;
 using Orts.Viewer3D.RollingStock;
-using Orts.Viewer3D.WebServices.SwitchPanel;
 using Orts.Viewer3D.WebServices;
+using Orts.Viewer3D.WebServices.SwitchPanel;
 using ORTS.Common;
 using ORTS.Common.Input;
 using ORTS.Scripting.Api;
 using ORTS.Settings;
 using Event = Orts.Common.Event;
-using Orts.Simulation.Signalling;
-using Microsoft.CodeAnalysis;
 
 namespace Orts.Viewer3D
 {
@@ -836,12 +837,11 @@ namespace Orts.Viewer3D
                     if (((string)videoController["Description"] == adapterDescription) && (videoController["AdapterRAM"] != null))
                         adapterMemory = (uint)videoController["AdapterRAM"];
             }
-            catch (ManagementException error)
+            catch (Exception error)
             {
-                Trace.WriteLine(error);
-            }
-            catch (UnauthorizedAccessException error)
-            {
+                // The adapter memory is only informational, so any failure to read it is logged and ignored:
+                // ManagementException, UnauthorizedAccessException, or PlatformNotSupportedException when
+                // System.Management cannot reach WMI at all (Wine and Proton have no WMI helper).
                 Trace.WriteLine(error);
             }
         }
@@ -895,8 +895,9 @@ namespace Orts.Viewer3D
                 ViewerUserInputHandleElapsedMicroS = Watch.ElapsedTicks / 10;
                 Watch = Stopwatch.StartNew();
             }
-            Simulator.Update(elapsedTime.ClockSeconds);
-            if (PlayerLocomotive?.Train?.BrakingTime == -2) // We just had a wagon with stuck brakes
+            float updaterTimeS = UpdaterProcess.Profiler.Wall.Value / 100.0f * elapsedTime.ClockSeconds; // Let simulator know how long updates are taking
+            Simulator.Update(elapsedTime.ClockSeconds, updaterTimeS);
+            if (PlayerLocomotive.Train.BrakingTime == -2) // We just had a wagon with stuck brakes
             {
                 LoadDefectCarSound(PlayerLocomotive.Train.Cars[-(int)PlayerLocomotive.Train.ContinuousBrakingTime], "BrakesStuck.sms");
             }
@@ -919,7 +920,7 @@ namespace Orts.Viewer3D
             // Update animations and sound for all train cars before proceeding
             foreach (TrainCarViewer car in World.Trains.Cars.Values)
             {
-                car.UpdateAnimations(elapsedTime);
+ //               car.UpdateAnimations(elapsedTime);
                 car.UpdateSoundPosition();
             }
 
@@ -1655,11 +1656,20 @@ namespace Orts.Viewer3D
                         {
                             foreach (var targetNode in animatedPart.MatrixIndexes)
                             {
-                                if (targetNode > trainCarShape.ResultMatrices.Length)
+                                if (!trainCarShape.SharedShape.StoredResultMatrixes.TryGetValue(trainCarShape.SharedShape.GetAnimationTargetNode(targetNode), out var matrix))
                                     continue;
                                 var matrixWorldLocation = trainCarShape.Location.WorldLocation;
-                                matrixWorldLocation.Location = (trainCarShape.ResultMatrices[targetNode] * trainCarShape.Location.XNAMatrix).Translation;
-                                matrixWorldLocation.Location.Z *= -1;
+                                if (controlRenderer.Control.ControlType.Type == CABViewControlTypes.ORTS_SCREEN_SELECT)
+                                {
+                                    matrixWorldLocation.Location = (trainCarShape.ResultMatrices[targetNode] * trainCarShape.Location.XNAMatrix).Translation;
+                                    matrixWorldLocation.Location.Z *= -1;
+                                }
+                                else
+                                { 
+                                    matrixWorldLocation.Location.X = matrix.Translation.X;
+                                    matrixWorldLocation.Location.Y = matrix.Translation.Y;
+                                    matrixWorldLocation.Location.Z = -matrix.Translation.Z;
+                                }
                                 Vector3 xnaCenter = Camera.XnaLocation(matrixWorldLocation);
                                 float d = ORTSMath.LineSegmentDistanceSq(xnaCenter, NearPoint, FarPoint);
                                 if (bestD > d)
@@ -1949,26 +1959,12 @@ namespace Orts.Viewer3D
 
         public void ToggleSwitchAhead(SwitchOrientation switchOrientation = SwitchOrientation.Any)
         {
-            if (PlayerTrain.ControlMode == Train.TRAIN_CONTROL.MANUAL)
-            {
-                PlayerTrain.ProcessRequestManualSetSwitch(Direction.Forward, switchOrientation);
-            }
-            else if (PlayerTrain.ControlMode == Train.TRAIN_CONTROL.EXPLORER)
-            {
-                PlayerTrain.ProcessRequestExplorerSetSwitch(Direction.Forward, switchOrientation);
-            }
+            Simulation.Signalling.Signals.RequestSetSwitch(PlayerTrain, Direction.Forward);
         }
 
         public void ToggleSwitchBehind(SwitchOrientation switchOrientation = SwitchOrientation.Any)
         {
-            if (PlayerTrain.ControlMode == Train.TRAIN_CONTROL.MANUAL)
-            {
-                PlayerTrain.ProcessRequestManualSetSwitch(Direction.Reverse, switchOrientation);
-            }
-            else if (PlayerTrain.ControlMode == Train.TRAIN_CONTROL.EXPLORER)
-            {
-                PlayerTrain.ProcessRequestExplorerSetSwitch(Direction.Reverse, switchOrientation);
-            }
+            Simulation.Signalling.Signals.RequestSetSwitch(PlayerTrain, Direction.Reverse);
         }
 
         internal void UncoupleBehind(int carPosition, bool cameraFollowCutCar = false)

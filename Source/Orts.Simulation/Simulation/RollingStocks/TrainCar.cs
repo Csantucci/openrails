@@ -322,7 +322,7 @@ namespace Orts.Simulation.RollingStocks
 
         public bool WheelSlip;  // true if locomotive wheels slipping
         public bool WheelSlipWarning;
-        public bool HuDIsWheelSlipWarninq;
+        public bool HuDIsWheelSlipWarning;
         public bool HuDIsWheelSlip;
         public bool WheelSkid;  // True if wagon wheels lock up.
         public float _AccelerationMpSS;
@@ -717,7 +717,7 @@ namespace Orts.Simulation.RollingStocks
 
         // For use by cameras, initialized in MSTSWagon class and its derived classes
         public List<PassengerViewPoint> PassengerViewpoints = new List<PassengerViewPoint>();
-        public List<PassengerViewPoint> CabViewpoints = new List<PassengerViewPoint>(); //three dimensional cab view point
+        public List<PassengerViewPoint> CabViewpoints;
         public List<ViewPoint> HeadOutViewpoints = new List<ViewPoint>();
 
         // Used by Curve Speed Method
@@ -2465,6 +2465,7 @@ public string GetCurveDirection()
         public virtual string GetDPDynamicBrakeStatus() { return null; }
         public virtual string GetMultipleUnitsConfiguration() { return null; }
         public virtual bool GetSanderOn() { return false; }
+        public virtual bool GetSandingOn() { return false; }
         protected bool WheelHasBeenSet = false; //indicating that the car shape has been loaded, thus no need to reset the wheels
 
         public TrainCar()

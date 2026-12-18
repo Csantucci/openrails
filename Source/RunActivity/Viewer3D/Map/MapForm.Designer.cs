@@ -71,6 +71,7 @@
             this.penaltyCheckbox = new System.Windows.Forms.CheckBox();
             this.preferGreenCheckbox = new System.Windows.Forms.CheckBox();
             this.allowJoiningCheckbox = new System.Windows.Forms.CheckBox();
+            this.chkAllowUserSwitch = new System.Windows.Forms.CheckBox();
             this.mapSettingsPanel = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.followMyTrainOnMap = new System.Windows.Forms.Button();
@@ -548,22 +549,34 @@
             this.multiplayerSettingsPanel.Margin = new System.Windows.Forms.Padding(0);
             this.multiplayerSettingsPanel.Name = "multiplayerSettingsPanel";
             this.multiplayerSettingsPanel.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
-            this.multiplayerSettingsPanel.Size = new System.Drawing.Size(200, 83);
+            this.multiplayerSettingsPanel.Size = new System.Drawing.Size(200, 102);
             this.multiplayerSettingsPanel.TabIndex = 1;
             this.multiplayerSettingsPanel.Visible = false;
-            // 
+            //
             // groupBox2
-            // 
+            //
+            this.groupBox2.Controls.Add(this.chkAllowUserSwitch);
             this.groupBox2.Controls.Add(this.penaltyCheckbox);
             this.groupBox2.Controls.Add(this.preferGreenCheckbox);
             this.groupBox2.Controls.Add(this.allowJoiningCheckbox);
             this.groupBox2.Location = new System.Drawing.Point(10, 0);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(180, 80);
+            this.groupBox2.Size = new System.Drawing.Size(180, 99);
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Multiplayer settings";
-            // 
+            //
+            // chkAllowUserSwitch
+            //
+            this.chkAllowUserSwitch.AutoSize = true;
+            this.chkAllowUserSwitch.Location = new System.Drawing.Point(7, 76);
+            this.chkAllowUserSwitch.Name = "chkAllowUserSwitch";
+            this.chkAllowUserSwitch.Size = new System.Drawing.Size(122, 17);
+            this.chkAllowUserSwitch.TabIndex = 3;
+            this.chkAllowUserSwitch.Text = "Allow manual switch";
+            this.chkAllowUserSwitch.UseVisualStyleBackColor = true;
+            this.chkAllowUserSwitch.CheckedChanged += new System.EventHandler(this.chkAllowUserSwitch_CheckedChanged);
+            //
             // penaltyCheckbox
             // 
             this.penaltyCheckbox.AutoSize = true;
@@ -1068,6 +1081,7 @@
         private System.Windows.Forms.CheckBox penaltyCheckbox;
         private System.Windows.Forms.CheckBox preferGreenCheckbox;
         private System.Windows.Forms.CheckBox allowJoiningCheckbox;
+        private System.Windows.Forms.CheckBox chkAllowUserSwitch;
         private System.Windows.Forms.NumericUpDown mapResolutionUpDown;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button followMyTrainOnMap;

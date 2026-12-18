@@ -299,7 +299,7 @@ namespace Orts.Viewer3D.Debugging
 
                     StartPosition = FormStartPosition.Manual;
                     this.Location = new System.Drawing.Point(
-                        ((int[])property.GetValue(Viewer.Settings, null))[0], 
+                        ((int[])property.GetValue(Viewer.Settings, null))[0],
                         ((int[])property.GetValue(Viewer.Settings, null))[1]);
 
                     mapViewer.Resize += c_ControlChanged;
@@ -870,7 +870,7 @@ namespace Orts.Viewer3D.Debugging
                     {
                         if (showTrainStateCheckbox.Checked)
                         {
-                            // 4:AI mode, 6:Mode, 7:Auth, 9:Signal, 12:Path
+                            // 4:AI mode, 6:Mode, 7:Auth, 9:Signal, 13:Path
                             var status = tTTrain.GetStatus(Viewer.MilepostUnitsMetric);
 
                             // Add in fields 4 and 7
@@ -879,8 +879,8 @@ namespace Orts.Viewer3D.Debugging
                             var statuses = $"{status[4]} {status[6]} {status[7]} {status[9]}";
 
                             // Add path if it contains any deadlock information
-                            if (MapDataProvider.ContainsDeadlockIndicators(status[12]))
-                                statuses += status[12];
+                            if (MapDataProvider.ContainsDeadlockIndicators(status[13]))
+                                statuses += status[13];
 
                             g.DrawString($"{shortName} {statuses}", trainFont, trainBrush, scaledItem);
                         }
@@ -1415,7 +1415,7 @@ namespace Orts.Viewer3D.Debugging
         }
 
         private bool mapBehindGameForm()
-        {        
+        {
             int mapX0 = Bounds.X;
             int mapY0 = Bounds.Y;
             int mapX1 = mapX0 + Size.Width;
@@ -2064,6 +2064,13 @@ namespace Orts.Viewer3D.Debugging
         private void preferGreenCheckbox_CheckedChanged(object sender, EventArgs e)
         {
             MPManager.PreferGreen = preferGreenCheckbox.Checked;
+        }
+
+        private void chkAllowUserSwitch_CheckedChanged(object sender, EventArgs e)
+        {
+            MPManager.AllowedManualSwitch = chkAllowUserSwitch.Checked;
+            if (chkAllowUserSwitch.Checked == true) { MPManager.BroadCast(new MSGMessage("All", "SwitchOK", "OK to switch").ToString()); }
+            else { MPManager.BroadCast(new MSGMessage("All", "SwitchWarning", "Cannot switch").ToString()); }
         }
 
         public bool AddNewMessage(double _, string msg)

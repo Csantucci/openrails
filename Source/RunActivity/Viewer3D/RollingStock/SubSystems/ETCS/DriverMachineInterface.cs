@@ -142,7 +142,7 @@ namespace Orts.Viewer3D.RollingStock.Subsystems.ETCS
                 path = System.IO.Path.Combine(Viewer.ContentPath, "ETCS", "mipmap-2", name);
             else
                 path = System.IO.Path.Combine(Viewer.ContentPath, "ETCS", name);
-            return SharedTextureManager.Get(Viewer.RenderProcess.GraphicsDevice, path);
+            return SharedTextureManager.LoadInternal(Viewer.RenderProcess.GraphicsDevice, path);
         }
         public void PrepareFrame(float elapsedSeconds)
         {
@@ -757,9 +757,12 @@ namespace Orts.Viewer3D.RollingStock.Subsystems.ETCS
         }
         public override void Draw(GraphicsDevice graphicsDevice)
         {
-            DMI.Draw(CabShaderControlView.SpriteBatch, new Point(DrawPosition.X, DrawPosition.Y));
-            CabShaderControlView.SpriteBatch.End();
-            CabShaderControlView.SpriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, null, DepthStencilState.Default, null, Shader);
+            DMI.Draw(ControlView.SpriteBatch, new Point(DrawPosition.X, DrawPosition.Y));
+            ControlView.SpriteBatch.End();
+            ControlView.SpriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, null, DepthStencilState.Default, null, Shader);
+ //           DMI.Draw(CabShaderControlView.SpriteBatch, new Point(DrawPosition.X, DrawPosition.Y));
+ //           CabShaderControlView.SpriteBatch.End();
+ //           CabShaderControlView.SpriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, null, DepthStencilState.Default, null, Shader);
         }
 
         public Rectangle DestinationRectangleGet()
@@ -868,9 +871,12 @@ namespace Orts.Viewer3D.RollingStock.Subsystems.ETCS
 
         public override void Draw(GraphicsDevice graphicsDevice)
         {
-            DMI.Draw(CabShaderControlView.SpriteBatch, new Point(DrawPosition.X, DrawPosition.Y));
-            CabShaderControlView.SpriteBatch.End();
-            CabShaderControlView.SpriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, null, DepthStencilState.Default, null, Shader);
+            DMI.Draw(ControlView.SpriteBatch, new Point(DrawPosition.X, DrawPosition.Y));
+            ControlView.SpriteBatch.End();
+            ControlView.SpriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, null, DepthStencilState.Default, null, Shader);
+//            DMI.Draw(CabShaderControlView.SpriteBatch, new Point(DrawPosition.X, DrawPosition.Y));
+//            CabShaderControlView.SpriteBatch.End();
+//            CabShaderControlView.SpriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, null, DepthStencilState.Default, null, Shader);
         }
 
         public Rectangle DestinationRectangleGet()

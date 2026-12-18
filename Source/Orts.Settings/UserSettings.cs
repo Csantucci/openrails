@@ -206,6 +206,8 @@ namespace ORTS.Settings
         public int DayAmbientLight { get; set; }
         [Default(AntiAliasingMethod.MSAA2x)]
         public int AntiAliasing { get; set; }
+        [Default(true)]
+        public bool GltfAnimations { get; set; }
 
         // Simulation settings:
         [Default(false)]
@@ -342,9 +344,11 @@ namespace ORTS.Settings
         public bool SaveCommands { get; set; }
         [Default(true)]
         public bool ReduceMemory { get; set; }
-
+        [Default(true)]
+        public bool ApplyBloom { get; set; }
         [Default(false)]
         public bool ExtendedPerformanceDump { get; set; }
+
 
         // Hidden settings:
         [Default(0)]

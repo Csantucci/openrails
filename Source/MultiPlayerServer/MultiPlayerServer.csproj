@@ -9,6 +9,7 @@
 		<ApplicationIcon>..\ORTS.ico</ApplicationIcon>
 		<RootNamespace>Orts.MultiPlayerServer</RootNamespace>
 		<LangVersion>10.0</LangVersion>
+		<Platforms>AnyCPU;x86</Platforms>
 </PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="System.IO.Pipelines" Version="6.0.0.0" />
