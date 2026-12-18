@@ -91,13 +91,18 @@ html_static_path = ['_static']
 # files. It must be a list of tuples (startdocname, targetname, title,
 # author, theme, toctree_only).
 latex_documents = [
-    ('index', 'Manual.tex', html_title, author, 'manual')
+    ('index', 'Manual.tex', html_title, author, 'manual'),
+    # The Weather Extension chapter alone, as a separate PDF (WeatherExtension.pdf)
+    ('weather-extension', 'WeatherExtension.tex', 'Open Rails NYMG Weather Extension', 'based on work of ExRail and on Open Rails NYMG', 'manual'),
 ]
 
 # If given, this must be the name of an image file (relative to the
 # configuration directory) that is the logo of the docs. It is placed at the
 # top of the title page. Default: None.
 latex_logo = 'images/cover_image.png'
+
+# Files copied to the LaTeX build folder: cover picture of WeatherExtension.pdf
+latex_additional_files = ['images/weather-extension-cover.png']
 
 latex_elements = {
     # Paper size option of the document class ('a4paper' or 'letterpaper')
@@ -113,7 +118,10 @@ latex_elements = {
     'fncychap': '\\usepackage[Sonny]{fncychap}',
 
     # Additional preamble content.
-    'preamble': '\\usepackage[default]{lato}\\usepackage{inconsolata}\\usepackage{amssymb}',
+    'preamble': '\\usepackage[default]{lato}\\usepackage{inconsolata}\\usepackage{amssymb}'
+        # WeatherExtension.pdf has its own cover picture instead of latex_logo
+        '\\AtBeginDocument{\\ifnum\\pdfstrcmp{\\jobname}{WeatherExtension}=0'
+        '\\renewcommand{\\sphinxlogo}{\\sphinxincludegraphics[width=\\linewidth]{weather-extension-cover.png}\\par}\\fi}',
 
     # The default is the empty string. Example: 'extraclassoptions':
     # 'openany' will allow chapters (for documents of the 'manual' type) to

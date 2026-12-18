@@ -148,7 +148,7 @@ namespace Menu
             this.labelLogo.Name = "labelLogo";
             this.labelLogo.Size = new System.Drawing.Size(237, 64);
             this.labelLogo.TabIndex = 11;
-            this.labelLogo.Text = "Open Rails NYMG WE";
+            this.labelLogo.Text = "Open Rails NYMG\r\nWeather Extension";
             this.labelLogo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.labelLogo.UseMnemonic = false;
             // 

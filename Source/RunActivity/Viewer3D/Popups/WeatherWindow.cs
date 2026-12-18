@@ -64,6 +64,7 @@ namespace Orts.Viewer3D.Popups
         };
 
         public EnuSelection EnmSelect = EnuSelection.Notselected;
+        public int SelectedColumn; // value column (0, 1 or 2) changed by the Weather Editor increase/decrease keys
         public Color Color_Selected = new Color(0xFF,0x9C,0x01);
         public Color Color_Unselected = Color.LightGray;
         public Color Color_ReLoaded = Color.GreenYellow;
@@ -305,6 +306,7 @@ namespace Orts.Viewer3D.Popups
             hbox.Add(Bnt_SaveWeathertype_Sel = new Label(boxWidth*2, Owner.TextFontDefault.Height," ◄Save Weather►",LabelAlignment.Left));
             Bnt_SaveWeathertype_Sel.Click += new Action<Control, Point>(Bnt_SaveWeathertype_Sel_Click);    
               
+            AddAllCellSelections();
             Console.Write( "Weather Window Gui Created");
             ClearLabelColor();
 
@@ -417,166 +419,62 @@ namespace Orts.Viewer3D.Popups
         }
 
 
-        void Bnt_PrecipParSize_Sel_Click(Control arg1, Point arg2)
+        // A click on a row name selects the row's first value; a click on a value selects that value.
+        // WeatherEditorIncrease / WeatherEditorDecrease then change the selected value.
+        void SelectCell(EnuSelection selection, Label rowLabel, int column, Label[] values)
         {
             ClearLabelColor();
-            EnmSelect = EnuSelection.PrecipParSize_Sel;
-            PrecipParSize1.Color = Color_Selected;
-            //PrecipParSize2.Color = Color_Selected; 
-            Bnt_PrecipParSize_Sel.Color = Color_Selected;
+            EnmSelect = selection;
+            SelectedColumn = column;
+            rowLabel.Color = Color_Selected;
+            values[column].Color = Color_Selected;
         }
 
-        void Bnt_VegMod_Sel_Click(Control arg1, Point arg2)
+        void AddCellSelection(EnuSelection selection, Label rowLabel, params Label[] values)
         {
-            ClearLabelColor();
-            EnmSelect = EnuSelection.VegMod_Sel;
-            VegDesatMod.Color  = Color_Selected;
-            VegBrightMod.Color = Color_Selected;
-            VegContMod.Color   = Color_Selected;
-            Bnt_VegMod_Sel.Color = Color_Selected;
+            for (var i = 0; i < values.Length; i++)
+            {
+                var column = i;
+                values[i].Click += (control, point) => SelectCell(selection, rowLabel, column, values);
+            }
         }
 
-        void Bnt_TerrMod_Sel_Click(Control arg1, Point arg2)
+        void AddAllCellSelections()
         {
-            ClearLabelColor();
-            EnmSelect = EnuSelection.TerrMod_Sel;
-            TerrDesatMod.Color  = Color_Selected;
-            TerrBrightMod.Color = Color_Selected;
-            TerrContMod.Color   = Color_Selected;
-            Bnt_TerrMod_Sel.Color = Color_Selected;
+            AddCellSelection(EnuSelection.Wind_Sel, Bnt_Wind_Sel, WindSpeed, WindDirSky);
+            AddCellSelection(EnuSelection.SkySunSize_Sel, Bnt_SkySunSize_Sel, SkySunSizeSunrise, SkySunSizeNoon, SkySunSizeSunset);
+            AddCellSelection(EnuSelection.SkyViewDistance_Sel, Bnt_SkyViewDistance_Sel, SkyVDSunrise, SkyVDNoon, SkyVDSunset);
+            AddCellSelection(EnuSelection.ScViewDistance_Sel, Bnt_ScViewDistance_Sel, ScVDSunrise, ScVDNoon, ScVDSunset);
+            AddCellSelection(EnuSelection.SkyFC_Sunrise_Sel, Bnt_SkyFC_Sunrise_Sel, SkyFCSunrise_R, SkyFCSunrise_G, SkyFCSunrise_B);
+            AddCellSelection(EnuSelection.SkyFC_Noon_Sel, Bnt_SkyFC_Noon_Sel, SkyFCNoon_R, SkyFCNoon_G, SkyFCNoon_B);
+            AddCellSelection(EnuSelection.SkyFC_Sunset_Sel, Bnt_SkyFC_Sunset_Sel, SkyFCSunset_R, SkyFCSunset_G, SkyFCSunset_B);
+            AddCellSelection(EnuSelection.ScFC_Sunrise_Sel, Bnt_ScFC_Sunrise_Sel, ScFCSunrise_R, ScFCSunrise_G, ScFCSunrise_B);
+            AddCellSelection(EnuSelection.ScFC_Noon_Sel, Bnt_ScFC_Noon_Sel, ScFCNoon_R, ScFCNoon_G, ScFCNoon_B);
+            AddCellSelection(EnuSelection.ScFC_Sunset_Sel, Bnt_ScFC_Sunset_Sel, ScFCSunset_R, ScFCSunset_G, ScFCSunset_B);
+            AddCellSelection(EnuSelection.Overcast, Bnt_Overcast_Sel, Overcast1, Overcast2, Overcast3);
+            AddCellSelection(EnuSelection.PrecipWind1_Sel, Bnt_PrecipWind1_Sel, PrecipWind1X, PrecipWind1Y, PrecipWind1Z);
+            AddCellSelection(EnuSelection.PrecipWind2_Sel, Bnt_PrecipWind2_Sel, PrecipWind2X, PrecipWind2Y, PrecipWind2Z);
+            AddCellSelection(EnuSelection.PrecipParSize_Sel, Bnt_PrecipParSize_Sel, PrecipParSize1);
+            AddCellSelection(EnuSelection.VegMod_Sel, Bnt_VegMod_Sel, VegDesatMod, VegBrightMod, VegContMod);
+            AddCellSelection(EnuSelection.TerrMod_Sel, Bnt_TerrMod_Sel, TerrDesatMod, TerrBrightMod, TerrContMod);
         }
 
-        void Bnt_PrecipWind1_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            EnmSelect = EnuSelection.PrecipWind1_Sel;
-            PrecipWind1X.Color = Color_Selected;
-            PrecipWind1Y.Color = Color_Selected;
-            PrecipWind1Z.Color = Color_Selected;
-            Bnt_PrecipWind1_Sel.Color = Color_Selected;
-        }
-
-        void Bnt_PrecipWind2_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            EnmSelect = EnuSelection.PrecipWind2_Sel;
-            PrecipWind2X.Color = Color_Selected;
-            PrecipWind2Y.Color = Color_Selected;
-            PrecipWind2Z.Color = Color_Selected;
-            Bnt_PrecipWind2_Sel.Color = Color_Selected;
-        }
-
-        void Bnt_SkySunSize_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            EnmSelect = EnuSelection.SkySunSize_Sel;
-            Bnt_SkySunSize_Sel.Color = Color_Selected;
-            SkySunSizeSunrise.Color  = Color_Selected;
-            SkySunSizeNoon.Color     = Color_Selected;
-            SkySunSizeSunset.Color   = Color_Selected; 
-            SkySunSizeCurrent.Color  = Color_Selected;
-        }
- 
-        void Bnt_Overcast_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            EnmSelect = EnuSelection.Overcast;
-            Bnt_Overcast_Sel.Color = Color_Selected;
-            Overcast1.Color = Color_Selected;
-            Overcast2.Color = Color_Selected;
-            Overcast3.Color = Color_Selected;
-        }
-
-        void Bnt_Wind_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_Wind_Sel.Color = Color_Selected;
-            WindSpeed.Color = Color_Selected;
-            WindDirSky.Color = Color_Selected;
-            EnmSelect = EnuSelection.Wind_Sel;
-        }
-
-        void Bnt_ScViewDistance_sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_ScViewDistance_Sel.Color = Color_Selected;
-            ScVDSunrise.Color = Color_Selected;
-            ScVDNoon.Color    = Color_Selected;
-            ScVDSunset.Color  = Color_Selected;
-            ScVDPrecentMix.Color  = Color_Selected;
-            EnmSelect = EnuSelection.ScViewDistance_Sel;
-        }
-
-        void Bnt_SkyViewDistance_sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_SkyViewDistance_Sel.Color = Color_Selected;
-            SkyVDSunrise.Color = Color_Selected;
-            SkyVDNoon.Color    = Color_Selected;
-            SkyVDSunset.Color  = Color_Selected;
-            SkyVDPrecentMix.Color = Color_Selected;
-            EnmSelect = EnuSelection.SkyViewDistance_Sel;
-        }
-
-        void Bnt_ScFC_Sunrise_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_ScFC_Sunrise_Sel.Color = Color_Selected;
-            ScFCSunrise_R.Color = Color_Selected;
-            ScFCSunrise_G.Color = Color_Selected;
-            ScFCSunrise_B.Color = Color_Selected;
-            EnmSelect = EnuSelection.ScFC_Sunrise_Sel;
-        }
-
-        void Bnt_ScFC_Noon_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_ScFC_Noon_Sel.Color = Color_Selected;
-            ScFCNoon_R.Color = Color_Selected;
-            ScFCNoon_G.Color = Color_Selected;
-            ScFCNoon_B.Color = Color_Selected;
-            EnmSelect = EnuSelection.ScFC_Noon_Sel;
-        }
-
-        void Bnt_ScFC_Sunset_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_ScFC_Sunset_Sel.Color = Color_Selected;
-            ScFCSunset_R.Color = Color_Selected;
-            ScFCSunset_G.Color = Color_Selected;
-            ScFCSunset_B.Color = Color_Selected;
-            EnmSelect = EnuSelection.ScFC_Sunset_Sel;
-        }
-
-        void Bnt_SkyFC_Sunrise_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_SkyFC_Sunrise_Sel.Color = Color_Selected;
-            SkyFCSunrise_R.Color = Color_Selected;
-            SkyFCSunrise_G.Color = Color_Selected;
-            SkyFCSunrise_B.Color = Color_Selected;
-            EnmSelect = EnuSelection.SkyFC_Sunrise_Sel;
-        }
-
-        void Bnt_SkyFC_Noon_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_SkyFC_Noon_Sel.Color = Color_Selected;
-            SkyFCNoon_R.Color = Color_Selected;
-            SkyFCNoon_G.Color = Color_Selected;
-            SkyFCNoon_B.Color = Color_Selected;
-            EnmSelect = EnuSelection.SkyFC_Noon_Sel;
-        }
-
-        void Bnt_SkyFC_Sunset_Sel_Click(Control arg1, Point arg2)
-        {
-            ClearLabelColor();
-            Bnt_SkyFC_Sunset_Sel.Color = Color_Selected;
-            SkyFCSunset_R.Color = Color_Selected;
-            SkyFCSunset_G.Color = Color_Selected;
-            SkyFCSunset_B.Color = Color_Selected;
-            EnmSelect = EnuSelection.SkyFC_Sunset_Sel;
-        }
+        void Bnt_PrecipParSize_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.PrecipParSize_Sel, Bnt_PrecipParSize_Sel, 0, new[] { PrecipParSize1 });
+        void Bnt_VegMod_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.VegMod_Sel, Bnt_VegMod_Sel, 0, new[] { VegDesatMod });
+        void Bnt_TerrMod_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.TerrMod_Sel, Bnt_TerrMod_Sel, 0, new[] { TerrDesatMod });
+        void Bnt_PrecipWind1_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.PrecipWind1_Sel, Bnt_PrecipWind1_Sel, 0, new[] { PrecipWind1X });
+        void Bnt_PrecipWind2_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.PrecipWind2_Sel, Bnt_PrecipWind2_Sel, 0, new[] { PrecipWind2X });
+        void Bnt_SkySunSize_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.SkySunSize_Sel, Bnt_SkySunSize_Sel, 0, new[] { SkySunSizeSunrise });
+        void Bnt_Overcast_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.Overcast, Bnt_Overcast_Sel, 0, new[] { Overcast1 });
+        void Bnt_Wind_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.Wind_Sel, Bnt_Wind_Sel, 0, new[] { WindSpeed });
+        void Bnt_ScViewDistance_sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.ScViewDistance_Sel, Bnt_ScViewDistance_Sel, 0, new[] { ScVDSunrise });
+        void Bnt_SkyViewDistance_sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.SkyViewDistance_Sel, Bnt_SkyViewDistance_Sel, 0, new[] { SkyVDSunrise });
+        void Bnt_ScFC_Sunrise_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.ScFC_Sunrise_Sel, Bnt_ScFC_Sunrise_Sel, 0, new[] { ScFCSunrise_R });
+        void Bnt_ScFC_Noon_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.ScFC_Noon_Sel, Bnt_ScFC_Noon_Sel, 0, new[] { ScFCNoon_R });
+        void Bnt_ScFC_Sunset_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.ScFC_Sunset_Sel, Bnt_ScFC_Sunset_Sel, 0, new[] { ScFCSunset_R });
+        void Bnt_SkyFC_Sunrise_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.SkyFC_Sunrise_Sel, Bnt_SkyFC_Sunrise_Sel, 0, new[] { SkyFCSunrise_R });
+        void Bnt_SkyFC_Noon_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.SkyFC_Noon_Sel, Bnt_SkyFC_Noon_Sel, 0, new[] { SkyFCNoon_R });
+        void Bnt_SkyFC_Sunset_Sel_Click(Control arg1, Point arg2) => SelectCell(EnuSelection.SkyFC_Sunset_Sel, Bnt_SkyFC_Sunset_Sel, 0, new[] { SkyFCSunset_R });
 
         void Bnt_ReloadWeathertype_Sel_Click(Control arg1, Point arg2)
         {   

@@ -1,0 +1,75 @@
+How to build the Open Rails manual (PDF and HTML)
+==================================================
+
+The manual is in Source\Documentation\Manual. It is built with Sphinx and
+LaTeX inside a Docker container, so nothing else has to be installed on
+Windows apart from Docker Desktop.
+
+
+1. Start Docker Desktop
+-----------------------
+
+Docker Desktop is in:
+
+    C:\Program Files\Docker\Docker\Docker Desktop.exe
+
+Start it (double-click, or in PowerShell):
+
+    & "C:\Program Files\Docker\Docker\Docker Desktop.exe"
+
+Wait until the Docker Desktop window shows "Engine running".
+
+
+2. Go to the manual folder
+--------------------------
+
+In PowerShell:
+
+    cd C:\NoSistema\OR_officina\or_WORK\Git_ORTS_source_mio\Source\Documentation\Manual
+
+
+3. Build
+--------
+
+PDF (full manual and Weather Extension chapter):
+
+    docker run --rm -v "${PWD}:/docs" -w /docs or-manual-docs make latexpdf
+
+    Results:  _build\latex\Manual.pdf
+              _build\latex\WeatherExtension.pdf
+
+HTML:
+
+    docker run --rm -v "${PWD}:/docs" -w /docs or-manual-docs make html
+
+    Result:   _build\html  (open _build\html\index.html in a browser;
+              the Weather Extension page is weather-extension.html)
+
+Clear old output before a fresh build:
+
+    docker run --rm -v "${PWD}:/docs" -w /docs or-manual-docs make clean
+
+
+Notes
+-----
+
+- Close any PDF opened from _build\latex before building: Windows locks
+  open files and the build cannot overwrite them.
+
+- The build shows many warnings about the older chapters of the OR manual;
+  they are harmless. If a LaTeX error stops the build of Manual.pdf, make
+  does not go on to WeatherExtension.pdf: fix the error (for example a
+  missing picture in Manual\images) and build again.
+
+- "or-manual-docs" is a Docker image built from
+  Manual\.devcontainer\Dockerfile. It stays on the computer (about 4.5 GB).
+  If it has been deleted, recreate it once, from the Manual folder, with:
+
+      docker build -t or-manual-docs .devcontainer
+
+  The first time this downloads the sphinxdoc/sphinx-latexpdf image from
+  Docker Hub.
+
+- The Weather Extension PDF is defined in Manual\conf.py
+  (latex_documents). Its cover picture is
+  Manual\images\weather-extension-cover.png.

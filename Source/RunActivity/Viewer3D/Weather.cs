@@ -3082,32 +3082,39 @@ void UpdateSoundSources()
             }
             
             // Swich Gui selected item
+            // One pair of keys changes the value cell the user clicked (column 0, 1 or 2 of the selected row)
+            var increase = UserInput.IsDown(UserCommand.WeatherEditorIncrease);
+            var decrease = UserInput.IsDown(UserCommand.WeatherEditorDecrease);
+            var column = Viewer.WeatherEditorWindow.SelectedColumn;
+            bool c0Up = increase && column == 0, c0Dn = decrease && column == 0;
+            bool c1Up = increase && column == 1, c1Dn = decrease && column == 1;
+            bool c2Up = increase && column == 2, c2Dn = decrease && column == 2;
             switch (Viewer.WeatherEditorWindow.EnmSelect)
             {
                 // Scenery Fog Color Sunrise
                 case Popups.WeatherEditorWindow.EnuSelection.ScFC_Sunrise_Sel:
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.R += 1;
                         Viewer.WeatherEditorWindow.ScFCSunrise_R.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.R.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.R -= 1;
                         Viewer.WeatherEditorWindow.ScFCSunrise_R.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.R.ToString();
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.G += 1;
                         Viewer.WeatherEditorWindow.ScFCSunrise_G.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.G.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                        Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.G -= 1;
                         Viewer.WeatherEditorWindow.ScFCSunrise_G.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.G.ToString();
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.B += 1;
                         Viewer.WeatherEditorWindow.ScFCSunrise_B.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.B.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.B -= 1;
                         Viewer.WeatherEditorWindow.ScFCSunrise_B.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunrise.B.ToString();
                     }        
@@ -3116,27 +3123,27 @@ void UpdateSoundSources()
                 // Scenery Fog Color Noon
                 case Popups.WeatherEditorWindow.EnuSelection.ScFC_Noon_Sel:
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Noon.R += 1;
                         Viewer.WeatherEditorWindow.ScFCNoon_R.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Noon.R.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Noon.R -= 1;
                         Viewer.WeatherEditorWindow.ScFCNoon_R.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Noon.R.ToString();
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Noon.G += 1;
                         Viewer.WeatherEditorWindow.ScFCNoon_G.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Noon.G.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Noon.G -= 1;
                         Viewer.WeatherEditorWindow.ScFCNoon_G.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Noon.G.ToString();
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Noon.B += 1;
                         Viewer.WeatherEditorWindow.ScFCNoon_B.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Noon.B.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Noon.B -= 1;
                         Viewer.WeatherEditorWindow.ScFCNoon_B.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Noon.B.ToString();
                     }        
@@ -3145,27 +3152,27 @@ void UpdateSoundSources()
                 // Scenery Fog Color Sunset
                 case Popups.WeatherEditorWindow.EnuSelection.ScFC_Sunset_Sel:
                                     
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.R += 1;
                         Viewer.WeatherEditorWindow.ScFCSunset_R.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.R.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.R -= 1;
                         Viewer.WeatherEditorWindow.ScFCSunset_R.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.R.ToString();
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.G += 1;
                         Viewer.WeatherEditorWindow.ScFCSunset_G.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.G.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.G -= 1;
                         Viewer.WeatherEditorWindow.ScFCSunset_G.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.G.ToString();
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.B += 1;
                         Viewer.WeatherEditorWindow.ScFCSunset_B.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.B.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.B -= 1;
                         Viewer.WeatherEditorWindow.ScFCSunset_B.Text = Viewer.World.WeatherControl.Weather.SceneryFog_Sunset.B.ToString();
                     }        
@@ -3174,27 +3181,27 @@ void UpdateSoundSources()
                 // Sky Fog Color Sunrise
                 case Popups.WeatherEditorWindow.EnuSelection.SkyFC_Sunrise_Sel:
                     
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.R += 1;
                         Viewer.WeatherEditorWindow.SkyFCSunrise_R.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.R.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.R -= 1;
                         Viewer.WeatherEditorWindow.SkyFCSunrise_R.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.R.ToString();
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.G += 1;
                         Viewer.WeatherEditorWindow.SkyFCSunrise_G.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.G.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                        Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.G -= 1;
                         Viewer.WeatherEditorWindow.SkyFCSunrise_G.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.G.ToString();
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.B += 1;
                         Viewer.WeatherEditorWindow.SkyFCSunrise_B.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.B.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.B -= 1;
                         Viewer.WeatherEditorWindow.SkyFCSunrise_B.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunrise.B.ToString();
                     }        
@@ -3203,29 +3210,29 @@ void UpdateSoundSources()
                 // Sky Fog Color Noon
                 case Popups.WeatherEditorWindow.EnuSelection.SkyFC_Noon_Sel:
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Noon.R += 1;
                         Viewer.WeatherEditorWindow.SkyFCNoon_R.Text = Viewer.World.WeatherControl.Weather.SkyFog_Noon.R.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Noon.R -= 1;
                         Viewer.WeatherEditorWindow.SkyFCNoon_R.Text = Viewer.World.WeatherControl.Weather.SkyFog_Noon.R.ToString();
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Noon.G += 1;
                         Viewer.WeatherEditorWindow.SkyFCNoon_G.Text = Viewer.World.WeatherControl.Weather.SkyFog_Noon.G.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Noon.G -= 1;
                         Viewer.WeatherEditorWindow.SkyFCNoon_G.Text = Viewer.World.WeatherControl.Weather.SkyFog_Noon.G.ToString();
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Noon.B += 1;
                         Viewer.WeatherEditorWindow.SkyFCNoon_B.Text = Viewer.World.WeatherControl.Weather.SkyFog_Noon.B.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Noon.B -= 1;
                         Viewer.WeatherEditorWindow.SkyFCNoon_B.Text = Viewer.World.WeatherControl.Weather.SkyFog_Noon.B.ToString();
                     }        
@@ -3234,29 +3241,29 @@ void UpdateSoundSources()
                 // Sky Fog Color Sunset
                 case Popups.WeatherEditorWindow.EnuSelection.SkyFC_Sunset_Sel:
                                     
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunset.R += 1;
                         Viewer.WeatherEditorWindow.SkyFCSunset_R.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunset.R.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunset.R -= 1;
                         Viewer.WeatherEditorWindow.SkyFCSunset_R.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunset.R.ToString();
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunset.G += 1;
                         Viewer.WeatherEditorWindow.SkyFCSunset_G.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunset.G.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunset.G -= 1;
                         Viewer.WeatherEditorWindow.SkyFCSunset_G.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunset.G.ToString();
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunset.B += 1;
                         Viewer.WeatherEditorWindow.SkyFCSunset_B.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunset.B.ToString();
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFog_Sunset.B -= 1;
                         Viewer.WeatherEditorWindow.SkyFCSunset_B.Text = Viewer.World.WeatherControl.Weather.SkyFog_Sunset.B.ToString();
                     } 
@@ -3266,29 +3273,29 @@ void UpdateSoundSources()
                 // Scenery View Distance - Sunrise/Noon/sunset
                 case Popups.WeatherEditorWindow.EnuSelection.ScViewDistance_Sel:
                                     
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFogDistance_Sunrise += 10;
                         Viewer.WeatherEditorWindow.ScVDSunrise.Text = Viewer.World.WeatherControl.Weather.SceneryFogDistance_Sunrise.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFogDistance_Sunrise -= 10;
                         Viewer.WeatherEditorWindow.ScVDSunrise.Text = Viewer.World.WeatherControl.Weather.SceneryFogDistance_Sunrise.ToString("0.00");
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFogDistance_Noon += 10;
                         Viewer.WeatherEditorWindow.ScVDNoon.Text = Viewer.World.WeatherControl.Weather.SceneryFogDistance_Noon.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFogDistance_Noon -= 10;
                         Viewer.WeatherEditorWindow.ScVDNoon.Text = Viewer.World.WeatherControl.Weather.SceneryFogDistance_Noon.ToString("0.00");
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SceneryFogDistance_Sunset += 10;
                         Viewer.WeatherEditorWindow.ScVDSunset.Text = Viewer.World.WeatherControl.Weather.SceneryFogDistance_Sunset.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SceneryFogDistance_Sunset -= 10;
                         Viewer.WeatherEditorWindow.ScVDSunset.Text = Viewer.World.WeatherControl.Weather.SceneryFogDistance_Sunset.ToString("0.00");
                     }
@@ -3298,29 +3305,29 @@ void UpdateSoundSources()
                 // Sky View Distance - Sunrise/Noon/sunset
                 case Popups.WeatherEditorWindow.EnuSelection.SkyViewDistance_Sel:
            
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SkyFogDistance_Sunrise += 10;
                         Viewer.WeatherEditorWindow.SkyVDSunrise.Text = Viewer.World.WeatherControl.Weather.SkyFogDistance_Sunrise.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFogDistance_Sunrise -= 10;
                         Viewer.WeatherEditorWindow.SkyVDSunrise.Text = Viewer.World.WeatherControl.Weather.SkyFogDistance_Sunrise.ToString("0.00");
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SkyFogDistance_Noon += 10;
                         Viewer.WeatherEditorWindow.SkyVDNoon.Text = Viewer.World.WeatherControl.Weather.SkyFogDistance_Noon.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFogDistance_Noon -= 10;
                         Viewer.WeatherEditorWindow.SkyVDNoon.Text = Viewer.World.WeatherControl.Weather.SkyFogDistance_Noon.ToString("0.00");
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SkyFogDistance_Sunset += 10;
                         Viewer.WeatherEditorWindow.SkyVDSunset.Text = Viewer.World.WeatherControl.Weather.SkyFogDistance_Sunset.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SkyFogDistance_Sunset -= 10;
                         Viewer.WeatherEditorWindow.SkyVDSunset.Text = Viewer.World.WeatherControl.Weather.SkyFogDistance_Sunset.ToString("0.00");
                     } 
@@ -3330,20 +3337,20 @@ void UpdateSoundSources()
                 // Wind speed & Direction
                 case Popups.WeatherEditorWindow.EnuSelection.Wind_Sel:
            
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.WindSpeed += .1f;
                         Viewer.WeatherEditorWindow.WindSpeed.Text = Viewer.World.WeatherControl.Weather.WindSpeed.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.WindSpeed -= .1f;
                         Viewer.WeatherEditorWindow.WindSpeed.Text = Viewer.World.WeatherControl.Weather.WindSpeed.ToString("0.00");
                     }        
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.WindDirectionSky += .01f;
                         Viewer.WeatherEditorWindow.WindDirSky.Text = Viewer.World.WeatherControl.Weather.WindDirectionSky.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.WindDirectionSky -= .01f;
                         Viewer.WeatherEditorWindow.WindDirSky.Text = Viewer.World.WeatherControl.Weather.WindDirectionSky.ToString("0.00");
                     }        
@@ -3352,27 +3359,27 @@ void UpdateSoundSources()
                 // Overcast 1,2,3
                 case Popups.WeatherEditorWindow.EnuSelection.Overcast:
            
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.OvercastFactor +=  .01f;
                         Viewer.WeatherEditorWindow.Overcast1.Text = Viewer.World.WeatherControl.Weather.OvercastFactor.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.OvercastFactor -=  .01f;
                         Viewer.WeatherEditorWindow.Overcast1.Text = Viewer.World.WeatherControl.Weather.OvercastFactor.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.OvercastFactor2 += .01f;
                         Viewer.WeatherEditorWindow.Overcast2.Text = Viewer.World.WeatherControl.Weather.OvercastFactor2.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.OvercastFactor2 -= .01f;
                         Viewer.WeatherEditorWindow.Overcast2.Text = Viewer.World.WeatherControl.Weather.OvercastFactor2.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.OvercastFactor3 += .01f;
                         Viewer.WeatherEditorWindow.Overcast3.Text = Viewer.World.WeatherControl.Weather.OvercastFactor3.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.OvercastFactor3 -= .01f;
                         Viewer.WeatherEditorWindow.Overcast3.Text = Viewer.World.WeatherControl.Weather.OvercastFactor3.ToString("0.00");
                     }   
@@ -3381,27 +3388,27 @@ void UpdateSoundSources()
                 // Sun Size
                 case Popups.WeatherEditorWindow.EnuSelection.SkySunSize_Sel:
 
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.SunSize_Sunrise +=  .025f;
                         Viewer.WeatherEditorWindow.SkySunSizeSunrise.Text = Viewer.World.WeatherControl.Weather.SunSize_Sunrise.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.SunSize_Sunrise -=  .025f;
                         Viewer.WeatherEditorWindow.SkySunSizeSunrise.Text = Viewer.World.WeatherControl.Weather.SunSize_Sunrise.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.SunSize_Noon += .025f;
                         Viewer.WeatherEditorWindow.SkySunSizeNoon.Text = Viewer.World.WeatherControl.Weather.SunSize_Noon.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.SunSize_Noon -= .025f;
                         Viewer.WeatherEditorWindow.SkySunSizeNoon.Text = Viewer.World.WeatherControl.Weather.SunSize_Noon.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.SunSize_Sunset += .025f;
                         Viewer.WeatherEditorWindow.SkySunSizeSunset.Text = Viewer.World.WeatherControl.Weather.SunSize_Sunset.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.SunSize_Sunset -= .025f;
                         Viewer.WeatherEditorWindow.SkySunSizeSunset.Text = Viewer.World.WeatherControl.Weather.SunSize_Sunset.ToString("0.00");
                     } 
@@ -3413,27 +3420,27 @@ void UpdateSoundSources()
                 // Precipitation Wind 1
                 case Popups.WeatherEditorWindow.EnuSelection.PrecipWind1_Sel:
                         
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.PrecipWind1.X +=  .1f;
                         Viewer.WeatherEditorWindow.PrecipWind1X.Text = Viewer.World.WeatherControl.Weather.PrecipWind1.X.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.PrecipWind1.X -=  .1f;
                         Viewer.WeatherEditorWindow.PrecipWind1X.Text = Viewer.World.WeatherControl.Weather.PrecipWind1.X.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                       Viewer.World.WeatherControl.Weather.PrecipWind1.Y += .1f;
                         Viewer.WeatherEditorWindow.PrecipWind1Y.Text = Viewer.World.WeatherControl.Weather.PrecipWind1.Y.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.PrecipWind1.Y -= .1f;
                         Viewer.WeatherEditorWindow.PrecipWind1Y.Text = Viewer.World.WeatherControl.Weather.PrecipWind1.Y.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.PrecipWind1.Z += .1f;
                         Viewer.WeatherEditorWindow.PrecipWind1Z.Text = Viewer.World.WeatherControl.Weather.PrecipWind1.Z.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.PrecipWind1.Z -= .1f;
                         Viewer.WeatherEditorWindow.PrecipWind1Z.Text = Viewer.World.WeatherControl.Weather.PrecipWind1.Z.ToString("0.00");
                     }  
@@ -3442,27 +3449,27 @@ void UpdateSoundSources()
                 // Precipitation Wind 1
                 case Popups.WeatherEditorWindow.EnuSelection.PrecipWind2_Sel:
                         
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.PrecipWind2.X +=  .1f;
                         Viewer.WeatherEditorWindow.PrecipWind2X.Text = Viewer.World.WeatherControl.Weather.PrecipWind2.X.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.PrecipWind2.X -=  .1f;
                         Viewer.WeatherEditorWindow.PrecipWind2X.Text = Viewer.World.WeatherControl.Weather.PrecipWind2.X.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                       Viewer.World.WeatherControl.Weather.PrecipWind2.Y += .1f;
                         Viewer.WeatherEditorWindow.PrecipWind2Y.Text = Viewer.World.WeatherControl.Weather.PrecipWind2.Y.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.PrecipWind2.Y -= .1f;
                         Viewer.WeatherEditorWindow.PrecipWind2Y.Text = Viewer.World.WeatherControl.Weather.PrecipWind2.Y.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.PrecipWind2.Z += .1f;
                         Viewer.WeatherEditorWindow.PrecipWind2Z.Text = Viewer.World.WeatherControl.Weather.PrecipWind2.Z.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.PrecipWind2.Z -= .1f;
                         Viewer.WeatherEditorWindow.PrecipWind2Z.Text = Viewer.World.WeatherControl.Weather.PrecipWind2.Z.ToString("0.00");
                     }  
@@ -3471,27 +3478,27 @@ void UpdateSoundSources()
                 // Vegetation Color Control
                 case Popups.WeatherEditorWindow.EnuSelection.VegMod_Sel:
                         
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.VegetationDesatuationModifier += .02f;
                         Viewer.WeatherEditorWindow.VegDesatMod.Text = Viewer.World.WeatherControl.Weather.VegetationDesatuationModifier.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.VegetationDesatuationModifier -= .02f;
                         Viewer.WeatherEditorWindow.VegDesatMod.Text = Viewer.World.WeatherControl.Weather.VegetationDesatuationModifier.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                         Viewer.World.WeatherControl.Weather.VegetationBrightnessModifier += .02f;
                         Viewer.WeatherEditorWindow.VegBrightMod.Text = Viewer.World.WeatherControl.Weather.VegetationBrightnessModifier.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.VegetationBrightnessModifier -= .02f;
                         Viewer.WeatherEditorWindow.VegBrightMod.Text = Viewer.World.WeatherControl.Weather.VegetationBrightnessModifier.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.VegetationContrastModifier += .02f;
                         Viewer.WeatherEditorWindow.VegContMod.Text = Viewer.World.WeatherControl.Weather.VegetationContrastModifier.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.VegetationContrastModifier -= .02f;
                         Viewer.WeatherEditorWindow.VegContMod.Text = Viewer.World.WeatherControl.Weather.VegetationContrastModifier.ToString("0.00");
                     }  
@@ -3500,27 +3507,27 @@ void UpdateSoundSources()
                 // Vegetation Color Control
                 case Popups.WeatherEditorWindow.EnuSelection.TerrMod_Sel:
                         
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.TerrainDesatuationModifier += .02f;
                         Viewer.WeatherEditorWindow.TerrDesatMod.Text = Viewer.World.WeatherControl.Weather.TerrainDesatuationModifier.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.TerrainDesatuationModifier -= .02f;
                         Viewer.WeatherEditorWindow.TerrDesatMod.Text = Viewer.World.WeatherControl.Weather.TerrainDesatuationModifier.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                    if (c1Up) {
                       Viewer.World.WeatherControl.Weather.TerrainBrightnessModifier += .02f;
                         Viewer.WeatherEditorWindow.TerrBrightMod.Text = Viewer.World.WeatherControl.Weather.TerrainBrightnessModifier.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.TerrainBrightnessModifier -= .02f;
                         Viewer.WeatherEditorWindow.TerrBrightMod.Text = Viewer.World.WeatherControl.Weather.TerrainBrightnessModifier.ToString("0.00");
                     }        
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgUp)) {
+                    if (c2Up) {
                         Viewer.World.WeatherControl.Weather.TerrainContrastModifier += .02f;
                         Viewer.WeatherEditorWindow.TerrContMod.Text = Viewer.World.WeatherControl.Weather.TerrainContrastModifier.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_PgDn)) {
+                    if (c2Dn) {
                         Viewer.World.WeatherControl.Weather.TerrainContrastModifier -= .02f;
                         Viewer.WeatherEditorWindow.TerrContMod.Text = Viewer.World.WeatherControl.Weather.TerrainContrastModifier.ToString("0.00");
                     }  
@@ -3529,20 +3536,20 @@ void UpdateSoundSources()
                 // Precipitation particle size 1
                 case Popups.WeatherEditorWindow.EnuSelection.PrecipParSize_Sel:
                         
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Insert)) {
+                    if (c0Up) {
                         Viewer.World.WeatherControl.Weather.ParticleSize1 += .02f;
                         Viewer.WeatherEditorWindow.PrecipParSize1.Text = Viewer.World.WeatherControl.Weather.ParticleSize1.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_Delete)) {
+                    if (c0Dn) {
                         Viewer.World.WeatherControl.Weather.ParticleSize1 -= .02f;
                         Viewer.WeatherEditorWindow.PrecipParSize1.Text = Viewer.World.WeatherControl.Weather.ParticleSize1.ToString("0.00");
                     }        
                     /* Only one shader, todo: create two or options?
-                     * if (UserInput.IsDown(UserCommand.Weather_Control_Home)) {
+                     * if (c1Up) {
                         Viewer.World.WeatherControl.Weather.ParticleSize2 += .02f;
                         Viewer.WeatherEditorWindow.PrecipParSize2.Text = Viewer.World.WeatherControl.Weather.ParticleSize2.ToString("0.00");
                     }
-                    if (UserInput.IsDown(UserCommand.Weather_Control_End)) {
+                    if (c1Dn) {
                         Viewer.World.WeatherControl.Weather.ParticleSize2 -= .02f;
                         Viewer.WeatherEditorWindow.PrecipParSize2.Text = Viewer.World.WeatherControl.Weather.ParticleSize2.ToString("0.00");
                     }

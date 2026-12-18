@@ -104,12 +104,8 @@ namespace ORTS.Common.Input
         [GetString("Debug Precipitation Liquidity Increase")] DebugPrecipitationLiquidityIncrease,
         [GetString("Debug Precipitation Liquidity Decrease")] DebugPrecipitationLiquidityDecrease,
 
-        [GetString("Weather_Control_Insert")]   Weather_Control_Insert,
-        [GetString("Weather_Control_Delete")] Weather_Control_Delete,
-        [GetString("Weather_Control_Home")]   Weather_Control_Home,
-        [GetString("Weather_Control_End")] Weather_Control_End,
-        [GetString("Weather_Control_PgUp")]   Weather_Control_PgUp,
-        [GetString("Weather_Control_PgDn")] Weather_Control_PgDn,
+        [GetString("Weather Editor Increase Value")] WeatherEditorIncrease,
+        [GetString("Weather Editor Decrease Value")] WeatherEditorDecrease,
 
         [GetString("DebugWeatherSave")] DebugWeatherSave,
         

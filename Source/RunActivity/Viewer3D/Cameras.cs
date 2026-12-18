@@ -521,23 +521,20 @@ namespace Orts.Viewer3D
             return delta * mouseMovementPixels;
         }
 
-        bool RightClickToggle = false;
+        // Mouse look is active only while the right mouse button is held down, as in standard Open Rails
+        static bool RightClickToggle => UserInput.IsMouseRightButtonDown;
         protected virtual void RotateByMouse()
-        {  
-            if (RightClickToggle) // (UserInput.IsMouseRightButtonDown) 
+        {
+            if (RightClickToggle)
             {
-                // Mouse movement doesn't use 'var speed' because the MouseMove 
-                // parameters are already scaled down with increasing frame rates, 
+                // Mouse movement doesn't use 'var speed' because the MouseMove
+                // parameters are already scaled down with increasing frame rates,
                 RotationXRadians += GetMouseDelta(UserInput.MouseMoveY);
                 RotationYRadians += GetMouseDelta(UserInput.MouseMoveX);
             }
             // Support for replaying mouse movements
             if (UserInput.IsMouseRightButtonPressed)
-            {   
-                // Toggels the mouse instead of holding right button down
-                if(!RightClickToggle)  { RightClickToggle = true; } 
-                else { RightClickToggle = false;  }
-                
+            {
                 Viewer.CheckReplaying();
                 CommandStartTime = Viewer.Simulator.ClockTime;
             }

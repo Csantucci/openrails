@@ -26,6 +26,7 @@ Open Rails Manual
     sound
     cabs
     features-route
+    weather-extension
     developing
     issues
     malfunction
