@@ -31,15 +31,21 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
 {
     public class Pantographs : ISubSystem<Pantographs>
     {
-        public static readonly int MinPantoID = 1; // minimum value of PantoID, applies to Pantograph 1
-        public static readonly int MaxPantoID = 4; // maximum value of PantoID, applies to Pantograph 4
         readonly MSTSWagon Wagon;
 
+        bool LegacyPantographs = true;
+
         public List<Pantograph> List = new List<Pantograph>();
+
+        public ScriptedCircuitBreaker CircuitBreaker;
 
         public Pantographs(MSTSWagon wagon)
         {
             Wagon = wagon;
+            if (Wagon is MSTSLocomotive locomotive && !(locomotive is MSTSControlTrailerCar))
+            {
+                CircuitBreaker = new ScriptedCircuitBreaker(locomotive);
+            }
         }
 
         public void Parse(string lowercasetoken, STFReader stf)
@@ -48,6 +54,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
             switch (lowercasetoken)
             {
                 case "wagon(ortspantographs":
+                    LegacyPantographs = false;
                     List.Clear();
 
                     stf.MustMatch("(");
@@ -67,8 +74,16 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
                     );
 
                     if (List.Count() == 0)
-                        throw new InvalidDataException("ORTSPantographs block with no pantographs");
+                        Trace.TraceWarning("ORTSPantographs block with no pantographs");
 
+                    break;
+
+                case "engine(ortscircuitbreaker":
+                case "engine(ortscircuitbreakerclosingdelay":
+                case "wagon(ortscircuitbreaker":
+                case "wagon(ortscircuitbreakerclosingdelay":
+                    if (CircuitBreaker == null) CircuitBreaker = new ScriptedCircuitBreaker(Wagon);
+                    CircuitBreaker.Parse(lowercasetoken, stf);
                     break;
             }
 
@@ -96,6 +111,12 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
                 List.Add(new Pantograph(Wagon));
                 List.Last().Copy(pantograph);
             }
+            LegacyPantographs = pantographs.LegacyPantographs;
+            if (pantographs.CircuitBreaker != null)
+            {
+                CircuitBreaker = new ScriptedCircuitBreaker(Wagon);
+                CircuitBreaker.Copy(pantographs.CircuitBreaker);
+            }
         }
 
         public void Restore(BinaryReader inf)
@@ -109,19 +130,26 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
                 }
                 List[i].Restore(inf);
             }
+            CircuitBreaker?.Restore(inf);
         }
 
         public void Initialize()
         {
-            while (List.Count() < 2)
+            if (LegacyPantographs)
             {
                 Add(new Pantograph(Wagon));
+                Add(new Pantograph(Wagon));
+            }
+            else if (List.Count > 0 && CircuitBreaker == null)
+            {
+                CircuitBreaker = new ScriptedCircuitBreaker(Wagon);
             }
 
             foreach (Pantograph pantograph in List)
             {
                 pantograph.Initialize();
             }
+            CircuitBreaker?.Initialize();
         }
 
         public void InitializeMoving()
@@ -135,6 +163,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
                     break;
                 }
             }
+            CircuitBreaker?.InitializeMoving();
         }
 
         public void Update(float elapsedClockSeconds)
@@ -143,6 +172,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
             {
                 pantograph.Update(elapsedClockSeconds);
             }
+            CircuitBreaker?.Update(elapsedClockSeconds);
         }
 
         public void HandleEvent(PowerSupplyEvent evt)
@@ -159,7 +189,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
             {
                 case PowerSupplyEvent.LowerPantograph:
                 case PowerSupplyEvent.RaisePantograph:
-                    if (id <= List.Count)
+                    if (id > 0 && id <= List.Count)
                     {
                         List[id - 1].HandleEvent(evt);
                     }
@@ -174,6 +204,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
             {
                 pantograph.Save(outf);
             }
+            if (CircuitBreaker != null) CircuitBreaker.Save(outf);
         }
 
         #region ListManipulation
@@ -202,7 +233,8 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
         {
             get
             {
-                PantographState state = PantographState.Down;
+                if (CircuitBreaker == null) return PantographState.Unavailable;
+                PantographState state = PantographState.Unavailable;
 
                 foreach (Pantograph pantograph in List)
                 {

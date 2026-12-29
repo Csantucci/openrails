@@ -139,6 +139,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
     {
         private Timer PowerOnTimer;
         private Timer AuxPowerOnTimer;
+        PowerSupplyLoad AuxContinuousLoads = new PowerSupplyLoad(PowerSupplyLoadType.Other);
 
         /// <remarks>
         /// Used for the corresponding first engine on/off sound triggers.
@@ -149,7 +150,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
         /// </remarks>
         private DieselEngineState PreviousSecondEngineState;
 
-        private (bool CloseTractionCutOffRelay, bool SwitchOnElectricTrainSupply) QuickPowerOn = (false, false);
+        private bool QuickPowerOn = false;
 
         public override void Initialize()
         {
@@ -158,6 +159,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
 
             AuxPowerOnTimer = new Timer(this);
             AuxPowerOnTimer.Setup(AuxPowerOnDelayS());
+            AuxiliaryPowerSupplyLoads.Add(AuxContinuousLoads);
 
             PreviousFirstEngineState = CurrentDieselEngineState(0);
             PreviousSecondEngineState = CurrentDieselEngineState(1);
@@ -196,9 +198,9 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
                     {
                         case TractionCutOffRelayState.Open:
                             // If traction cut-off relay is open, then it must be closed to finish the quick power-on sequence
-                            if (QuickPowerOn.CloseTractionCutOffRelay)
+                            if (QuickPowerOn)
                             {
-                                QuickPowerOn.CloseTractionCutOffRelay = false;
+                                QuickPowerOn = false;
                                 SignalEventToTractionCutOffRelay(PowerSupplyEvent.CloseTractionCutOffRelay);
                             }
 
@@ -214,7 +216,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
 
                         case TractionCutOffRelayState.Closed:
                             // If traction cut-off relay is closed, quick power-on sequence has finished
-                            if (QuickPowerOn.CloseTractionCutOffRelay) QuickPowerOn.CloseTractionCutOffRelay = false;
+                            QuickPowerOn = false;
 
                             if (!PowerOnTimer.Started)
                                 PowerOnTimer.Start();
@@ -234,12 +236,6 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
                     {
                         SignalEvent(Event.PowerConverterOn);
                         SetCurrentAuxiliaryPowerSupplyState(PowerSupplyState.PowerOn);
-
-                        if (QuickPowerOn.SwitchOnElectricTrainSupply)
-                        {
-                            QuickPowerOn.SwitchOnElectricTrainSupply = false;
-                            if (NumberOfElectricTrainSupplyConnectedCars > 0) SignalEventToElectricTrainSupplySwitch(PowerSupplyEvent.SwitchOnElectricTrainSupply);
-                        }
                     }
                     break;
             }
@@ -263,6 +259,8 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
             {
                 SetCurrentElectricTrainSupplyState(PowerSupplyState.PowerOff);
             }
+
+            AuxContinuousLoads.CurrentPowerW = CurrentAuxiliaryPowerSupplyState() == PowerSupplyState.PowerOn ? AuxContinuousPowerW() : 0;
 
             if (DieselLocomotive.TractiveForcePowerLimited)
                 AvailableTractionPowerW = Math.Max(DieselEnginesAvailableTractionPowerW, 0);
@@ -314,7 +312,7 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
             switch (evt)
             {
                 case PowerSupplyEvent.QuickPowerOn:
-                    QuickPowerOn = (true, true);
+                    QuickPowerOn = true;
                     SignalEventToBatterySwitch(PowerSupplyEvent.QuickPowerOn);
                     SignalEventToMasterKey(PowerSupplyEvent.TurnOnMasterKey);
                     SignalEventToDieselEngines(PowerSupplyEvent.StartEngine);
@@ -322,28 +320,10 @@ namespace Orts.Simulation.RollingStocks.SubSystems.PowerSupplies
                     break;
 
                 case PowerSupplyEvent.QuickPowerOff:
-                    QuickPowerOn = (false, false);
+                    QuickPowerOn = false;
                     SignalEventToElectricTrainSupplySwitch(PowerSupplyEvent.QuickPowerOff);
                     SignalEventToTractionCutOffRelay(PowerSupplyEvent.QuickPowerOff);
                     SignalEventToDieselEngines(PowerSupplyEvent.StopEngine);
-                    SignalEventToMasterKey(PowerSupplyEvent.TurnOffMasterKey);
-                    SignalEventToBatterySwitch(PowerSupplyEvent.QuickPowerOff);
-                    break;
-
-                // start and stop engine during preupdate
-                case PowerSupplyEvent.ForcedPowerOn:
-                    QuickPowerOn = (true, true);
-                    SignalEventToBatterySwitch(PowerSupplyEvent.QuickPowerOn);
-                    SignalEventToMasterKey(PowerSupplyEvent.TurnOnMasterKey);
-                    SignalEventToDieselEngines(PowerSupplyEvent.ForcedStartEngine);
-                    SignalEventToElectricTrainSupplySwitch(PowerSupplyEvent.SwitchOnElectricTrainSupply);
-                    break;
-
-                case PowerSupplyEvent.ForcedPowerOff:
-                    QuickPowerOn = (false, false);
-                    SignalEventToElectricTrainSupplySwitch(PowerSupplyEvent.SwitchOffElectricTrainSupply);
-                    SignalEventToTractionCutOffRelay(PowerSupplyEvent.OpenTractionCutOffRelay);
-                    SignalEventToDieselEngines(PowerSupplyEvent.ForcedStopEngine);
                     SignalEventToMasterKey(PowerSupplyEvent.TurnOffMasterKey);
                     SignalEventToBatterySwitch(PowerSupplyEvent.QuickPowerOff);
                     break;
