@@ -62,6 +62,27 @@ include snow so new textures will have to be created.
 One warning, if you decide to do this, there is a possiblility of experiencing resource
 issues.
 
+**<ORNYMG only>**
+
+.. _features-route-rain-textures:
+
+Rain Textures
+=============
+
+ORNYMG provides tentative support for rain textures, in a way similar to
+snow textures. A shape can declare that it has rain textures by setting the
+value ``0x200`` in the ``ESD_Alternative_Texture`` entry of its .sd file
+(it can be combined with the other values, e.g. ``0x201`` for snow and
+rain). When the weather is *Rain*, the textures of such shapes are loaded
+from the ``Textures\Rain\`` folder of the route. This allows, for example,
+wet-looking roads and platforms to be displayed when it rains.
+
+This support is tentative: in the present version it applies to the
+textures of shapes; terrain and transfers still use the standard
+(and snow) textures.
+
+**</ORNYMG only>**
+
 Operating Turntables and Transfertables
 =======================================
 
@@ -877,6 +898,30 @@ starting, the predominant gauge of track on the route should be given using the 
 as in other parts of the program. If ``TrackGauge`` is set to 0 (like most MSTS routes)
 or not present in the .trk file, then the default gauge given in the
 :ref:`Superelevation Options <options-superelevation>` will be used for superelevation calculations.
+
+**<ORNYMG only>**
+
+.. _features-route-change-track-gauge:
+
+.. index::
+   single: ORTSChangeTrackGauge
+
+Normally, track sections whose width differs by more than 0.2 m from the
+route gauge are considered to belong to another gauge, and are not
+processed by the superelevation system. In ORNYMG the gauge can be changed
+over the whole route by inserting in the .trk file, together with
+``TrackGauge``::
+
+    ORTSChangeTrackGauge ( 1 )
+
+In this case all track sections of the route are considered to have the
+gauge defined by ``TrackGauge``, independently of the width of the track
+sections in the tsection.dat file. This allows, for example, to run a
+route built with standard gauge track shapes as a narrow or broad gauge
+route. See also the `related discussion in Elvas Tower
+<http://www.elvastower.com/forums/index.php?/topic/34022-adjusting-track-gauge/>`__.
+
+**</ORNYMG only>**
 
 Defining a superelevation standard in the .trk file will control both the simulated level of
 superelevation on each track section on the entire route and the amount of visual

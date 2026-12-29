@@ -4,9 +4,12 @@
 Getting Started
 ***************
 
-After having successfully installed Open Rails (see the Installation 
-Manual), to run the game you must double-click on the Open Rails icon on 
-the desktop, or on the OpenRails.exe file.
+
+**<ORNYMG only>**
+The executable files of ORNYMG can be downloaded in .zip format from this download page
+https://www.interazioni-educative.it/Downloads .
+After having unzipped the pack simply double-click on the OpenRails.exe file.
+**</ORNYMG only>**
 
 The OpenRails main window will appear. This displays your available MSTS 
 installation profiles.
@@ -27,11 +30,11 @@ Clicking on the ``Content`` button makes the ``Content`` form popup with the tab
 Select the route to be installed. This list will be enlarged by the OR team when suitable routes become available.
 However it is still possible to install routes manually as described in the next chapter.
 
-* ``Install path`` and ``Browse``: Fill in or Browse to the path where the route is to be installed. Each route will be installed in its own subdirectory.
-* ``Info``: Gives more information of the selected route. The default web browser will be started with the information page.
-* ``Install``: Installs the selected route. A popup mentions the directory where the route is to be installed before starting the actual install. Installation profile gets added also.
-* ``Delete``: Delete route with this button. Take care: whole directory including any added and changed files gets deleted.
-* ``Update``: GitHub-based routes can get updated after the install by means of this button. A check for updates is made when clicking this button and updates may be reported at the end of the information webpage. Also GitHub has a watch feature which notifies you of changes by email.
+* ``Install path`` and ``Browse`` : Fill in or Browse to the path where the route is to be installed. Each route will be installed in its own subdirectory.
+* ``Info`` : Gives more information of the selected route. The default web browser will be started with the information page.
+* ``Install`` : Installs the selected route. A popup mentions the directory where the route is to be installed before starting the actual install. Installation profile gets added also.
+* ``Delete`` : Delete route with this button. Take care: whole directory including any added and changed files gets deleted.
+* ``Update`` : GitHub-based routes can get updated after the install by means of this button. A check for updates is made when clicking this button and updates may be reported at the end of the information webpage. Also GitHub has a watch feature which notifies you of changes by email.
 
 Installation Profiles
 =====================
@@ -39,8 +42,8 @@ Installation Profiles
 In the simplest case, where you have only a basic MSTS installation (see 
 paragraph :ref:`Does Open Rails need MSTS to run? <intro-MSTSneeded>` for a precise definition of 
 a MSTS installation) OR should already correctly point to that 
-installation. To check this, you should initially see under ``Installation 
-Profile`` the string ``- Default -``. Under ``Route`` you should see the 
+installation. To check this, you should initially see under  
+``Installation Profile`` the string ``- Default -``. Under ``Route`` you should see the 
 name of one of the MSTS routes in your MSTS installation.
 
 You can easily add, remove or move other MSTS installations and select 
@@ -78,25 +81,17 @@ to close the window and save the changes to OR.
 
 .. _updating-or:
 
-Updating OR
-===========
+**<ORNYMG only>**
 
-Four update modes are provided and you can update Open Rails with a single click of a button.
+Updating ORNYMG
+===============
 
-"Stable" is the default and recommended mode.
+To update ORNYMG you simply download and unzip an updated .zip pack from here  . 
+https://www.interazioni-educative.it/Downloads 
 
-"Testing" is updated more frequently than the "Stable" mode.
+**</ORNYMG only>**
 
-If you follow the Open Rails project on the forums, then you will hear about bug-fixes and new features. 
-These are included in the "Unstable" version for developers and testers to try out. 
-Once they have been checked and approved, they are published (on Fridays) as the latest "Testing" version. 
-Any user can easily update to the current weekly "Testing" version and benefit from these improvements.
-
-New versions are advertised and installed using the :ref:`Notifications <notifications>` feature.
-
-You can change your current mode using Options > System > Update mode. 
-The fourth mode is "none", which does not search for a new version.
-
+New versions are advertised and reachable using the :ref:`Notifications <notifications>` feature.
 
 .. _notifications:
 
@@ -129,6 +124,7 @@ Many notifications show differently depending on the user’s installation.
 
 Responsive notifications are used to advise that a new version is available. 
 If a new version is available, then the notification might be shown as:
+
 
 .. image:: images/notification-update-available.png
 
@@ -193,9 +189,7 @@ The Notifications document explains how to publish notifications and is included
 When a new release of OR is available and your computer is online, a link 
 ``Update to xnnnn`` appears in the upper right corner. The string ``xnnnn`` is 
 the release number of the newest release that matches your selected level 
-of update. Various level of updates called Update Channels are available. 
-You may choose the desired level in the ``Options-Update`` window, described 
-:ref:`below <options-updater-options>`.
+of update. 
 
 When you click on the update link OR will download and install the new 
 release. In this way your version of Open Rails is always up to date. 

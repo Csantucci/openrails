@@ -537,6 +537,87 @@ Here is an example of use of the odometer control blocks within a .cvf file::
     Units ( FEET )
   )
 
+**<ORNYMG only>**
+
+.. _cabs-odometer-up-down:
+
+.. index::
+   single: ORTS_ODOMETER_UP
+   single: ORTS_ODOMETER_DOWN
+
+ORNYMG provides two additional odometer controls, intended for cabs that
+have two separate push buttons (instead of a single switch) to select the
+counting direction:
+
+- ORTS_ODOMETER_UP: when pressed, the odometer counts up;
+- ORTS_ODOMETER_DOWN: when pressed, the odometer counts down.
+
+Pressing the button of the direction which is already selected has no
+effect. Example::
+
+  TwoState (
+    Type ( ORTS_ODOMETER_UP TWO_STATE )
+    Position ( 320 130 13 15 )
+    Graphic ( OdoUpButton.ace )
+    NumFrames ( 2 2 1 )
+    Style ( WHILE_PRESSED )
+    MouseControl ( 1 )
+  )
+  TwoState (
+    Type ( ORTS_ODOMETER_DOWN TWO_STATE )
+    Position ( 340 130 13 15 )
+    Graphic ( OdoDownButton.ace )
+    NumFrames ( 2 2 1 )
+    Style ( WHILE_PRESSED )
+    MouseControl ( 1 )
+  )
+
+**</ORNYMG only>**
+
+.. _cabs-speedometer-precision:
+
+Precision and UpdateTime of cabview controls
+--------------------------------------------
+
+**<ORNYMG only>**
+
+.. index::
+   single: Precision
+   single: UpdateTime
+   single: ORTSPrecision
+   single: ORTSUpdateTime
+
+ORNYMG accepts the following parameters in the block of cabview controls
+(e.g. SPEEDOMETER, but also ammeters and other gauges and digital
+displays); both the plain names and the names with the ``ORTS`` prefix are
+accepted:
+
+- ``Precision ( n )`` or ``ORTSPrecision ( n )`` : the displayed value is
+  rounded to a multiple of 1/n. For example, ``Precision ( 1 )`` displays
+  integer values, ``Precision ( 2 )`` displays values in steps of 0.5, and
+  ``Precision ( 0.1 )`` displays values in steps of 10.
+- ``UpdateTime ( t )`` or ``ORTSUpdateTime ( t )`` : the displayed value is
+  updated only every t seconds, as happens with many real digital
+  displays.
+
+Example::
+
+  Digital (
+    Type ( SPEEDOMETER DIGITAL )
+    Position ( 150 300 30 15 )
+    ScaleRange ( 0 300 )
+    Accuracy ( 0 )
+    Precision ( 0.5 )
+    UpdateTime ( 0.5 )
+    Units ( KM_PER_HOUR )
+  )
+
+Here the speed is shown in steps of 2 km/h, and refreshed every half
+second. See also the `related discussion in Elvas Tower
+<http://www.elvastower.com/forums/index.php?/topic/37448-ammeter-configuration-steeringcarriages-emudmu/page__view__findpost__p__300651>`__.
+
+**</ORNYMG only>**
+
 .. _cabs-distributed-power:
 
 Distributed Power
@@ -1393,10 +1474,16 @@ Development Rules
    ratio of this motion can be set separately for the lateral, vertical and
    longitudinal axes by adding ``ORTS3DCabDamping`` within the ``ORTS3DCab``
    block. Values range from 0 (very lively) to 1 (no overshoot); the default is
-   0.5 for all three axes. The intensity of the head movement can be set 
-   separately for the three direction by adding ``ORTS3DCabHeadMotionIntensity`` 
-   within the ``ORTS3DCab`` block. Default is 0 for the three axes. The setting 
-   applies to all 3D cab viewpoints of the locomotive::
+   0.5 for all three axes. The setting applies to all 3D cab viewpoints of the
+   locomotive.
+ 
+    **<ORNYMG only>**
+
+   .. _cabs-head-motion-intensity:
+
+   The intensity of the head movement can be set separately for the three
+   directions by adding ``ORTS3DCabHeadMotionIntensity`` within the 
+   ``ORTS3DCab`` block. Default is 0 for the three axes::
 
      ORTS3DCab(
          ORTS3DCabFile ( Cab.s )
@@ -1404,10 +1491,13 @@ Development Rules
          ORTS3DCabDamping ( 0.6 0.4 0.7 )
          ORTS3DCabHeadMotionIntensity ( 0.5 0.5 0.65 )
      )
-   
-   It is possible to change the intensity of the head movement at runtime with keys
-   ``Alt-V``. At every keystroke the vaues of the three axes are increased by 0.1 up to 
-   1.0. With a further keystroke the values return to 0.
+
+   It is possible to change the intensity of the head movement at runtime with
+   ``<Alt+V>`` (command *Camera Head Motion Intensity*). At every keystroke the
+   values of the three axes are increased by 0.1 up to 1.0. With a further
+   keystroke the values return to 0.
+
+   **</ORNYMG only>**
 
 .. index::
    single: EXTERNALWIPERS
@@ -1422,7 +1512,7 @@ Development Rules
 
 - It is also possible to animate the wipers, by inserting into the .s file an 
   animation named ``EXTERNALWIPERS:0:0``
-- Gauges of solid type have to be named ``AMMETER:1:10:100``; where the three 
+- Gauges of solid type have to be named ``AMMETER:1:10:100`` ; where the three 
   numbers indicate that this is the second ammeter, that it has a width 10 mm, 
   and a maximum length of 100 mm. The color and direction/orientation follow 
   those defined in .cvf files.

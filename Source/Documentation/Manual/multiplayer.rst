@@ -173,17 +173,31 @@ resetting brake state after uncoupling (see :ref:`here <driving-brakes-init>`).
 
 .. image:: images/multiplayer-couple.png
 
-Players can throw switches by pressing ``<G>`` or ``<Shift+G>``, and the 
-switch state will change for all players on the server. The server has a 
-choice to disallow clients to throw switches manually.
+Players can throw switches by pressing keys as described 
+:ref:`here <driving-switch-facing-trailing>`; the
+switch state will change for all players on the server. The server has a
+can inhibit clients to throw switches manually.
 
 Both switches and signals are synchronized through the server (default every 
 10 seconds).
 
 Player actions, such as sounding the horn or bell, turning on or off 
 headlights, moving the pantograph up and down, opening and closing doors, 
-moving the mirrors are broadcast to other players. Currently only the player 
+moving the mirrors are broadcast to other players. Currently only the player
 controlled train has the cone of light shown.
+
+.. _multiplayer-diesel-sound:
+
+**<ORNYMG only>**
+
+In ORNYMG also every change of the on/off state of the diesel engines of a
+player train (and therefore of their sound) is broadcast to the other
+players, so that the other players hear the engines of that train start
+and stop. Moreover, the horn sound of remote trains is played at a higher
+volume level. See also the `related discussion in Elvas Tower
+<https://www.elvastower.com/forums/index.php?/topic/38353-other-engines-missing-sound-in-or-multiplayer/>`__.
+
+**</ORNYMG only>**
 
 A separate :ref:`Dispatcher Window <driving-dispatcher>` (also shown below) 
 showing the route, signals and trains can be activated by pressing Ctrl+9.  

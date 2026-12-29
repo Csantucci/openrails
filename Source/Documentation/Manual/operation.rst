@@ -183,13 +183,24 @@ the player in his orientation in which direction the train is moving, an "eye"
 has been added to these displays symbolizing the direction of the cabview, and 
 an "arrow" has been added to symbolize the direction of the reverser.
 
+
+**<ORNYMG only>**
+
 The player can set all switches in the train's path using the F8 window or the 
-``<G>``/``<Shift+G>`` keys. The G key will set the first switch ahead of the 
-train (as defined by the route direction), Shift+G sets the switch behind the 
-train. It is also possible to set switches as required using the Alt+Left 
+``<G>`` , ``<Shift+G>``, ``<Ctrl+G>`` and ``<Ctrl+Shift+G>`` keys. The G key will set the first 
+switch ahead of the train (as defined by the route direction). Shift+G sets 
+the first *facing* switch behind the train. 
+``<Ctrl+G>`` and ``<Ctrl+Shift+G>`` set the first *trailing* switch respectively 
+ahead of tghe train and behind the train, as described 
+:ref:`here <driving-switch-facing-trailing>`.
+
+**</ORNYMG only>**
+
+It is also possible to set switches as required using the Alt+Left 
 Mouseclick command. Switches can be set even if they are in the train's path and 
-a signal has been cleared over that path. Switches, of course, can not be set if 
+a signal has been cleared over that path. Switches, of course, can not be set if
 already set as part of a cleared route for another train.
+
 
 The following rules apply to the setting of switches :
 

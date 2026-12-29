@@ -10,9 +10,9 @@ Open Rails Manual
     :maxdepth: 3
     :numbered:
 
-    legal
-    news
+    general
     intro
+    ornymg
     compatibility
     start
     options
@@ -26,6 +26,7 @@ Open Rails Manual
     sound
     cabs
     features-route
+    weather-extension
     developing
     issues
     malfunction

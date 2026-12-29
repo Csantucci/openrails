@@ -312,8 +312,26 @@ minute.
 
 In this way OR provides a more accurate algorithm whilst retaining 
 the original one for lower specification computers. When OR is using the 
-Pacha algorithm, the "Wheel Adh (Max)" values will both read 99%, whereas when the 
+Pacha algorithm, the "Wheel Adh (Max)" values will both read 99%, whereas when the
 Polach algorithm is being used these values will be around the expected values of 30-55%.
+
+**<ORNYMG only>**
+
+.. _physics-adhesion-polach-ornymg:
+
+
+In ORNYMG the Polach algorithm is disabled, and the Pacha algorithm is
+always used, independently from the simulation rate. This avoids the
+behaviour changes caused by the automatic switch between the two
+algorithms, and reduces the CPU load. In the
+:ref:`Force Information HUD <driving-hud-force>` the
+"(Advanced adhesion model)" label is therefore followed by ``???``. See the
+`related discussion in Elvas Tower
+<https://www.elvastower.com/forums/index.php?/topic/32640-or-newyear-mg/page__view__findpost__p__305613>`__
+and the following posts. This policy might change if it will be demonstrated 
+that adhesion is managed correctly also with the Polach Algorithm.
+
+**</ORNYMG only>**
 
 
 
@@ -335,8 +353,8 @@ with sanding to return to the stable area (wheel creep area). A possible
 sequence of the wheel slip development is shown on the pictures below. The
 *Wheel slip* value is displayed as a value relative to the best adhesion
 conditions for actual speed and weather. The value of 63% means very good
-force transition. For values higher than ``( ORTSadhesion (
-ORTSSlipWarningThreshold ) )`` or 70% by default, the *Wheel slip*
+force transition. For values higher than 
+``( ORTSadhesion ( ORTSSlipWarningThreshold ) )`` or 70% by default, the *Wheel slip*
 warning is displayed, but the force transition is still very good. This
 indication should warn you to use the throttle very carefully. Exceeding
 100%, the *Wheel slip* message is displayed and the wheels are starting
@@ -391,8 +409,8 @@ of time, use the basic adhesion model instead by pressing
    single: ORTSWheelSlipCausesThrottleDown
 
 To match some of the real world features, the *Wheel slip* event can
-cause automatic zero throttle setting. Use the ``Engine (ORTS
-(ORTSWheelSlipCausesThrottleDown))`` Boolean value of the ENG file.
+cause automatic zero throttle setting. Use the 
+``Engine (ORTS(ORTSWheelSlipCausesThrottleDown))`` Boolean value of the ENG file.
 
 .. index::
    single: ORTSSlipControlSystem
@@ -1362,6 +1380,48 @@ structure::
 Other parameters will be added to this structure later, such as power
 limitations or speed restrictions.
 
+.. _physics-pantograph-directions:
+
+**<ORNYMG only>**
+
+.. index::
+   single: Directions
+
+In ORNYMG a ``Pantograph()`` block may contain a ``Directions`` block, which
+defines in which running direction of the car the pantograph may be raised,
+optionally with a speed limit::
+
+    ORTSPantographs(
+        Pantograph(
+            Delay( 5s )
+            Directions( 1
+                Direction( Forward SpeedKph( 160 ) )
+            )
+        )
+        Pantograph(
+            Delay( 5s )
+            Directions( 1
+                Direction( Backward SpeedKph( 160 ) )
+            )
+        )
+    )
+
+The first value is the number of ``Direction`` entries. Each entry
+contains one of ``Forward``, ``Backward`` or ``Stopped``, and optionally a
+maximum speed (``SpeedKph`` or ``SpeedMph``). A ``Forward`` pantograph
+may be raised only when the car is not flipped in the consist, a
+``Backward`` pantograph only when the car is flipped; if a speed is
+defined, the pantograph is lowered above that speed. A ``Stopped``
+pantograph is raised when the train is stopped. Pantographs with direction
+information are not swapped when the player changes to the rear cab.
+
+In timetable mode, AI trains with directional pantographs automatically
+switch their pantographs when they reverse, unless this is suppressed with
+one of the ``reverse_nopantoswitch`` commands described in
+:ref:`Power related qualifiers <timetable-power-qualifiers>`.
+
+**</ORNYMG only>**
+
 
 3rd and 4th Pantograph
 ''''''''''''''''''''''
@@ -1427,9 +1487,9 @@ to achieve different pantograph combinations, for example:
 
 - Position "Zero" would keep all pantographs down
 - Position "Local" would only raise the pantograph from the lead locomotive
-- Position "Rear" would raise the pantograph only of rear-facing locomotives (this is the usually
-the standard position for EMUs, with only the rear pantograph being raised, and the front power head
-is powered through the roof line)
+- Position "Rear" would raise the pantograph only of rear-facing locomotives (this is the usually 
+  the standard position for EMUs, with only the rear pantograph being raised, and the front power head 
+  is powered through the roof line)
 - Position "Front" would raise the pantograph only of front-facing locomotives
 - Position "All" would raise all pantographs
 
@@ -2894,8 +2954,8 @@ OR supports the following special visual effects in a steam locomotive:
   effect is left out of the effects section which will ensure that it is not
   displayed in OR.
 - Safety valves (named ``SafetyValvesFX, SafetyValves2FX, SafetyValves3FX, SafetyValves4FX``) 
--- represents the discharge of the steam valves if the maximum boiler pressure is exceeded. 
-They will appear whenever the relevant safety valve operates.
+  represents the discharge of the steam valves if the maximum boiler pressure is exceeded. 
+  They will appear whenever the relevant safety valve operates.
 - Whistle (named ``WhistleFX``) -- represents the steam discharge from the
   whistle.
 - Injectors (named ``Injectors1FX`` and ``Injectors2FX``) -- represents the
@@ -3947,6 +4007,7 @@ are applied. This is usually known as "train blending", as opposed to
 A blending table which looks similar to the DynamicBrakeForceCurves table is
 available. It specifies the amount of dynamic brake that is applied at each
 notch of the train brake controller, where 0 means no dynamic brake and 1 means full dynamic brake::
+
   Engine(
     ORTSTrainDynamicBlendingTable(
         comment ( Notch 0 of train brake - no dynamic brake applied )
@@ -3971,6 +4032,7 @@ notch of the train brake controller, where 0 means no dynamic brake and 1 means 
         )
     )
   )
+
 Dynamic braking is not effective at low speeds. Thus, in some locomotives,
 dynamic brake application demanded by the train brake controller is replaced by
 `engine` air braking at low speeds. This effect can be activated setting
@@ -6001,10 +6063,9 @@ use information relating to the wagon dimensions, weight and wheel profile infor
 Wheel profile details can be entered with the following two parameters:
 
 - ``ORTSMaximumWheelFlangeAngle`` - Wheel flange angle is defined as the maximum angle of the wheel flange relative to the horizontal axis.
-UoM - Angle (deg, radians) - default is rad. Typically this value maybe between approx 60 and 75 degrees.
-
+  UoM - Angle (deg, radians) - default is rad. Typically this value maybe between approx 60 and 75 degrees.
 - ``ORTSWheelFlangeLength`` - Wheel flange length is defined as the length of flange starting from the beginning of the maximum flange angle 
-to the point where flange angle reduces to 26.6 degrees. UoM - Distance (m, in, ft, etc) - default is m
+  to the point where flange angle reduces to 26.6 degrees. UoM - Distance (m, in, ft, etc) - default is m
 
 .. _physics-eot:
 
@@ -6055,7 +6116,8 @@ How to attach and detach an EOT at the end of a train
 An EOT may be attached at the end of a train (be it player train or AI train) 
 already at game start, 
 by inserting at the end of the .con file a block like the following one::
-                  ORTSEot (
+
+                ORTSEot (
                         EOTData ( EOT_OR TrainSimulations_EOT )
                         UiD ( 203 )
                 )

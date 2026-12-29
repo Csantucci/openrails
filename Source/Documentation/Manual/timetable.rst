@@ -104,8 +104,38 @@ desired timetable file or timetable group file must then be selected in the
 After selecting the required timetable, a list of all trains contained in that 
 timetable is displayed and the required train can be selected.
 
-Season and weather (static or file-defined) can also be selected; these are not 
+Season and weather (static or file-defined) can also be selected; these are not
 preset within the timetable definition.
+
+**<ORNYMG only>**
+
+.. _timetable-watch-mode:
+
+Watch Mode
+----------
+
+.. index::
+   single: Watch Mode
+
+In ORNYMG the timetable section of the main menu contains a *Watch Mode*
+checkbox. In Watch Mode the player does not drive any train: all trains of
+the timetable run as AI trains, and the player can watch them. This is
+useful to check a timetable, or simply to watch the traffic.
+
+When *Watch Mode* is checked, the train selection is disabled, while two
+additional fields are enabled:
+
+- *Location*: the station where the camera is located at game start. It's a free-roam
+  camera placed 10 m above the first platform of this station.
+- *Time*: the start time of the simulation (full hours from 0:00 to 23:00).
+
+Season and weather are selected as usual. Once the simulation has started,
+all cameras and the :ref:`Dispatcher Window <driving-dispatcher>` can be
+used to follow the trains. See
+also the `related discussion in Elvas Tower
+<https://www.elvastower.com/forums/index.php?/topic/38444-proposal-map-only-mode/page__view__findpost__p__313401>`__.
+
+**</ORNYMG only>**
 
 Timetable Definition
 ====================
@@ -1867,8 +1897,79 @@ allows the player train to couple to any static train.
 
 However, this logic contains some actions which do not match the processing of 
 timetable trains. Therefore, coupling of trains is not possible in timetable 
-mode except for maneuvers specified explicitly with commands, such as 
+mode except for maneuvers specified explicitly with commands, such as
 ``$attach`` and ``$detach``.
+
+
+Power related qualifiers
+------------------------
+
+.. _timetable-power-qualifiers:
+
+**<ORNYMG only>**
+
+.. index::
+   single: poweroff
+   single: poweron
+   single: poweroffdelay
+   single: pantoup
+   single: reverse_nopantoswitch
+
+ORNYMG provides a set of qualifiers, developed by roeter, to control the
+power state (engines running, pantographs raised) of timetable trains, so
+that trains which are stabled or waiting for a long time are shown with
+power off, and are powered up again before they start. See also the
+`related discussion in Elvas Tower
+<https://www.elvastower.com/forums/index.php?/topic/36899-update-timetable-mode/page__view__findpost__p__293894>`__.
+
+``/poweroff`` and ``/poweroff=pantoup``
+
+    Switches off the power of the train. With the value ``pantoup`` the
+    pantographs are kept raised (only the main power is switched off).
+    It can be used as a qualifier of:
+
+    - the ``$create`` and ``$static`` commands in the ``#start`` row: the
+      train is created with power off;
+    - the ``$forms``, ``$triggers`` and ``$static`` commands in the
+      ``#dispose`` row: power is switched off when the train has terminated
+      (not together with ``/runround``, in which case it is ignored);
+    - the ``$detach`` command: the detached portion is switched off;
+    - the ``$attach`` command: the train is switched off after attaching
+      (not allowed for attach at a station).
+
+``/poweroffdelay=<seconds>``
+
+    Used together with ``/poweroff`` in the ``#dispose`` commands and in
+    ``$detach``; it must follow ``/poweroff``. Sets the delay after which
+    power is switched off. If not set, a random delay between 30 and 60
+    seconds is used.
+
+``/poweron=<time>``
+
+    Used as a qualifier of the start time in the ``#start`` row, and of the
+    ``$attach`` command. Defines the time (HH:mm or HH:mm:ss) at which the
+    train is powered up. In the ``#start`` row, the power-up time is never
+    later than the start time; it is not used for static trains and for 
+    trains created from a pool. Example::
+
+        #start      08:15/poweron=08:05
+
+``poweroff`` and ``pantoup`` in the ``#settings`` row of a pool file
+
+    Trains stabled in the pool are switched off; with ``pantoup`` their
+    pantographs are kept raised.
+
+``$reverse_nopantoswitch`` (``#note`` row), ``/rrreverse_nopantoswitch``
+(``#dispose`` runround commands), ``/out_reverse_nopantoswitch`` and
+``/in_reverse_nopantoswitch`` (``$stable`` command)
+
+    When a train with
+    :ref:`directional pantographs <physics-pantograph-directions>`
+    reverses, it normally lowers the pantographs, and raises those that are
+    valid for the new direction. These commands suppress this switch for
+    the related movement.
+
+**</ORNYMG only>**
 
 .. _timetable-shunting:
 
@@ -2211,8 +2312,15 @@ Parameters for non-turntable pools:
 ``#settings``
 
     Contains special flags for pool usage. Currently, only one value is 
-    allowed: ``force creation``, which forces trains to spawn on the access 
+    allowed: ``force creation``, which forces trains to spawn on the access
     point if the pool is :ref:`underflowing <pool-underflow>`.
+
+    **<ORNYMG only>**
+
+    In ORNYMG the values ``poweroff`` and ``pantoup`` are also accepted, see
+    :ref:`Power related qualifiers <timetable-power-qualifiers>`.
+
+    **</ORNYMG only>**
 
 Additional Notes
 ''''''''''''''''

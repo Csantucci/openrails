@@ -15,6 +15,16 @@ options configuration that you selected.
 
 There are 10 option panels, described below.
 
+**<ORNYMG only>**
+
+ORNYMG has an additional option panel, the
+:ref:`ORNYMG Only <options-ornymg>` tab, which groups the options that are
+available only in ORNYMG. Some options that in the official version are
+found in other panels (or have been removed from it) are located
+in this tab in ORNYMG.
+
+**</ORNYMG only>**
+
 .. _options-general:
 
 General Options
@@ -411,55 +421,6 @@ This pair of values defines the size of the OR window. There are some
 preconfigured pairs of values, however you may also manually enter a
 different size to be used.
 
-
-.. _options-cab-stretch:
-
-% Cab 2D stretch
-----------------
-
-OR manages not only cab interiors using 2D images in a MSTS-compatible
-way, but also supports 3D models. Most 2D cab images follow MSTS practice,
-being 1024 x 768 pixels to suit monitors with a 4:3 aspect ratio.
-
-So, the problem arises -- how to display these 4:3 cabs on a 16:9 or 16:10
-monitor?
-
-One possibility is to stretch these images horizontally to match other
-aspect ratios, as shown in the image below.
-
-.. image:: images/options-2dstretch_1.png
-
-To respect the proportions however, by default OR does no stretching and
-shows the full width of the cab interior, thus losing a portion from the
-top and bottom of the image. You can use the Up and Down Arrow keys to pan
-and reveal these missing portions.
-
-Therefore the setting for % Cab 2D Stretch has a default value of 0
-providing no stretching and a maximum value of 100 which stretches the
-picture so as to cover the complete display. Intermediate values provide a
-blend of panning and stretching.
-
-.. image:: images/options-2dstretch_2.png
-
-OR can also pillarbox or letterbox the cab by filling the missing space with 
-black bars. You can activate this mode in-game by pressing Ctrl+1. It overrides 
-any stretching.
-
-
-.. _options-fullscreen:
-
-Fast full-screen Alt+Tab
-------------------------
-
-When this option is selected, and OR is running full-screen, pressing
-Alt+Tab leaves OR full-screen and running, and allows the
-:ref:`Dispatcher Window <driving-dispatcher>` to be shown in front of it. 
-If this option is not selected, OR is minimized. 
-Each successive press of Alt+Tab will toggle between the map window
-and the OR window.
-
-Note: To display the Map Window, the Map Window must be started with Ctrl+9.
-
 Glass on in-game windows
 ------------------------
 
@@ -495,18 +456,10 @@ divided into two parts. OR will display a message to report this.
 
 .. _options-curve-resistance:
 
-Curve dependent resistance
---------------------------
-
-When this option is selected, resistance to train motion is influenced by
-the radius of the curve on which the train is running. This option is
-described in detail :ref:`here <physics-curve-resistance>` (theory) and
-also :ref:`here <physics-curve-resistance-application>` (OR application).
-
 Curve dependent speed limit
 ---------------------------
 
-When this option is selected, OR computes whether the train is running too
+When this option is selected, ORTS computes whether the train is running too
 fast on curves, and if so, a warning message is logged and displayed on
 the monitor. Excessive speed may lead to overturn of cars, this is also
 displayed as a message. This option is described in detail
@@ -514,28 +467,6 @@ displayed as a message. This option is described in detail
 :ref:`here <physics-curve-speed-limit-application>` (OR application).
 OR does not display the damage.
 
-.. _options-tunnel-resistance:
-
-Tunnel dependent resistance
----------------------------
-
-When this option is selected, OR takes into account the fact that trains
-in tunnels are subject to higher air resistance, and therefore need a
-higher effort at invariant speed. This option is described in detail
-:ref:`here <physics-tunnel-friction>` (theory) and
-:ref:`here <physics-tunnel-friction-application>` (OR application).
-
-.. _options-wind-resistance:
-
-Wind dependent resistance
--------------------------
-
-When this option is selected, resistance to train motion is influenced by
-the wind speed, and the direction that it is blowing. This option is
-described in detail :ref:`here <physics-wind-resistance>`
-
-Run electric locos on non-electrified routes
---------------------------------------------
 
 At game start, Steam - pre-heat boiler
 --------------------------------------
@@ -603,6 +534,14 @@ individually disabled or enabled on a per-route basis, as explained
 With option enabled, doors open and
 close automatically also when a player train is in :ref:`autopilot mode <driving-autopilot>`.
 The option is active only in activity mode.
+
+**<ORNYMG only>**
+
+In ORNYMG this option is active also in :ref:`Timetable mode <timetable>`:
+AI trains having passenger trainsets with door animation open and close
+their doors at station stops. Freight trains do not open their doors.
+
+**</ORNYMG only>**
 
 .. _options-location-linked-passing-path:
 
@@ -979,6 +918,8 @@ When this option is selected, ORTS will:
 - use high-visible magenta for missing textures (instead of grey).
 
 
+.. _options-correct-braking:
+
 Correct questionable braking parameters
 ---------------------------------------
 
@@ -1068,6 +1009,153 @@ Adhesion factor random change
 This factor randomizes the adhesion factor corrector by the entered
 percentage. The higher the value, the higher the adhesion variations.
 
+
+**<ORNYMG only>**
+
+.. _options-ornymg:
+
+ORNYMG Only Options
+===================
+
+
+.. image:: images/options-ornymg.png
+
+
+.. index::
+   single: ORNYMG Only options
+
+The *ORNYMG Only* tab groups the options which are available only in ORNYMG.
+They are described in detail here below.
+
+.. _options-ornymg-watchdog:
+
+Watchdog
+--------
+
+The watchdog checks at regular intervals that all the Open Rails processes
+are still responding. When the option is checked and a process is found to
+be hung, Open Rails writes the details in the
+:ref:`log file <driving-logfile>` and terminates. When the option is
+unchecked, the hang is written in the log file (only the first time), and
+Open Rails continues running. This may be useful on slower computers, where
+some long operations (e.g. the loading of large textures) may be wrongly
+detected as a hang.
+
+The default setting is checked.
+
+.. _options-ornymg-32bit:
+
+Run at 32 bit on Win64
+----------------------
+
+When this option is checked, Open Rails runs as a 32 bit program also on
+64 bit Windows. A 32 bit program consumes less memory, so this option is
+recommended for computers with 4 GB of RAM or less. The 32 bit version of
+the program must be present in the Open Rails folder.
+
+The default setting is unchecked.
+
+.. _options-ornymg-save-commands:
+
+Save commands for replay
+------------------------
+
+When this option is checked, all the commands issued by the player are
+logged, so that they can be saved together with the game and used for
+:ref:`replay <driving-saveresume>`. On long activities this list may become
+long, and saving it takes time. When the option is unchecked, commands are
+not logged; this reduces the save time, but replay is then not available.
+
+The default setting is unchecked.
+
+.. _options-ornymg-bloom:
+
+Apply Bloom
+-----------
+
+When this option is checked, the bloom effect (glowing of bright areas of
+the image) is applied. Unchecking it increases the frame rate on slower
+computers.
+
+The default setting is checked.
+
+.. _options-ornymg-extended-dump:
+
+Extended Performance Dump
+-------------------------
+
+When this option is checked, the :ref:`data logger <options-data-logger>`
+logs, in addition to the standard performance data, the time spent in the
+single phases of the update and render processes (in microseconds). This is
+useful to find out what causes a low frame rate. See also the
+`related post in Elvas Tower
+<https://www.elvastower.com/forums/index.php?/topic/32640-or-newyear-mg/page__view__findpost__p__317895>`__.
+
+The default setting is unchecked.
+
+
+.. _options-fullscreen:
+
+Fast full-screen Alt+Tab
+------------------------
+
+When this option is selected, and OR is running full-screen, pressing
+Alt+Tab leaves OR full-screen and running, and allows the
+:ref:`Dispatcher Window <driving-dispatcher>` to be shown in front of it. 
+If this option is not selected, OR is minimized. 
+Each successive press of Alt+Tab will toggle between the map window
+and the OR window.
+
+Note: To display the Map Window, the Map Window must be started with Ctrl+9.
+
+The default setting is true.
+
+Curve dependent resistance
+--------------------------
+
+When this option is selected, resistance to train motion is influenced by
+the radius of the curve on which the train is running. This option is
+described in detail :ref:`here <physics-curve-resistance>` (theory) and
+also :ref:`here <physics-curve-resistance-application>` (OR application).
+
+The default setting is checked.
+
+.. _options-tunnel-resistance:
+
+Tunnel dependent resistance
+---------------------------
+
+When this option is selected, OR takes into account the fact that trains
+in tunnels are subject to higher air resistance, and therefore need a
+higher effort at invariant speed. This option is described in detail
+:ref:`here <physics-tunnel-friction>` (theory) and
+:ref:`here <physics-tunnel-friction-application>` (OR application).
+
+The default setting is checked.
+
+.. _options-wind-resistance:
+
+Wind dependent resistance
+-------------------------
+
+When this option is selected, resistance to train motion is influenced by
+the wind speed, and the direction that it is blowing. This option is
+described in detail :ref:`here <physics-wind-resistance>`
+
+The default setting is checked.
+
+.. _options-cab-stretch:
+
+% Cab 2D stretch
+----------------
+
+In addition to what is described here :ref:`in this paragraph <options-cab-stretch>`,
+ORNYMG allows also to freely define how much the 2D cab is horizonally stretched (therefore 
+changing the vertical to horizontal proportions - a circle would be displayed as an ellipse). 
+0% (default) means that no stretch is present, while 100% means that the cab is horizontally 
+stretched so much that it horizontallly fills the whole window (or screen) without losing the 
+upper and the lower part of the cab.
+
 Precipitation Box Size
 ----------------------
 
@@ -1091,4 +1179,33 @@ The reason for defining a square around your train is to minimize the moments wh
 is approaching the edge of the precipitation box.  Worst case is to save the activity,
 exit and re-enter the activity since doing this will set your train back in the middle of the
 precipitation box.
+
+The default values are 90 m
+(height), 700 m (width) and 700 m (length).
+
+.. _options-ornymg-wind:
+
+Wind variability and Max wind speed
+-----------------------------------
+
+The *Wind variability* slider (0 to 100%, default 100%) sets how much the
+instantaneous wind speed and direction vary around their average values.
+At 0% the wind is steady.
+
+The *Max Wind speed* slider (0 to 33 m/s, default 5 m/s) sets the maximum
+average wind speed that can be reached in the simulation.
+
+Wind influences the train resistance when the *Wind dependent resistance*
+option is checked, and the motion of precipitation particles.
+
+Enable webserver
+----------------
+
+When this option is checked, the :ref:`web server <options-web-server-port>`
+is started together with the simulation. Unchecking it saves some CPU time
+when the web server is not needed.
+
+The default is false.
+
+**</ORNYMG only>**
 

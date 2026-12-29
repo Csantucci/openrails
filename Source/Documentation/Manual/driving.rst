@@ -37,8 +37,10 @@ your train will be in motion or stopped. To look around in the simulation, you
 can select different views using the keyboard, as described in 
 :ref:`Changing the View <driving-changing-view>`.
 
-Cab Letter-Boxing
------------------
+.. _driving-cabview-aspect:
+
+Matching cabview dimensions with OR window dimensions
+-----------------------------------------------------
 
 OR manages not only cab interiors using 2D images in a MSTS-compatible
 way, but also supports 3D models. Most 2D cab images follow MSTS practice,
@@ -550,13 +552,16 @@ F8 Switch Monitor
 Use the Switch Monitor, enabled by the F8 key, to see the direction of the 
 turnout directly in front and behind the train.
 
-.. image:: images/driving-switch.png
+**<ORNYMG only>**
+
+.. image:: images/driving-switch-ornymg.png
+
+**</ORNYMG only>**
 
 There are 4 ways to change the direction:
 
 - Click on the turnout icon in the Switch Monitor;
-- Press the G key (or, for the turnout behind the train, the 
-  ``<Shift+G>`` key);
+- Press a specific key combination (see below);
 - Hold down the Alt key and use the left mouse button to click on the 
   switch in the Main Window;
 - Use the :ref:`dispatcher window <driving-dispatcher>`.
@@ -573,6 +578,37 @@ The switch is red when it is reserved or occupied by the train, and green
 when it is free.
 
 A switch shown in green can be operated, a switch shown in red is locked.
+
+.. _driving-switch-facing-trailing:
+
+**<ORNYMG only>**
+
+.. index::
+   single: GameFacingSwitchAhead
+   single: GameFacingSwitchBehind
+   single: GameTrailingSwitchAhead
+   single: GameTrailingSwitchBehind
+
+In ORNYMG the G key commands distinguish between facing and trailing
+switches (a switch is *facing* when the train, running in the considered
+direction, reaches it from the switch points side; it is *trailing* in the
+opposite case):
+
+- ``<G>`` throws the first facing switch ahead of the train;
+- ``<Shift+G>`` throws the first facing switch behind the train;
+- ``<Ctrl+G>`` throws the first trailing switch ahead of the train;
+- ``<Ctrl+Shift+G>`` throws the first trailing switch behind the train.
+
+This allows you to throw the switch that you really need, without having
+first to throw the switches in between. The four commands can be reassigned
+in the :ref:`Keyboard Options <options-keyboard>` (*Game Facing Switch
+Ahead*, *Game Facing Switch Behind*, *Game Trailing Switch Ahead*, *Game
+Trailing Switch Behind*). They work only
+when the player train is in Manual or Explorer mode. See also the
+`related discussion in Elvas Tower
+<http://www.elvastower.com/forums/index.php?/topic/34991-opposite-switch-throwing-with-g-key/page__view__findpost__p__270291>`__.
+
+**</ORNYMG only>**
 
 .. _driving-train-operations:
 
@@ -600,8 +636,24 @@ arrows at the left or right bottom corners of the window.
 Clicking on the coupler icon between any two cars uncouples the consist at 
 that point. 
 
-You can also uncouple cars from your player train by pressing the 
-``<U>`` key and clicking with the mouse on the couplers in the main window. 
+You can also uncouple cars from your player train by pressing the
+``<U>`` key and clicking with the mouse on the couplers in the main window.
+
+.. _driving-follow-cut-cars:
+
+**<ORNYMG only>**
+
+If you hold down the ``<Ctrl>`` key while clicking on the coupler icon to
+uncouple (in this window or in the
+:ref:`F9 Train Car Operations window <train-operations-monitor>`), the
+external camera stays on the detached cars and follows them, instead of
+remaining on the player train. This is useful in hump yard operation, to
+watch the cut of cars rolling down the hump. To return the camera to the 
+train, press the key assigned to the camera. The modifier key can be
+reassigned in the :ref:`Keyboard Options <options-keyboard>`
+(*Camera Follow Cut Car*).
+
+**</ORNYMG only>**
 
 .. _driving-car-operations:
 
@@ -659,7 +711,7 @@ uncoupling can also be found :ref:`here <driving-hud-brake>`.
 .. _train-operations-monitor:
 
 F9 Train Car Operations Monitor
----------------------------
+-------------------------------
 
 This Train Operations window provides a vertical view of the entire train:
 
@@ -904,8 +956,27 @@ again.
 
 The basic page shows fundamental information. The other pages go into more 
 detail, and are used mainly for debugging or to get deeper information on 
-how OR behaves. They are listed in the 
+how OR behaves. They are listed in the
 :ref:`Analysis tools <driving-analysis>` subchapter.
+
+.. _driving-hud-scroll:
+
+**<ORNYMG only>**
+
+.. index::
+   single: HUD Scroll
+
+When an extended HUD page doesn't fit in the screen (e.g. the consist or
+brake information of a long train, or the locomotive information of a
+steam locomotive), ORNYMG automatically opens a small *HUD Scroll* window.
+By clicking on its controls you can move up and down by a page
+(*Page Up*, *Page Down*), left and right by a page (*Page Left*,
+*Page Right*) and, in the locomotive information page, to the previous or
+next locomotive (*Prev. Loco*, *Next Loco*). Controls that can't be used
+in the current state are greyed out. The window closes automatically when
+the whole page fits in the screen, or when the HUD is closed. 
+
+**</ORNYMG only>**
 
 The following information is displayed in the basic display:
 
@@ -1338,7 +1409,7 @@ stationary and the direction lever is in neutral with the throttle closed.
 Train Oscillation
 -----------------
 
-You can have train cars oscillating (swaying) by hitting ``<Ctrl+V>``; if 
+You can have train cars oscillating (swaying) by hitting ``<Ctrl+V>`` ; if 
 you want more oscillation, click ``<Ctrl+V>`` again. Four levels, 
 including the no-oscillation level, are available by repeating ``<Ctrl+V>``.
 
@@ -1743,8 +1814,27 @@ default position relative to the current target car.
   standard trackside view camera. When the camera follows a spawned road car, 
   speed of the road car can be increased and decreased within certain limits 
   with keys ``<9(NumKey)>`` and ``<3(NumKey)>`` to adjust the speed of the 
-  camera with that of the train. By pressing key ``<Shift+4>`` when the camera 
-  is on a special viewpoint, another one, if available, is selected.  
+  camera with that of the train. By pressing key ``<Shift+4>`` when the camera
+  is on a special viewpoint, another one, if available, is selected.
+
+  .. _driving-roadcar-camera:
+
+  **<ORNYMG only>**
+
+  In ORNYMG the distance management of the road car camera has been
+  improved:
+
+  - the camera stays behind the road car at a distance that increases with
+    the road car speed;
+  - the road car speed can be changed with ``<9(NumKey)>`` / ``<PgUp>``
+    (increase) and ``<3(NumKey)>`` / ``<PgDn>`` (decrease) between 25% and
+    125% of the average speed defined for the car spawner;
+  - the camera remains on the road car as long as the train is within 1.5
+    times the usual maximum distance of special viewpoints, 
+    so that the view isn't lost when the train is somewhat faster or
+    slower than the road car.
+
+  **</ORNYMG only>**
 - Key ``<5>`` is an interior view that is active if the active train has a 
   *passenger view* declaration in any of its cars (or in the caboose). The 
   view direction can be rotated by the arrow keys or the mouse with right 
@@ -2214,10 +2304,19 @@ This extended HUD display includes all the information of the basic HUD
 plus Brake status information. In the first part specific information for 
 locomotives is shown, while in the second one general information is shown for 
 all cars. After the car UiD the following alphanumeric string shows the brake 
-system (``1P``: single-pipe system, ``V``: vacuum etc.) and the current 
+system (``1P`` : single-pipe system, ``V`` : vacuum etc.) and the current 
 state of the air brakes on the unit. More information on this display 
-can be found in :ref:`Open Rails Braking <physics-braking>` and 
+can be found in :ref:`Open Rails Braking <physics-braking>` and
 :ref:`F9 Train Operations Monitor <driving-train-operations>`.
+
+**<ORNYMG only>**
+
+When a car is selected in the
+:ref:`F9 Train Car Operations window <train-operations-monitor>`, the
+line of that car in this HUD page is highlighted in yellow, so that its
+brake state can be found easily.
+
+**</ORNYMG only>**
 
 .. _driving-hud-force:
 
@@ -2399,8 +2498,15 @@ A detailed explanation of the various columns follows:
   there is a difference of about 30m between authority and signal 
   distance. This is the 'safety margin' that AI trains keep to avoid 
   accidentally passing a signal at danger.
-- Consist: the first part of the train's service name. Only for the 
+- Consist: the first part of the train's service name. Only for the
   player, always the ``PLAYER`` string is displayed.
+
+  **<ORNYMG only>**
+
+  In ORNYMG this field is 15 characters wide.
+
+  **</ORNYMG only>**
+
 - Path: the state of the train's path.
   The figure left of the "=" sign is the train's present subpath counter : 
   a train's path is split into subpaths when its path contains reversal 
