@@ -47,10 +47,15 @@ namespace Orts.Viewer3D
         static MouseState MouseState;
         static KeyboardState LastKeyboardState;
         static MouseState LastMouseState;
+        static bool MouseButtonsSwapped;
         public static int MouseSpeedX;
         public static int MouseSpeedY;
         public static RailDriverState RDState;
         public static ExternalDeviceState WebDeviceState = new ExternalDeviceState();
+        // When set, the cursor is held at the window center and only its movement is reported (3D cab free look).
+        // Set by the Updater thread and read by the Render thread; a volatile bool needs no further synchronization.
+        public static volatile bool MouseLocked;
+        static bool MouseWasLocked;
 
         static InputSettings InputSettings;
 
@@ -72,7 +77,12 @@ namespace Orts.Viewer3D
             // Make sure we have an "idle" (everything released) keyboard and mouse state if the window isn't active.
             KeyboardState = game.IsActive ? new KeyboardState(GetKeysWithPrintScreenFix(Keyboard.GetState())) : new KeyboardState();
             MouseState = game.IsActive ? Mouse.GetState() : new MouseState(0, 0, LastMouseState.ScrollWheelValue, ButtonState.Released, ButtonState.Released, ButtonState.Released, ButtonState.Released, ButtonState.Released);
-			
+            MouseButtonsSwapped = System.Windows.Forms.SystemInformation.MouseButtonsSwapped;
+
+            if (MouseLocked && game.IsActive)
+                LockMouseToCenter(game);
+            MouseWasLocked = MouseLocked && game.IsActive;
+
             MouseSpeedX = Math.Abs(MouseState.X - LastMouseState.X);
             MouseSpeedY = Math.Abs(MouseState.Y - LastMouseState.Y);
 
@@ -126,6 +136,20 @@ namespace Orts.Viewer3D
                     Console.WriteLine("Released {0} - {1}", command, InputSettings.Commands[(int)command]);
             }
 #endif
+        }
+
+        /// <summary>
+        /// Reports the cursor at the window center, with its movement since the last frame, and returns it to the center.
+        /// </summary>
+        static void LockMouseToCenter(Game game)
+        {
+            var x = game.RenderProcess.DisplaySize.X / 2;
+            var y = game.RenderProcess.DisplaySize.Y / 2;
+            var lastX = MouseWasLocked ? x - (MouseState.X - x) : x;
+            var lastY = MouseWasLocked ? y - (MouseState.Y - y) : y;
+            MouseState = new MouseState(x, y, MouseState.ScrollWheelValue, MouseState.LeftButton, MouseState.MiddleButton, MouseState.RightButton, MouseState.XButton1, MouseState.XButton2);
+            LastMouseState = new MouseState(lastX, lastY, LastMouseState.ScrollWheelValue, LastMouseState.LeftButton, LastMouseState.MiddleButton, LastMouseState.RightButton, LastMouseState.XButton1, LastMouseState.XButton2);
+            Mouse.SetPosition(x, y);
         }
 
         static Keys[] GetKeysWithPrintScreenFix(KeyboardState keyboardState)
@@ -190,16 +214,16 @@ namespace Orts.Viewer3D
         public static bool IsMouseWheelChanged { get { return MouseState.ScrollWheelValue != LastMouseState.ScrollWheelValue; } }
         public static int MouseWheelChange { get { return MouseState.ScrollWheelValue - LastMouseState.ScrollWheelValue; } }
 
-        public static bool IsMouseLeftButtonDown { get { return MouseState.LeftButton == ButtonState.Pressed; } }
-        public static bool IsMouseLeftButtonPressed { get { return MouseState.LeftButton == ButtonState.Pressed && LastMouseState.LeftButton == ButtonState.Released; } }
-        public static bool IsMouseLeftButtonReleased { get { return MouseState.LeftButton == ButtonState.Released && LastMouseState.LeftButton == ButtonState.Pressed; } }
+        public static bool IsMouseLeftButtonDown { get { return MouseButtonsSwapped ? MouseState.RightButton == ButtonState.Pressed : MouseState.LeftButton == ButtonState.Pressed; } }
+        public static bool IsMouseLeftButtonPressed { get { return MouseButtonsSwapped ? MouseState.RightButton == ButtonState.Pressed && LastMouseState.RightButton == ButtonState.Released : MouseState.LeftButton == ButtonState.Pressed && LastMouseState.LeftButton == ButtonState.Released; } }
+        public static bool IsMouseLeftButtonReleased { get { return MouseButtonsSwapped ? MouseState.RightButton == ButtonState.Released && LastMouseState.RightButton == ButtonState.Pressed : MouseState.LeftButton == ButtonState.Released && LastMouseState.LeftButton == ButtonState.Pressed; } }
 
         public static bool IsMouseMiddleButtonDown { get { return MouseState.MiddleButton == ButtonState.Pressed; } }
         public static bool IsMouseMiddleButtonPressed { get { return MouseState.MiddleButton == ButtonState.Pressed && LastMouseState.MiddleButton == ButtonState.Released; } }
         public static bool IsMouseMiddleButtonReleased { get { return MouseState.MiddleButton == ButtonState.Released && LastMouseState.MiddleButton == ButtonState.Pressed; } }
 
-        public static bool IsMouseRightButtonDown { get { return MouseState.RightButton == ButtonState.Pressed; } }
-        public static bool IsMouseRightButtonPressed { get { return MouseState.RightButton == ButtonState.Pressed && LastMouseState.RightButton == ButtonState.Released; } }
-        public static bool IsMouseRightButtonReleased { get { return MouseState.RightButton == ButtonState.Released && LastMouseState.RightButton == ButtonState.Pressed; } }
+        public static bool IsMouseRightButtonDown { get { return MouseButtonsSwapped ? MouseState.LeftButton == ButtonState.Pressed : MouseState.RightButton == ButtonState.Pressed; } }
+        public static bool IsMouseRightButtonPressed { get { return MouseButtonsSwapped ? MouseState.LeftButton == ButtonState.Pressed && LastMouseState.LeftButton == ButtonState.Released : MouseState.RightButton == ButtonState.Pressed && LastMouseState.RightButton == ButtonState.Released; } }
+        public static bool IsMouseRightButtonReleased { get { return MouseButtonsSwapped ? MouseState.LeftButton == ButtonState.Released && LastMouseState.LeftButton == ButtonState.Pressed : MouseState.RightButton == ButtonState.Released && LastMouseState.RightButton == ButtonState.Pressed; } }
     }
 }
