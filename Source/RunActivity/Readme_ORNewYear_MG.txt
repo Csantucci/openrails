@@ -1,5 +1,5 @@
-﻿Open Rails NewYear README - Rev.177.5
-December 15th, 2026
+﻿Open Rails NewYear README - Rev.178
+December 30th, 2026
 
 Please note that the installation and use of Open Rails software, even of its unofficial versions, is governed by the Open Rails End User License Agreement. 
 
@@ -9,7 +9,7 @@ INSTALLATION
 
 
 RELEASE NOTES
-This unofficial version has been derived from the latest official Testing release T1.6.1-610, 
+This unofficial version has been derived from the latest official Testing release T1.6.1-645, 
 plus some of the features already present in the Unstable release and/or present as pull requests in the OpenRails github.
 Note that this release requires .NET 6.0. 
 
@@ -84,44 +84,35 @@ This version includes some features not (yet) available in the Open Rails testin
 - added possibility to set max wind speed in the ORNYMG only option window
 - bug fix for https://www.elvastower.com/forums/index.php?/topic/32640-or-newyear-mg/page__view__findpost__p__326393 crash opening F9 after restore
 - skipped merge of PR #1166 into ORNYMG; possibility of using textures in formats different than .ace and .dds in certain cases
+- improved head motion in 3D cab by allowing to set the motion intensity during the game with keys Alt-V
+- added an option in ORNYMG-only options to disable bloom effect, in order to increase FPS in slower computers
+- Widened the length of the consist field in the Dispatcher Info HUD to 15 chars
 - features which are present in Unstable release or on Github but not yet in the publicly available testing release:
   *- Added mouse wheel support for controls which can be moved by pressing the left mouse button, by sweiland (PR #919) 
   *- Add curve squeal to route, by steamer_CTN (PR #923)
   *- Switchable brake system, see https://www.elvastower.com/forums/index.php?/topic/38658-air-brakes-europe-uic , by gpz (PR #1057)
   *- Brake cuts power unification, see https://blueprints.launchpad.net/or/+spec/brake-cuts-power-parameters , by cesarBLG (PR #1081)
-  *- (Updated) Automatic speed control (Cruise Control) refactoring, by cesarBLG (PR #1091)
   *- Built-in PBL2 brake controller, by cesarBLG (PR #1124)
-  *- ShapeHierarchy Attachment for More Wagon Addons, by steelfill (PR #1126)
+  *- ShapeHierarchy Attachment for More Wagon Addons (partially), by steelfill (PR #1126)
   *- Added Control Rectangles (Ctrl+F5) for 3d locomotives, by sweiland (PR #1237)
   *- Support for higher resolution terrain, by twpol (PR #1246)
   *- Russian localization update, by myaroslav54 (PR #1253)
   *- Fix multiplayer server crash from concurrent access to onlinePlayers, by edwar64896 (closed) (PR #1254)
-  *- Parse degF values safely and culture-invariantly in STFReader, by edwar64896 (PR #1256) 
-  *- Replace Thread.Abort with cancellation in the route image fetch, by edwar64896 (PR #1258)
-  *- Steam Locomotive Steam Cylinder Exhaust Sounds, by Peter Newell (PR #1266)
+  *- Parse degF values safely and culture-invariantly in STFReader, by edwar64896 (closed) (PR #1256) 
+  *- Replace Thread.Abort with cancellation in the route image fetch, by edwar64896 (closed) (PR #1258)
   *- Support full SIMIS token IDs, by GokuMK (PR #1268)
   *- Expand procedural profiles for tracks, roads and line objects, by GokuMK (PR #1269)
-  *- NEW: glTF 2.0 support with PBR lighting, by gpz (PR #570)
-  *- NEW: Correction for varying wind speed, by Peter Newell (PR# 1261)
-  *- NEW: Steam Locomotive Steam Cylinder Exhaust Sounds, by Peter Newell (PR# 1266)
-  *- NEW: Procedural terrain materials, by GokuMK (PR #1270)
-  *- NEW: Add physics-driven head motion to the 3D cab, by commentarykyle (PR# 1283)
-  *- NEW: Use system settings for data logger units, including steam loco specific data, by rwf-rr (PR #1290)
-  *- NEW: Add STF/JSON reader warnings for values outside expected range, by twpol(PR# 1294)
-  *- NEW: Fix switch state not synced in MP, by cesarBLG (PR# 1295)
-NEW: improved head motion in 3D cab by allowing to set the motion intensity during the game with keys Alt-V
-NEW: added an option in ORNYMG-only options to disable bloom effect, in order to increase FPS in slower computers
-NEW: Fixed ORNYMG error in displaying 3D cabviews and passenger views; fix ORNYMG error in managing head motion in 3Dcabs
-NEW: Fixed ORNYMG error of mouse commands not working in 3D cabs
-NEW: Fixed ORNYMG error of scripts not working
-NEW: Fixed ORNYMG error of static animations not correctly located
-NEW: Fixed error of ORTS_SCREEN_SELECT and ORTS_STATIC_DISPLAY not working
-NEW: Fixed https://www.elvastower.com/forums/index.php?/topic/40036-sensitivity-of-controls-in-3d-cabs/
-NEW: Widened the length of the consist field in the Dispatcher Info HUD to 15 chars
-NEW: Fixed ORNYMG bug of timetable dieselized trains not starting at correct time
-NEW: Fixed ORNYMG Bell and some other animations not working; fixed 2Dcab viewpoints not oriented correctly; Scott's gltf locomotive should now work correctly
-NEW: Fixed Offset and Flipping of static freight animations
-NEW: Fixed bug of languages different from english not working (By AI)
+  *- glTF 2.0 support with PBR lighting, by gpz (PR #570)
+  *- Correction for varying wind speed, by Peter Newell (PR# 1261)
+  *- Procedural terrain materials, by GokuMK (PR #1270)
+  *- Add physics-driven head motion to the 3D cab, by commentarykyle (PR# 1283)
+  *- Use system settings for data logger units, including steam loco specific data, by rwf-rr (PR #1290)
+  *- Add STF/JSON reader warnings for values outside expected range, by twpol(PR# 1294)
+  *- Fixed bug of languages different from english not working (By AI) (PR #1299)  
+  *- NEW: Add free look to the 3D cab, by commentarykyle (PR #1284)
+  *- NEW: Ambient Occlusion, shader ported from Goku's TSRE, by gpz (PR #1303)
+  *- NEW: Show rear lights at both ends when master key is off, by albertosaurio65 (PR #1306)
+  *- NEW: Intermediate scale points for cab dials, by albertosaurio65 (PR #1307) 
   
 Info about content of the various PR to the Unstable release can be found here
 https://github.com/openrails/openrails/pulls
