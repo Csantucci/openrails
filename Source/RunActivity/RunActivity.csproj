@@ -3,7 +3,7 @@
     <TargetFramework>net6-windows</TargetFramework>
     <OutputType>WinExe</OutputType>
     <RootNamespace>Orts</RootNamespace>
-    <ApplicationIcon>..\ORTS.ico</ApplicationIcon>
+    <ApplicationIcon>..\ORNYMG.ico</ApplicationIcon>
     <UseWindowsForms>true</UseWindowsForms>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
     <IsPublishable>False</IsPublishable>
@@ -498,7 +498,7 @@
     <Content Include="Content\Beep.wav">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Content\Loading.png">
+    <Content Include="Content\ornymg.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Content\MoonMap.png">

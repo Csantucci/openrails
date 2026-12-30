@@ -4,7 +4,7 @@
     <TargetFramework Condition="'$(TargetFramework)' == ''">net20</TargetFramework>
     <OutputType>WinExe</OutputType>
     <AssemblyName>OpenRails64</AssemblyName>
-    <ApplicationIcon>..\ORTS.ico</ApplicationIcon>
+    <ApplicationIcon>..\ORNYMG.ico</ApplicationIcon>
     <UseWindowsForms>true</UseWindowsForms>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
     <IsPublishable>False</IsPublishable>

@@ -6,7 +6,7 @@
 		<AssemblyTitle>Open Rails MultiPlayer Server (Forked)</AssemblyTitle>
     <Product>Open Rails NewYear MG</Product>
 		<OutputPath>..\..\Program</OutputPath>
-		<ApplicationIcon>..\ORTS.ico</ApplicationIcon>
+		<ApplicationIcon>..\ORNYMG.ico</ApplicationIcon>
 		<RootNamespace>Orts.MultiPlayerServer</RootNamespace>
 		<LangVersion>10.0</LangVersion>
 		<Platforms>AnyCPU;x86</Platforms>

@@ -30,1034 +30,1081 @@ namespace Menu
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
-            this.checkBoxWindowed = new System.Windows.Forms.CheckBox();
-            this.buttonStart = new System.Windows.Forms.Button();
-            this.labelLogo = new System.Windows.Forms.Label();
-            this.folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
-            this.checkBoxWarnings = new System.Windows.Forms.CheckBox();
-            this.buttonOptions = new System.Windows.Forms.Button();
-            this.buttonResume = new System.Windows.Forms.Button();
-            this.buttonTools = new System.Windows.Forms.Button();
-            this.comboBoxFolder = new System.Windows.Forms.ComboBox();
-            this.comboBoxRoute = new System.Windows.Forms.ComboBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.textBoxMPHost = new System.Windows.Forms.TextBox();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.textBoxMPUser = new System.Windows.Forms.TextBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.radioButtonMPServer = new System.Windows.Forms.RadioButton();
-            this.radioButtonMPClient = new System.Windows.Forms.RadioButton();
-            this.buttonStartMP = new System.Windows.Forms.Button();
-            this.buttonResumeMP = new System.Windows.Forms.Button();
-            this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.panelDetails = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.buttonDocuments = new System.Windows.Forms.Button();
-            this.buttonDownloadContent = new System.Windows.Forms.Button();
-            this.label25 = new System.Windows.Forms.Label();
-            this.radioButtonModeActivity = new System.Windows.Forms.RadioButton();
-            this.radioButtonModeTimetable = new System.Windows.Forms.RadioButton();
-            this.panelModeActivity = new System.Windows.Forms.Panel();
-            this.checkDebriefActivityEval = new System.Windows.Forms.CheckBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.comboBoxActivity = new System.Windows.Forms.ComboBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.comboBoxLocomotive = new System.Windows.Forms.ComboBox();
-            this.comboBoxConsist = new System.Windows.Forms.ComboBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.comboBoxStartAt = new System.Windows.Forms.ComboBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.comboBoxHeadTo = new System.Windows.Forms.ComboBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.comboBoxStartTime = new System.Windows.Forms.ComboBox();
-            this.comboBoxDuration = new System.Windows.Forms.ComboBox();
-            this.comboBoxStartWeather = new System.Windows.Forms.ComboBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.comboBoxStartSeason = new System.Windows.Forms.ComboBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.comboBoxDifficulty = new System.Windows.Forms.ComboBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.panelModeTimetable = new System.Windows.Forms.Panel();
-            this.checkBoxTTWatchMode = new System.Windows.Forms.CheckBox();
-            this.labelTimetableWeatherFile = new System.Windows.Forms.Label();
-            this.comboBoxTimetableWeatherFile = new System.Windows.Forms.ComboBox();
-            this.comboBoxTimetableDay = new System.Windows.Forms.ComboBox();
-            this.label22 = new System.Windows.Forms.Label();
-            this.comboBoxTimetableWeather = new System.Windows.Forms.ComboBox();
-            this.label20 = new System.Windows.Forms.Label();
-            this.comboBoxTimetableSeason = new System.Windows.Forms.ComboBox();
-            this.label21 = new System.Windows.Forms.Label();
-            this.labelTTStartLocation = new System.Windows.Forms.Label();
-            this.comboBoxTTStartLocation = new System.Windows.Forms.ComboBox();
-            this.labelTTStartTime = new System.Windows.Forms.Label();
-            this.comboBoxTTStartTime = new System.Windows.Forms.ComboBox();
-            this.label24 = new System.Windows.Forms.Label();
-            this.comboBoxTimetableTrain = new System.Windows.Forms.ComboBox();
-            this.label23 = new System.Windows.Forms.Label();
-            this.comboBoxTimetable = new System.Windows.Forms.ComboBox();
-            this.comboBoxTimetableSet = new System.Windows.Forms.ComboBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.testingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.contextMenuStripTools = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.contextMenuStripDocuments = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.lblNotificationCount = new System.Windows.Forms.Label();
-            this.pbNotificationsSome = new System.Windows.Forms.PictureBox();
-            this.pbNotificationsNone = new System.Windows.Forms.PictureBox();
-            this.pictureBoxLogo = new System.Windows.Forms.PictureBox();
-            this.ttNotifications = new System.Windows.Forms.ToolTip(this.components);
-            this.groupBox1.SuspendLayout();
-            this.groupBox3.SuspendLayout();
-            this.panel1.SuspendLayout();
-            this.panelModeActivity.SuspendLayout();
-            this.panelModeTimetable.SuspendLayout();
-            this.contextMenuStripTools.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbNotificationsSome)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbNotificationsNone)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxLogo)).BeginInit();
-            this.SuspendLayout();
+            components = new System.ComponentModel.Container();
+            var resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
+            checkBoxWindowed = new System.Windows.Forms.CheckBox();
+            buttonStart = new System.Windows.Forms.Button();
+            labelLogo = new System.Windows.Forms.Label();
+            folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
+            checkBoxWarnings = new System.Windows.Forms.CheckBox();
+            buttonOptions = new System.Windows.Forms.Button();
+            buttonResume = new System.Windows.Forms.Button();
+            buttonTools = new System.Windows.Forms.Button();
+            comboBoxFolder = new System.Windows.Forms.ComboBox();
+            comboBoxRoute = new System.Windows.Forms.ComboBox();
+            label2 = new System.Windows.Forms.Label();
+            textBoxMPHost = new System.Windows.Forms.TextBox();
+            label14 = new System.Windows.Forms.Label();
+            label13 = new System.Windows.Forms.Label();
+            textBoxMPUser = new System.Windows.Forms.TextBox();
+            groupBox1 = new System.Windows.Forms.GroupBox();
+            radioButtonMPServer = new System.Windows.Forms.RadioButton();
+            radioButtonMPClient = new System.Windows.Forms.RadioButton();
+            buttonStartMP = new System.Windows.Forms.Button();
+            buttonResumeMP = new System.Windows.Forms.Button();
+            groupBox3 = new System.Windows.Forms.GroupBox();
+            label1 = new System.Windows.Forms.Label();
+            panelDetails = new System.Windows.Forms.Panel();
+            panel1 = new System.Windows.Forms.Panel();
+            buttonDocuments = new System.Windows.Forms.Button();
+            buttonDownloadContent = new System.Windows.Forms.Button();
+            label25 = new System.Windows.Forms.Label();
+            radioButtonModeActivity = new System.Windows.Forms.RadioButton();
+            radioButtonModeTimetable = new System.Windows.Forms.RadioButton();
+            panelModeActivity = new System.Windows.Forms.Panel();
+            checkDebriefActivityEval = new System.Windows.Forms.CheckBox();
+            label3 = new System.Windows.Forms.Label();
+            comboBoxActivity = new System.Windows.Forms.ComboBox();
+            label4 = new System.Windows.Forms.Label();
+            comboBoxLocomotive = new System.Windows.Forms.ComboBox();
+            comboBoxConsist = new System.Windows.Forms.ComboBox();
+            label5 = new System.Windows.Forms.Label();
+            label6 = new System.Windows.Forms.Label();
+            comboBoxStartAt = new System.Windows.Forms.ComboBox();
+            label7 = new System.Windows.Forms.Label();
+            comboBoxHeadTo = new System.Windows.Forms.ComboBox();
+            label11 = new System.Windows.Forms.Label();
+            label9 = new System.Windows.Forms.Label();
+            comboBoxStartTime = new System.Windows.Forms.ComboBox();
+            comboBoxDuration = new System.Windows.Forms.ComboBox();
+            comboBoxStartWeather = new System.Windows.Forms.ComboBox();
+            label12 = new System.Windows.Forms.Label();
+            comboBoxStartSeason = new System.Windows.Forms.ComboBox();
+            label10 = new System.Windows.Forms.Label();
+            comboBoxDifficulty = new System.Windows.Forms.ComboBox();
+            label8 = new System.Windows.Forms.Label();
+            panelModeTimetable = new System.Windows.Forms.Panel();
+            checkBoxTTWatchMode = new System.Windows.Forms.CheckBox();
+            labelTimetableWeatherFile = new System.Windows.Forms.Label();
+            comboBoxTimetableWeatherFile = new System.Windows.Forms.ComboBox();
+            comboBoxTimetableDay = new System.Windows.Forms.ComboBox();
+            label22 = new System.Windows.Forms.Label();
+            comboBoxTimetableWeather = new System.Windows.Forms.ComboBox();
+            label20 = new System.Windows.Forms.Label();
+            comboBoxTimetableSeason = new System.Windows.Forms.ComboBox();
+            label21 = new System.Windows.Forms.Label();
+            labelTTStartLocation = new System.Windows.Forms.Label();
+            comboBoxTTStartLocation = new System.Windows.Forms.ComboBox();
+            labelTTStartTime = new System.Windows.Forms.Label();
+            comboBoxTTStartTime = new System.Windows.Forms.ComboBox();
+            label24 = new System.Windows.Forms.Label();
+            comboBoxTimetableTrain = new System.Windows.Forms.ComboBox();
+            label23 = new System.Windows.Forms.Label();
+            comboBoxTimetable = new System.Windows.Forms.ComboBox();
+            comboBoxTimetableSet = new System.Windows.Forms.ComboBox();
+            label15 = new System.Windows.Forms.Label();
+            testingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            contextMenuStripTools = new System.Windows.Forms.ContextMenuStrip(components);
+            contextMenuStripDocuments = new System.Windows.Forms.ContextMenuStrip(components);
+            lblNotificationCount = new System.Windows.Forms.Label();
+            pbNotificationsSome = new System.Windows.Forms.PictureBox();
+            pbNotificationsNone = new System.Windows.Forms.PictureBox();
+            pictureBoxLogo = new System.Windows.Forms.PictureBox();
+            ttNotifications = new System.Windows.Forms.ToolTip(components);
+            groupBox1.SuspendLayout();
+            groupBox3.SuspendLayout();
+            panel1.SuspendLayout();
+            panelModeActivity.SuspendLayout();
+            panelModeTimetable.SuspendLayout();
+            contextMenuStripTools.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pbNotificationsSome).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pbNotificationsNone).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).BeginInit();
+            SuspendLayout();
             // 
             // checkBoxWindowed
             // 
-            this.checkBoxWindowed.AutoSize = true;
-            this.checkBoxWindowed.Checked = true;
-            this.checkBoxWindowed.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.checkBoxWindowed.Location = new System.Drawing.Point(109, 71);
-            this.checkBoxWindowed.Name = "checkBoxWindowed";
-            this.checkBoxWindowed.Size = new System.Drawing.Size(77, 17);
-            this.checkBoxWindowed.TabIndex = 2;
-            this.checkBoxWindowed.Text = "Windowed";
-            this.checkBoxWindowed.UseVisualStyleBackColor = true;
+            checkBoxWindowed.AutoSize = true;
+            checkBoxWindowed.Checked = true;
+            checkBoxWindowed.CheckState = System.Windows.Forms.CheckState.Checked;
+            checkBoxWindowed.Location = new System.Drawing.Point(127, 82);
+            checkBoxWindowed.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            checkBoxWindowed.Name = "checkBoxWindowed";
+            checkBoxWindowed.Size = new System.Drawing.Size(83, 19);
+            checkBoxWindowed.TabIndex = 2;
+            checkBoxWindowed.Text = "Windowed";
+            checkBoxWindowed.UseVisualStyleBackColor = true;
             // 
             // buttonStart
             // 
-            this.buttonStart.Enabled = false;
-            this.buttonStart.Location = new System.Drawing.Point(6, 19);
-            this.buttonStart.Name = "buttonStart";
-            this.buttonStart.Size = new System.Drawing.Size(75, 46);
-            this.buttonStart.TabIndex = 0;
-            this.buttonStart.Text = "Start";
-            this.buttonStart.Click += new System.EventHandler(this.buttonStart_Click);
+            buttonStart.Enabled = false;
+            buttonStart.Location = new System.Drawing.Point(7, 22);
+            buttonStart.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonStart.Name = "buttonStart";
+            buttonStart.Size = new System.Drawing.Size(88, 53);
+            buttonStart.TabIndex = 0;
+            buttonStart.Text = "Start";
+            buttonStart.Click += buttonStart_Click;
             // 
             // labelLogo
             // 
-            this.labelLogo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.labelLogo.Font = new System.Drawing.Font("Arial", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelLogo.ForeColor = System.Drawing.Color.Gray;
-            this.labelLogo.Location = new System.Drawing.Point(96, 472);
-            this.labelLogo.Name = "labelLogo";
-            this.labelLogo.Size = new System.Drawing.Size(224, 64);
-            this.labelLogo.TabIndex = 11;
-            this.labelLogo.Text = "Open Rails NYMG";
-            this.labelLogo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.labelLogo.UseMnemonic = false;
+            labelLogo.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            labelLogo.Font = new System.Drawing.Font("Arial", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            labelLogo.ForeColor = System.Drawing.Color.Gray;
+            labelLogo.Location = new System.Drawing.Point(112, 545);
+            labelLogo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            labelLogo.Name = "labelLogo";
+            labelLogo.Size = new System.Drawing.Size(261, 74);
+            labelLogo.TabIndex = 11;
+            labelLogo.Text = "Open Rails NYMG";
+            labelLogo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            labelLogo.UseMnemonic = false;
             // 
             // folderBrowserDialog
             // 
-            this.folderBrowserDialog.Description = "Navigate to your alternate MSTS installation folder.";
-            this.folderBrowserDialog.ShowNewFolderButton = false;
+            folderBrowserDialog.Description = "Navigate to your alternate MSTS installation folder.";
+            folderBrowserDialog.ShowNewFolderButton = false;
             // 
             // checkBoxWarnings
             // 
-            this.checkBoxWarnings.AutoSize = true;
-            this.checkBoxWarnings.Checked = true;
-            this.checkBoxWarnings.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.checkBoxWarnings.Location = new System.Drawing.Point(109, 48);
-            this.checkBoxWarnings.Name = "checkBoxWarnings";
-            this.checkBoxWarnings.Size = new System.Drawing.Size(64, 17);
-            this.checkBoxWarnings.TabIndex = 4;
-            this.checkBoxWarnings.Text = "Logging";
-            this.checkBoxWarnings.UseVisualStyleBackColor = true;
+            checkBoxWarnings.AutoSize = true;
+            checkBoxWarnings.Checked = true;
+            checkBoxWarnings.CheckState = System.Windows.Forms.CheckState.Checked;
+            checkBoxWarnings.Location = new System.Drawing.Point(127, 55);
+            checkBoxWarnings.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            checkBoxWarnings.Name = "checkBoxWarnings";
+            checkBoxWarnings.Size = new System.Drawing.Size(70, 19);
+            checkBoxWarnings.TabIndex = 4;
+            checkBoxWarnings.Text = "Logging";
+            checkBoxWarnings.UseVisualStyleBackColor = true;
             // 
             // buttonOptions
             // 
-            this.buttonOptions.Location = new System.Drawing.Point(109, 19);
-            this.buttonOptions.Name = "buttonOptions";
-            this.buttonOptions.Size = new System.Drawing.Size(75, 23);
-            this.buttonOptions.TabIndex = 3;
-            this.buttonOptions.Text = "Options";
-            this.buttonOptions.Click += new System.EventHandler(this.buttonOptions_Click);
+            buttonOptions.Location = new System.Drawing.Point(127, 22);
+            buttonOptions.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonOptions.Name = "buttonOptions";
+            buttonOptions.Size = new System.Drawing.Size(88, 27);
+            buttonOptions.TabIndex = 3;
+            buttonOptions.Text = "Options";
+            buttonOptions.Click += buttonOptions_Click;
             // 
             // buttonResume
             // 
-            this.buttonResume.Enabled = false;
-            this.buttonResume.Location = new System.Drawing.Point(7, 79);
-            this.buttonResume.Name = "buttonResume";
-            this.buttonResume.Size = new System.Drawing.Size(75, 41);
-            this.buttonResume.TabIndex = 1;
-            this.buttonResume.Text = "Resume/ Replay...";
-            this.buttonResume.Click += new System.EventHandler(this.buttonResume_Click);
+            buttonResume.Enabled = false;
+            buttonResume.Location = new System.Drawing.Point(8, 91);
+            buttonResume.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonResume.Name = "buttonResume";
+            buttonResume.Size = new System.Drawing.Size(88, 47);
+            buttonResume.TabIndex = 1;
+            buttonResume.Text = "Resume/ Replay...";
+            buttonResume.Click += buttonResume_Click;
             // 
             // buttonTools
             // 
-            this.buttonTools.Location = new System.Drawing.Point(3, 48);
-            this.buttonTools.Name = "buttonTools";
-            this.buttonTools.Size = new System.Drawing.Size(100, 23);
-            this.buttonTools.TabIndex = 1;
-            this.buttonTools.Text = "Tools ▼";
-            this.buttonTools.Click += new System.EventHandler(this.buttonTools_Click);
+            buttonTools.Location = new System.Drawing.Point(4, 55);
+            buttonTools.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonTools.Name = "buttonTools";
+            buttonTools.Size = new System.Drawing.Size(117, 27);
+            buttonTools.TabIndex = 1;
+            buttonTools.Text = "Tools ▼";
+            buttonTools.Click += buttonTools_Click;
             // 
             // comboBoxFolder
             // 
-            this.comboBoxFolder.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxFolder.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxFolder.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFolder.FormattingEnabled = true;
-            this.comboBoxFolder.Location = new System.Drawing.Point(12, 31);
-            this.comboBoxFolder.Name = "comboBoxFolder";
-            this.comboBoxFolder.Size = new System.Drawing.Size(281, 21);
-            this.comboBoxFolder.TabIndex = 1;
-            this.comboBoxFolder.SelectedIndexChanged += new System.EventHandler(this.comboBoxFolder_SelectedIndexChanged);
+            comboBoxFolder.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxFolder.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxFolder.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxFolder.FormattingEnabled = true;
+            comboBoxFolder.Location = new System.Drawing.Point(14, 36);
+            comboBoxFolder.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxFolder.Name = "comboBoxFolder";
+            comboBoxFolder.Size = new System.Drawing.Size(327, 23);
+            comboBoxFolder.TabIndex = 1;
+            comboBoxFolder.SelectedIndexChanged += comboBoxFolder_SelectedIndexChanged;
             // 
             // comboBoxRoute
             // 
-            this.comboBoxRoute.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxRoute.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxRoute.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxRoute.FormattingEnabled = true;
-            this.comboBoxRoute.Location = new System.Drawing.Point(12, 77);
-            this.comboBoxRoute.Name = "comboBoxRoute";
-            this.comboBoxRoute.Size = new System.Drawing.Size(281, 21);
-            this.comboBoxRoute.TabIndex = 3;
-            this.comboBoxRoute.SelectedIndexChanged += new System.EventHandler(this.comboBoxRoute_SelectedIndexChanged);
+            comboBoxRoute.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxRoute.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxRoute.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxRoute.FormattingEnabled = true;
+            comboBoxRoute.Location = new System.Drawing.Point(14, 89);
+            comboBoxRoute.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxRoute.Name = "comboBoxRoute";
+            comboBoxRoute.Size = new System.Drawing.Size(327, 23);
+            comboBoxRoute.TabIndex = 3;
+            comboBoxRoute.SelectedIndexChanged += comboBoxRoute_SelectedIndexChanged;
             // 
             // label2
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 58);
-            this.label2.Margin = new System.Windows.Forms.Padding(3);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(39, 13);
-            this.label2.TabIndex = 2;
-            this.label2.Text = "Route:";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(14, 67);
+            label2.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(41, 15);
+            label2.TabIndex = 2;
+            label2.Text = "Route:";
+            label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // textBoxMPHost
             // 
-            this.textBoxMPHost.Location = new System.Drawing.Point(83, 45);
-            this.textBoxMPHost.Name = "textBoxMPHost";
-            this.textBoxMPHost.Size = new System.Drawing.Size(156, 20);
-            this.textBoxMPHost.TabIndex = 3;
-            this.textBoxMPHost.TextChanged += new System.EventHandler(this.textBoxMPUser_TextChanged);
+            textBoxMPHost.Location = new System.Drawing.Point(97, 52);
+            textBoxMPHost.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            textBoxMPHost.Name = "textBoxMPHost";
+            textBoxMPHost.Size = new System.Drawing.Size(181, 23);
+            textBoxMPHost.TabIndex = 3;
+            textBoxMPHost.TextChanged += textBoxMPUser_TextChanged;
             // 
             // label14
             // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(6, 48);
-            this.label14.Margin = new System.Windows.Forms.Padding(3);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(55, 13);
-            this.label14.TabIndex = 2;
-            this.label14.Text = "Host/port:";
-            this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label14.AutoSize = true;
+            label14.Location = new System.Drawing.Point(7, 55);
+            label14.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label14.Name = "label14";
+            label14.Size = new System.Drawing.Size(62, 15);
+            label14.TabIndex = 2;
+            label14.Text = "Host/port:";
+            label14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label13
             // 
-            this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(6, 22);
-            this.label13.Margin = new System.Windows.Forms.Padding(3);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(61, 13);
-            this.label13.TabIndex = 0;
-            this.label13.Text = "User name:";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label13.AutoSize = true;
+            label13.Location = new System.Drawing.Point(7, 25);
+            label13.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label13.Name = "label13";
+            label13.Size = new System.Drawing.Size(66, 15);
+            label13.TabIndex = 0;
+            label13.Text = "User name:";
+            label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // textBoxMPUser
             // 
-            this.textBoxMPUser.Location = new System.Drawing.Point(83, 19);
-            this.textBoxMPUser.Name = "textBoxMPUser";
-            this.textBoxMPUser.Size = new System.Drawing.Size(156, 20);
-            this.textBoxMPUser.TabIndex = 1;
-            this.textBoxMPUser.TextChanged += new System.EventHandler(this.textBoxMPUser_TextChanged);
+            textBoxMPUser.Location = new System.Drawing.Point(97, 22);
+            textBoxMPUser.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            textBoxMPUser.Name = "textBoxMPUser";
+            textBoxMPUser.Size = new System.Drawing.Size(181, 23);
+            textBoxMPUser.TabIndex = 1;
+            textBoxMPUser.TextChanged += textBoxMPUser_TextChanged;
             // 
             // groupBox1
             // 
-            this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBox1.Controls.Add(this.radioButtonMPServer);
-            this.groupBox1.Controls.Add(this.radioButtonMPClient);
-            this.groupBox1.Controls.Add(this.buttonStartMP);
-            this.groupBox1.Controls.Add(this.buttonResumeMP);
-            this.groupBox1.Controls.Add(this.label13);
-            this.groupBox1.Controls.Add(this.textBoxMPHost);
-            this.groupBox1.Controls.Add(this.textBoxMPUser);
-            this.groupBox1.Controls.Add(this.label14);
-            this.groupBox1.Location = new System.Drawing.Point(597, 416);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(245, 120);
-            this.groupBox1.TabIndex = 15;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Multiplayer";
+            groupBox1.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            groupBox1.Controls.Add(radioButtonMPServer);
+            groupBox1.Controls.Add(radioButtonMPClient);
+            groupBox1.Controls.Add(buttonStartMP);
+            groupBox1.Controls.Add(buttonResumeMP);
+            groupBox1.Controls.Add(label13);
+            groupBox1.Controls.Add(textBoxMPHost);
+            groupBox1.Controls.Add(textBoxMPUser);
+            groupBox1.Controls.Add(label14);
+            groupBox1.Location = new System.Drawing.Point(696, 480);
+            groupBox1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox1.Size = new System.Drawing.Size(286, 138);
+            groupBox1.TabIndex = 15;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Multiplayer";
             // 
             // radioButtonMPServer
             // 
-            this.radioButtonMPServer.Location = new System.Drawing.Point(9, 91);
-            this.radioButtonMPServer.Name = "radioButtonMPServer";
-            this.radioButtonMPServer.Size = new System.Drawing.Size(75, 20);
-            this.radioButtonMPServer.TabIndex = 9;
-            this.radioButtonMPServer.Text = "Server";
-            this.radioButtonMPServer.UseVisualStyleBackColor = true;
-            this.radioButtonMPServer.CheckedChanged += new System.EventHandler(this.radioButtonMode_CheckedChanged);
+            radioButtonMPServer.Location = new System.Drawing.Point(10, 105);
+            radioButtonMPServer.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            radioButtonMPServer.Name = "radioButtonMPServer";
+            radioButtonMPServer.Size = new System.Drawing.Size(88, 23);
+            radioButtonMPServer.TabIndex = 9;
+            radioButtonMPServer.Text = "Server";
+            radioButtonMPServer.UseVisualStyleBackColor = true;
+            radioButtonMPServer.CheckedChanged += radioButtonMode_CheckedChanged;
             // 
             // radioButtonMPClient
             // 
-            this.radioButtonMPClient.Checked = true;
-            this.radioButtonMPClient.Location = new System.Drawing.Point(9, 67);
-            this.radioButtonMPClient.Name = "radioButtonMPClient";
-            this.radioButtonMPClient.Size = new System.Drawing.Size(75, 20);
-            this.radioButtonMPClient.TabIndex = 8;
-            this.radioButtonMPClient.TabStop = true;
-            this.radioButtonMPClient.Text = "Client";
-            this.radioButtonMPClient.UseVisualStyleBackColor = true;
-            this.radioButtonMPClient.CheckedChanged += new System.EventHandler(this.radioButtonMode_CheckedChanged);
+            radioButtonMPClient.Checked = true;
+            radioButtonMPClient.Location = new System.Drawing.Point(10, 77);
+            radioButtonMPClient.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            radioButtonMPClient.Name = "radioButtonMPClient";
+            radioButtonMPClient.Size = new System.Drawing.Size(88, 23);
+            radioButtonMPClient.TabIndex = 8;
+            radioButtonMPClient.TabStop = true;
+            radioButtonMPClient.Text = "Client";
+            radioButtonMPClient.UseVisualStyleBackColor = true;
+            radioButtonMPClient.CheckedChanged += radioButtonMode_CheckedChanged;
             // 
             // buttonStartMP
             // 
-            this.buttonStartMP.Enabled = false;
-            this.buttonStartMP.Location = new System.Drawing.Point(83, 88);
-            this.buttonStartMP.Name = "buttonStartMP";
-            this.buttonStartMP.Size = new System.Drawing.Size(75, 23);
-            this.buttonStartMP.TabIndex = 7;
-            this.buttonStartMP.Text = "Start MP";
-            this.buttonStartMP.Click += new System.EventHandler(this.buttonStartMP_Click);
+            buttonStartMP.Enabled = false;
+            buttonStartMP.Location = new System.Drawing.Point(97, 102);
+            buttonStartMP.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonStartMP.Name = "buttonStartMP";
+            buttonStartMP.Size = new System.Drawing.Size(88, 27);
+            buttonStartMP.TabIndex = 7;
+            buttonStartMP.Text = "Start MP";
+            buttonStartMP.Click += buttonStartMP_Click;
             // 
             // buttonResumeMP
             // 
-            this.buttonResumeMP.Enabled = false;
-            this.buttonResumeMP.Location = new System.Drawing.Point(164, 88);
-            this.buttonResumeMP.Name = "buttonResumeMP";
-            this.buttonResumeMP.Size = new System.Drawing.Size(75, 23);
-            this.buttonResumeMP.TabIndex = 6;
-            this.buttonResumeMP.Text = "Resume MP";
-            this.buttonResumeMP.Click += new System.EventHandler(this.buttonResumeMP_Click);
+            buttonResumeMP.Enabled = false;
+            buttonResumeMP.Location = new System.Drawing.Point(191, 102);
+            buttonResumeMP.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonResumeMP.Name = "buttonResumeMP";
+            buttonResumeMP.Size = new System.Drawing.Size(88, 27);
+            buttonResumeMP.TabIndex = 6;
+            buttonResumeMP.Text = "Resume MP";
+            buttonResumeMP.Click += buttonResumeMP_Click;
             // 
             // groupBox3
             // 
-            this.groupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBox3.Controls.Add(this.buttonResume);
-            this.groupBox3.Controls.Add(this.buttonStart);
-            this.groupBox3.Location = new System.Drawing.Point(504, 416);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(87, 120);
-            this.groupBox3.TabIndex = 14;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "Singleplayer";
+            groupBox3.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            groupBox3.Controls.Add(buttonResume);
+            groupBox3.Controls.Add(buttonStart);
+            groupBox3.Location = new System.Drawing.Point(588, 480);
+            groupBox3.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox3.Size = new System.Drawing.Size(102, 138);
+            groupBox3.TabIndex = 14;
+            groupBox3.TabStop = false;
+            groupBox3.Text = "Singleplayer";
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 12);
-            this.label1.Margin = new System.Windows.Forms.Padding(3);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(91, 13);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Installation profile:";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label1.AutoSize = true;
+            label1.Location = new System.Drawing.Point(14, 14);
+            label1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(105, 15);
+            label1.TabIndex = 0;
+            label1.Text = "Installation profile:";
+            label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panelDetails
             // 
-            this.panelDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.panelDetails.AutoScroll = true;
-            this.panelDetails.BackColor = System.Drawing.SystemColors.Window;
-            this.panelDetails.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelDetails.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.panelDetails.Location = new System.Drawing.Point(299, 31);
-            this.panelDetails.Name = "panelDetails";
-            this.panelDetails.Size = new System.Drawing.Size(543, 379);
-            this.panelDetails.TabIndex = 20;
+            panelDetails.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            panelDetails.AutoScroll = true;
+            panelDetails.BackColor = System.Drawing.SystemColors.Window;
+            panelDetails.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panelDetails.ForeColor = System.Drawing.SystemColors.WindowText;
+            panelDetails.Location = new System.Drawing.Point(349, 36);
+            panelDetails.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            panelDetails.Name = "panelDetails";
+            panelDetails.Size = new System.Drawing.Size(633, 437);
+            panelDetails.TabIndex = 20;
             // 
             // panel1
             // 
-            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.Controls.Add(this.buttonDocuments);
-            this.panel1.Controls.Add(this.buttonDownloadContent);
-            this.panel1.Controls.Add(this.buttonOptions);
-            this.panel1.Controls.Add(this.checkBoxWarnings);
-            this.panel1.Controls.Add(this.checkBoxWindowed);
-            this.panel1.Controls.Add(this.buttonTools);
-            this.panel1.Location = new System.Drawing.Point(311, 416);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(187, 120);
-            this.panel1.TabIndex = 13;
+            panel1.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            panel1.Controls.Add(buttonDocuments);
+            panel1.Controls.Add(buttonDownloadContent);
+            panel1.Controls.Add(buttonOptions);
+            panel1.Controls.Add(checkBoxWarnings);
+            panel1.Controls.Add(checkBoxWindowed);
+            panel1.Controls.Add(buttonTools);
+            panel1.Location = new System.Drawing.Point(363, 480);
+            panel1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new System.Drawing.Size(218, 138);
+            panel1.TabIndex = 13;
             // 
             // buttonDocuments
             // 
-            this.buttonDocuments.Location = new System.Drawing.Point(3, 79);
-            this.buttonDocuments.Name = "buttonDocuments";
-            this.buttonDocuments.Size = new System.Drawing.Size(100, 23);
-            this.buttonDocuments.TabIndex = 2;
-            this.buttonDocuments.Text = "Documents ▼";
-            this.buttonDocuments.UseVisualStyleBackColor = true;
-            this.buttonDocuments.Click += new System.EventHandler(this.buttonDocuments_Click);
+            buttonDocuments.Location = new System.Drawing.Point(4, 91);
+            buttonDocuments.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonDocuments.Name = "buttonDocuments";
+            buttonDocuments.Size = new System.Drawing.Size(117, 27);
+            buttonDocuments.TabIndex = 2;
+            buttonDocuments.Text = "Documents ▼";
+            buttonDocuments.UseVisualStyleBackColor = true;
+            buttonDocuments.Click += buttonDocuments_Click;
             // 
             // buttonDownloadContent
             // 
-            this.buttonDownloadContent.Location = new System.Drawing.Point(3, 19);
-            this.buttonDownloadContent.Name = "buttonDownloadContent";
-            this.buttonDownloadContent.Size = new System.Drawing.Size(100, 23);
-            this.buttonDownloadContent.TabIndex = 0;
-            this.buttonDownloadContent.Text = "Content";
-            this.buttonDownloadContent.Click += new System.EventHandler(this.buttonDownloadContent_Click);
+            buttonDownloadContent.Location = new System.Drawing.Point(4, 22);
+            buttonDownloadContent.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonDownloadContent.Name = "buttonDownloadContent";
+            buttonDownloadContent.Size = new System.Drawing.Size(117, 27);
+            buttonDownloadContent.TabIndex = 0;
+            buttonDownloadContent.Text = "Content";
+            buttonDownloadContent.Click += buttonDownloadContent_Click;
             // 
             // label25
             // 
-            this.label25.AutoSize = true;
-            this.label25.Location = new System.Drawing.Point(12, 104);
-            this.label25.Margin = new System.Windows.Forms.Padding(3);
-            this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(37, 13);
-            this.label25.TabIndex = 4;
-            this.label25.Text = "Mode:";
-            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label25.AutoSize = true;
+            label25.Location = new System.Drawing.Point(14, 120);
+            label25.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label25.Name = "label25";
+            label25.Size = new System.Drawing.Size(41, 15);
+            label25.TabIndex = 4;
+            label25.Text = "Mode:";
+            label25.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // radioButtonModeActivity
             // 
-            this.radioButtonModeActivity.Checked = true;
-            this.radioButtonModeActivity.Location = new System.Drawing.Point(12, 124);
-            this.radioButtonModeActivity.Name = "radioButtonModeActivity";
-            this.radioButtonModeActivity.Size = new System.Drawing.Size(130, 20);
-            this.radioButtonModeActivity.TabIndex = 6;
-            this.radioButtonModeActivity.TabStop = true;
-            this.radioButtonModeActivity.Text = "Activity";
-            this.radioButtonModeActivity.UseVisualStyleBackColor = true;
-            this.radioButtonModeActivity.CheckedChanged += new System.EventHandler(this.radioButtonMode_CheckedChanged);
+            radioButtonModeActivity.Checked = true;
+            radioButtonModeActivity.Location = new System.Drawing.Point(14, 143);
+            radioButtonModeActivity.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            radioButtonModeActivity.Name = "radioButtonModeActivity";
+            radioButtonModeActivity.Size = new System.Drawing.Size(152, 23);
+            radioButtonModeActivity.TabIndex = 6;
+            radioButtonModeActivity.TabStop = true;
+            radioButtonModeActivity.Text = "Activity";
+            radioButtonModeActivity.UseVisualStyleBackColor = true;
+            radioButtonModeActivity.CheckedChanged += radioButtonMode_CheckedChanged;
             // 
             // radioButtonModeTimetable
             // 
-            this.radioButtonModeTimetable.Location = new System.Drawing.Point(163, 123);
-            this.radioButtonModeTimetable.Name = "radioButtonModeTimetable";
-            this.radioButtonModeTimetable.Size = new System.Drawing.Size(130, 20);
-            this.radioButtonModeTimetable.TabIndex = 7;
-            this.radioButtonModeTimetable.Text = "Timetable";
-            this.radioButtonModeTimetable.UseVisualStyleBackColor = true;
-            this.radioButtonModeTimetable.CheckedChanged += new System.EventHandler(this.radioButtonMode_CheckedChanged);
+            radioButtonModeTimetable.Location = new System.Drawing.Point(190, 142);
+            radioButtonModeTimetable.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            radioButtonModeTimetable.Name = "radioButtonModeTimetable";
+            radioButtonModeTimetable.Size = new System.Drawing.Size(152, 23);
+            radioButtonModeTimetable.TabIndex = 7;
+            radioButtonModeTimetable.Text = "Timetable";
+            radioButtonModeTimetable.UseVisualStyleBackColor = true;
+            radioButtonModeTimetable.CheckedChanged += radioButtonMode_CheckedChanged;
             // 
             // panelModeActivity
             // 
-            this.panelModeActivity.Controls.Add(this.checkDebriefActivityEval);
-            this.panelModeActivity.Controls.Add(this.label3);
-            this.panelModeActivity.Controls.Add(this.comboBoxActivity);
-            this.panelModeActivity.Controls.Add(this.label4);
-            this.panelModeActivity.Controls.Add(this.comboBoxLocomotive);
-            this.panelModeActivity.Controls.Add(this.comboBoxConsist);
-            this.panelModeActivity.Controls.Add(this.label5);
-            this.panelModeActivity.Controls.Add(this.label6);
-            this.panelModeActivity.Controls.Add(this.comboBoxStartAt);
-            this.panelModeActivity.Controls.Add(this.label7);
-            this.panelModeActivity.Controls.Add(this.comboBoxHeadTo);
-            this.panelModeActivity.Controls.Add(this.label11);
-            this.panelModeActivity.Controls.Add(this.label9);
-            this.panelModeActivity.Controls.Add(this.comboBoxStartTime);
-            this.panelModeActivity.Controls.Add(this.comboBoxDuration);
-            this.panelModeActivity.Controls.Add(this.comboBoxStartWeather);
-            this.panelModeActivity.Controls.Add(this.label12);
-            this.panelModeActivity.Controls.Add(this.comboBoxStartSeason);
-            this.panelModeActivity.Controls.Add(this.label10);
-            this.panelModeActivity.Controls.Add(this.comboBoxDifficulty);
-            this.panelModeActivity.Controls.Add(this.label8);
-            this.panelModeActivity.Location = new System.Drawing.Point(9, 146);
-            this.panelModeActivity.Margin = new System.Windows.Forms.Padding(0);
-            this.panelModeActivity.Name = "panelModeActivity";
-            this.panelModeActivity.Size = new System.Drawing.Size(287, 311);
-            this.panelModeActivity.TabIndex = 9;
+            panelModeActivity.Controls.Add(checkDebriefActivityEval);
+            panelModeActivity.Controls.Add(label3);
+            panelModeActivity.Controls.Add(comboBoxActivity);
+            panelModeActivity.Controls.Add(label4);
+            panelModeActivity.Controls.Add(comboBoxLocomotive);
+            panelModeActivity.Controls.Add(comboBoxConsist);
+            panelModeActivity.Controls.Add(label5);
+            panelModeActivity.Controls.Add(label6);
+            panelModeActivity.Controls.Add(comboBoxStartAt);
+            panelModeActivity.Controls.Add(label7);
+            panelModeActivity.Controls.Add(comboBoxHeadTo);
+            panelModeActivity.Controls.Add(label11);
+            panelModeActivity.Controls.Add(label9);
+            panelModeActivity.Controls.Add(comboBoxStartTime);
+            panelModeActivity.Controls.Add(comboBoxDuration);
+            panelModeActivity.Controls.Add(comboBoxStartWeather);
+            panelModeActivity.Controls.Add(label12);
+            panelModeActivity.Controls.Add(comboBoxStartSeason);
+            panelModeActivity.Controls.Add(label10);
+            panelModeActivity.Controls.Add(comboBoxDifficulty);
+            panelModeActivity.Controls.Add(label8);
+            panelModeActivity.Location = new System.Drawing.Point(10, 168);
+            panelModeActivity.Margin = new System.Windows.Forms.Padding(0);
+            panelModeActivity.Name = "panelModeActivity";
+            panelModeActivity.Size = new System.Drawing.Size(335, 359);
+            panelModeActivity.TabIndex = 9;
             // 
             // checkDebriefActivityEval
             // 
-            this.checkDebriefActivityEval.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.checkDebriefActivityEval.Location = new System.Drawing.Point(134, 3);
-            this.checkDebriefActivityEval.Margin = new System.Windows.Forms.Padding(2);
-            this.checkDebriefActivityEval.Name = "checkDebriefActivityEval";
-            this.checkDebriefActivityEval.Size = new System.Drawing.Size(149, 17);
-            this.checkDebriefActivityEval.TabIndex = 20;
-            this.checkDebriefActivityEval.Text = "Activity evaluation:";
-            this.checkDebriefActivityEval.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.checkDebriefActivityEval.UseVisualStyleBackColor = true;
+            checkDebriefActivityEval.CheckAlign = System.Drawing.ContentAlignment.MiddleRight;
+            checkDebriefActivityEval.Location = new System.Drawing.Point(156, 3);
+            checkDebriefActivityEval.Margin = new System.Windows.Forms.Padding(2);
+            checkDebriefActivityEval.Name = "checkDebriefActivityEval";
+            checkDebriefActivityEval.Size = new System.Drawing.Size(174, 20);
+            checkDebriefActivityEval.TabIndex = 20;
+            checkDebriefActivityEval.Text = "Activity evaluation:";
+            checkDebriefActivityEval.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            checkDebriefActivityEval.UseVisualStyleBackColor = true;
             // 
             // label3
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(3, 3);
-            this.label3.Margin = new System.Windows.Forms.Padding(3);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(44, 13);
-            this.label3.TabIndex = 0;
-            this.label3.Text = "Activity:";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label3.AutoSize = true;
+            label3.Location = new System.Drawing.Point(4, 3);
+            label3.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(50, 15);
+            label3.TabIndex = 0;
+            label3.Text = "Activity:";
+            label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxActivity
             // 
-            this.comboBoxActivity.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxActivity.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxActivity.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxActivity.FormattingEnabled = true;
-            this.comboBoxActivity.Location = new System.Drawing.Point(3, 22);
-            this.comboBoxActivity.Name = "comboBoxActivity";
-            this.comboBoxActivity.Size = new System.Drawing.Size(281, 21);
-            this.comboBoxActivity.TabIndex = 1;
-            this.comboBoxActivity.SelectedIndexChanged += new System.EventHandler(this.comboBoxActivity_SelectedIndexChanged);
+            comboBoxActivity.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxActivity.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxActivity.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxActivity.FormattingEnabled = true;
+            comboBoxActivity.Location = new System.Drawing.Point(4, 25);
+            comboBoxActivity.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxActivity.Name = "comboBoxActivity";
+            comboBoxActivity.Size = new System.Drawing.Size(327, 23);
+            comboBoxActivity.TabIndex = 1;
+            comboBoxActivity.SelectedIndexChanged += comboBoxActivity_SelectedIndexChanged;
             // 
             // label4
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(3, 49);
-            this.label4.Margin = new System.Windows.Forms.Padding(3);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(65, 13);
-            this.label4.TabIndex = 2;
-            this.label4.Text = "Locomotive:";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label4.AutoSize = true;
+            label4.Location = new System.Drawing.Point(4, 57);
+            label4.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label4.Name = "label4";
+            label4.Size = new System.Drawing.Size(73, 15);
+            label4.TabIndex = 2;
+            label4.Text = "Locomotive:";
+            label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxLocomotive
             // 
-            this.comboBoxLocomotive.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxLocomotive.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxLocomotive.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxLocomotive.Enabled = false;
-            this.comboBoxLocomotive.FormattingEnabled = true;
-            this.comboBoxLocomotive.Location = new System.Drawing.Point(3, 68);
-            this.comboBoxLocomotive.Name = "comboBoxLocomotive";
-            this.comboBoxLocomotive.Size = new System.Drawing.Size(281, 21);
-            this.comboBoxLocomotive.TabIndex = 3;
-            this.comboBoxLocomotive.SelectedIndexChanged += new System.EventHandler(this.comboBoxLocomotive_SelectedIndexChanged);
+            comboBoxLocomotive.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxLocomotive.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxLocomotive.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxLocomotive.Enabled = false;
+            comboBoxLocomotive.FormattingEnabled = true;
+            comboBoxLocomotive.Location = new System.Drawing.Point(4, 78);
+            comboBoxLocomotive.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxLocomotive.Name = "comboBoxLocomotive";
+            comboBoxLocomotive.Size = new System.Drawing.Size(327, 23);
+            comboBoxLocomotive.TabIndex = 3;
+            comboBoxLocomotive.SelectedIndexChanged += comboBoxLocomotive_SelectedIndexChanged;
             // 
             // comboBoxConsist
             // 
-            this.comboBoxConsist.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxConsist.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxConsist.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxConsist.Enabled = false;
-            this.comboBoxConsist.FormattingEnabled = true;
-            this.comboBoxConsist.Location = new System.Drawing.Point(3, 112);
-            this.comboBoxConsist.Name = "comboBoxConsist";
-            this.comboBoxConsist.Size = new System.Drawing.Size(281, 21);
-            this.comboBoxConsist.TabIndex = 5;
-            this.comboBoxConsist.SelectedIndexChanged += new System.EventHandler(this.comboBoxConsist_SelectedIndexChanged);
+            comboBoxConsist.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxConsist.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxConsist.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxConsist.Enabled = false;
+            comboBoxConsist.FormattingEnabled = true;
+            comboBoxConsist.Location = new System.Drawing.Point(4, 129);
+            comboBoxConsist.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxConsist.Name = "comboBoxConsist";
+            comboBoxConsist.Size = new System.Drawing.Size(327, 23);
+            comboBoxConsist.TabIndex = 5;
+            comboBoxConsist.SelectedIndexChanged += comboBoxConsist_SelectedIndexChanged;
             // 
             // label5
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(3, 93);
-            this.label5.Margin = new System.Windows.Forms.Padding(3);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(44, 13);
-            this.label5.TabIndex = 4;
-            this.label5.Text = "Consist:";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label5.AutoSize = true;
+            label5.Location = new System.Drawing.Point(4, 107);
+            label5.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label5.Name = "label5";
+            label5.Size = new System.Drawing.Size(49, 15);
+            label5.TabIndex = 4;
+            label5.Text = "Consist:";
+            label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label6
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(3, 139);
-            this.label6.Margin = new System.Windows.Forms.Padding(3);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(58, 13);
-            this.label6.TabIndex = 6;
-            this.label6.Text = "Starting at:";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label6.AutoSize = true;
+            label6.Location = new System.Drawing.Point(4, 160);
+            label6.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label6.Name = "label6";
+            label6.Size = new System.Drawing.Size(64, 15);
+            label6.TabIndex = 6;
+            label6.Text = "Starting at:";
+            label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxStartAt
             // 
-            this.comboBoxStartAt.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxStartAt.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxStartAt.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxStartAt.Enabled = false;
-            this.comboBoxStartAt.FormattingEnabled = true;
-            this.comboBoxStartAt.Location = new System.Drawing.Point(3, 158);
-            this.comboBoxStartAt.Name = "comboBoxStartAt";
-            this.comboBoxStartAt.Size = new System.Drawing.Size(281, 21);
-            this.comboBoxStartAt.TabIndex = 7;
-            this.comboBoxStartAt.SelectedIndexChanged += new System.EventHandler(this.comboBoxStartAt_SelectedIndexChanged);
+            comboBoxStartAt.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxStartAt.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxStartAt.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxStartAt.Enabled = false;
+            comboBoxStartAt.FormattingEnabled = true;
+            comboBoxStartAt.Location = new System.Drawing.Point(4, 182);
+            comboBoxStartAt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxStartAt.Name = "comboBoxStartAt";
+            comboBoxStartAt.Size = new System.Drawing.Size(327, 23);
+            comboBoxStartAt.TabIndex = 7;
+            comboBoxStartAt.SelectedIndexChanged += comboBoxStartAt_SelectedIndexChanged;
             // 
             // label7
             // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(3, 185);
-            this.label7.Margin = new System.Windows.Forms.Padding(3);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(62, 13);
-            this.label7.TabIndex = 8;
-            this.label7.Text = "Heading to:";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label7.AutoSize = true;
+            label7.Location = new System.Drawing.Point(4, 213);
+            label7.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label7.Name = "label7";
+            label7.Size = new System.Drawing.Size(69, 15);
+            label7.TabIndex = 8;
+            label7.Text = "Heading to:";
+            label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxHeadTo
             // 
-            this.comboBoxHeadTo.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxHeadTo.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxHeadTo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxHeadTo.Enabled = false;
-            this.comboBoxHeadTo.FormattingEnabled = true;
-            this.comboBoxHeadTo.Location = new System.Drawing.Point(3, 204);
-            this.comboBoxHeadTo.Name = "comboBoxHeadTo";
-            this.comboBoxHeadTo.Size = new System.Drawing.Size(281, 21);
-            this.comboBoxHeadTo.TabIndex = 9;
-            this.comboBoxHeadTo.SelectedIndexChanged += new System.EventHandler(this.comboBoxHeadTo_SelectedIndexChanged);
+            comboBoxHeadTo.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxHeadTo.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxHeadTo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxHeadTo.Enabled = false;
+            comboBoxHeadTo.FormattingEnabled = true;
+            comboBoxHeadTo.Location = new System.Drawing.Point(4, 235);
+            comboBoxHeadTo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxHeadTo.Name = "comboBoxHeadTo";
+            comboBoxHeadTo.Size = new System.Drawing.Size(327, 23);
+            comboBoxHeadTo.TabIndex = 9;
+            comboBoxHeadTo.SelectedIndexChanged += comboBoxHeadTo_SelectedIndexChanged;
             // 
             // label11
             // 
-            this.label11.Location = new System.Drawing.Point(143, 234);
-            this.label11.Margin = new System.Windows.Forms.Padding(2);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(67, 14);
-            this.label11.TabIndex = 16;
-            this.label11.Text = "Duration:";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label11.Location = new System.Drawing.Point(167, 270);
+            label11.Margin = new System.Windows.Forms.Padding(2);
+            label11.Name = "label11";
+            label11.Size = new System.Drawing.Size(78, 16);
+            label11.TabIndex = 16;
+            label11.Text = "Duration:";
+            label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label9
             // 
-            this.label9.Location = new System.Drawing.Point(4, 234);
-            this.label9.Margin = new System.Windows.Forms.Padding(2);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(56, 14);
-            this.label9.TabIndex = 10;
-            this.label9.Text = "Time:";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label9.Location = new System.Drawing.Point(5, 270);
+            label9.Margin = new System.Windows.Forms.Padding(2);
+            label9.Name = "label9";
+            label9.Size = new System.Drawing.Size(65, 16);
+            label9.TabIndex = 10;
+            label9.Text = "Time:";
+            label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxStartTime
             // 
-            this.comboBoxStartTime.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
-            this.comboBoxStartTime.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxStartTime.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxStartTime.Enabled = false;
-            this.comboBoxStartTime.FormattingEnabled = true;
-            this.comboBoxStartTime.Location = new System.Drawing.Point(61, 231);
-            this.comboBoxStartTime.Name = "comboBoxStartTime";
-            this.comboBoxStartTime.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxStartTime.TabIndex = 11;
-            this.comboBoxStartTime.TextChanged += new System.EventHandler(this.comboBoxStartTime_TextChanged);
+            comboBoxStartTime.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            comboBoxStartTime.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxStartTime.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxStartTime.Enabled = false;
+            comboBoxStartTime.FormattingEnabled = true;
+            comboBoxStartTime.Location = new System.Drawing.Point(71, 267);
+            comboBoxStartTime.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxStartTime.Name = "comboBoxStartTime";
+            comboBoxStartTime.Size = new System.Drawing.Size(84, 23);
+            comboBoxStartTime.TabIndex = 11;
+            comboBoxStartTime.TextChanged += comboBoxStartTime_TextChanged;
             // 
             // comboBoxDuration
             // 
-            this.comboBoxDuration.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxDuration.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxDuration.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxDuration.Enabled = false;
-            this.comboBoxDuration.FormattingEnabled = true;
-            this.comboBoxDuration.Location = new System.Drawing.Point(211, 231);
-            this.comboBoxDuration.Name = "comboBoxDuration";
-            this.comboBoxDuration.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxDuration.TabIndex = 17;
+            comboBoxDuration.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxDuration.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxDuration.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxDuration.Enabled = false;
+            comboBoxDuration.FormattingEnabled = true;
+            comboBoxDuration.Location = new System.Drawing.Point(246, 267);
+            comboBoxDuration.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxDuration.Name = "comboBoxDuration";
+            comboBoxDuration.Size = new System.Drawing.Size(84, 23);
+            comboBoxDuration.TabIndex = 17;
             // 
             // comboBoxStartWeather
             // 
-            this.comboBoxStartWeather.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxStartWeather.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxStartWeather.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxStartWeather.Enabled = false;
-            this.comboBoxStartWeather.FormattingEnabled = true;
-            this.comboBoxStartWeather.Location = new System.Drawing.Point(61, 286);
-            this.comboBoxStartWeather.Name = "comboBoxStartWeather";
-            this.comboBoxStartWeather.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxStartWeather.TabIndex = 15;
-            this.comboBoxStartWeather.SelectedIndexChanged += new System.EventHandler(this.comboBoxStartWeather_SelectedIndexChanged);
+            comboBoxStartWeather.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxStartWeather.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxStartWeather.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxStartWeather.Enabled = false;
+            comboBoxStartWeather.FormattingEnabled = true;
+            comboBoxStartWeather.Location = new System.Drawing.Point(71, 330);
+            comboBoxStartWeather.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxStartWeather.Name = "comboBoxStartWeather";
+            comboBoxStartWeather.Size = new System.Drawing.Size(84, 23);
+            comboBoxStartWeather.TabIndex = 15;
+            comboBoxStartWeather.SelectedIndexChanged += comboBoxStartWeather_SelectedIndexChanged;
             // 
             // label12
             // 
-            this.label12.Location = new System.Drawing.Point(4, 289);
-            this.label12.Margin = new System.Windows.Forms.Padding(2);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(56, 14);
-            this.label12.TabIndex = 14;
-            this.label12.Text = "Weather:";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label12.Location = new System.Drawing.Point(5, 333);
+            label12.Margin = new System.Windows.Forms.Padding(2);
+            label12.Name = "label12";
+            label12.Size = new System.Drawing.Size(65, 16);
+            label12.TabIndex = 14;
+            label12.Text = "Weather:";
+            label12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxStartSeason
             // 
-            this.comboBoxStartSeason.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxStartSeason.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxStartSeason.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxStartSeason.Enabled = false;
-            this.comboBoxStartSeason.FormattingEnabled = true;
-            this.comboBoxStartSeason.Location = new System.Drawing.Point(61, 259);
-            this.comboBoxStartSeason.Name = "comboBoxStartSeason";
-            this.comboBoxStartSeason.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxStartSeason.TabIndex = 13;
-            this.comboBoxStartSeason.SelectedIndexChanged += new System.EventHandler(this.comboBoxStartSeason_SelectedIndexChanged);
+            comboBoxStartSeason.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxStartSeason.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxStartSeason.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxStartSeason.Enabled = false;
+            comboBoxStartSeason.FormattingEnabled = true;
+            comboBoxStartSeason.Location = new System.Drawing.Point(71, 299);
+            comboBoxStartSeason.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxStartSeason.Name = "comboBoxStartSeason";
+            comboBoxStartSeason.Size = new System.Drawing.Size(84, 23);
+            comboBoxStartSeason.TabIndex = 13;
+            comboBoxStartSeason.SelectedIndexChanged += comboBoxStartSeason_SelectedIndexChanged;
             // 
             // label10
             // 
-            this.label10.Location = new System.Drawing.Point(143, 262);
-            this.label10.Margin = new System.Windows.Forms.Padding(2);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(67, 14);
-            this.label10.TabIndex = 18;
-            this.label10.Text = "Difficulty:";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label10.Location = new System.Drawing.Point(167, 302);
+            label10.Margin = new System.Windows.Forms.Padding(2);
+            label10.Name = "label10";
+            label10.Size = new System.Drawing.Size(78, 16);
+            label10.TabIndex = 18;
+            label10.Text = "Difficulty:";
+            label10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxDifficulty
             // 
-            this.comboBoxDifficulty.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxDifficulty.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxDifficulty.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxDifficulty.Enabled = false;
-            this.comboBoxDifficulty.FormattingEnabled = true;
-            this.comboBoxDifficulty.Location = new System.Drawing.Point(211, 259);
-            this.comboBoxDifficulty.Name = "comboBoxDifficulty";
-            this.comboBoxDifficulty.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxDifficulty.TabIndex = 19;
+            comboBoxDifficulty.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxDifficulty.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxDifficulty.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxDifficulty.Enabled = false;
+            comboBoxDifficulty.FormattingEnabled = true;
+            comboBoxDifficulty.Location = new System.Drawing.Point(246, 299);
+            comboBoxDifficulty.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxDifficulty.Name = "comboBoxDifficulty";
+            comboBoxDifficulty.Size = new System.Drawing.Size(84, 23);
+            comboBoxDifficulty.TabIndex = 19;
             // 
             // label8
             // 
-            this.label8.Location = new System.Drawing.Point(4, 262);
-            this.label8.Margin = new System.Windows.Forms.Padding(2);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(56, 14);
-            this.label8.TabIndex = 12;
-            this.label8.Text = "Season:";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label8.Location = new System.Drawing.Point(5, 302);
+            label8.Margin = new System.Windows.Forms.Padding(2);
+            label8.Name = "label8";
+            label8.Size = new System.Drawing.Size(65, 16);
+            label8.TabIndex = 12;
+            label8.Text = "Season:";
+            label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panelModeTimetable
             // 
-            this.panelModeTimetable.Controls.Add(this.checkBoxTTWatchMode);
-            this.panelModeTimetable.Controls.Add(this.labelTimetableWeatherFile);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTimetableWeatherFile);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTimetableDay);
-            this.panelModeTimetable.Controls.Add(this.label22);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTimetableWeather);
-            this.panelModeTimetable.Controls.Add(this.label20);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTimetableSeason);
-            this.panelModeTimetable.Controls.Add(this.label21);
-            this.panelModeTimetable.Controls.Add(this.labelTTStartLocation);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTTStartLocation);
-            this.panelModeTimetable.Controls.Add(this.labelTTStartTime);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTTStartTime);
-            this.panelModeTimetable.Controls.Add(this.label24);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTimetableTrain);
-            this.panelModeTimetable.Controls.Add(this.label23);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTimetable);
-            this.panelModeTimetable.Controls.Add(this.comboBoxTimetableSet);
-            this.panelModeTimetable.Controls.Add(this.label15);
-            this.panelModeTimetable.Location = new System.Drawing.Point(299, 119);
-            this.panelModeTimetable.Margin = new System.Windows.Forms.Padding(0);
-            this.panelModeTimetable.Name = "panelModeTimetable";
-            this.panelModeTimetable.Size = new System.Drawing.Size(287, 291);
-            this.panelModeTimetable.TabIndex = 10;
-            this.panelModeTimetable.Visible = false;
+            panelModeTimetable.Controls.Add(checkBoxTTWatchMode);
+            panelModeTimetable.Controls.Add(labelTimetableWeatherFile);
+            panelModeTimetable.Controls.Add(comboBoxTimetableWeatherFile);
+            panelModeTimetable.Controls.Add(comboBoxTimetableDay);
+            panelModeTimetable.Controls.Add(label22);
+            panelModeTimetable.Controls.Add(comboBoxTimetableWeather);
+            panelModeTimetable.Controls.Add(label20);
+            panelModeTimetable.Controls.Add(comboBoxTimetableSeason);
+            panelModeTimetable.Controls.Add(label21);
+            panelModeTimetable.Controls.Add(labelTTStartLocation);
+            panelModeTimetable.Controls.Add(comboBoxTTStartLocation);
+            panelModeTimetable.Controls.Add(labelTTStartTime);
+            panelModeTimetable.Controls.Add(comboBoxTTStartTime);
+            panelModeTimetable.Controls.Add(label24);
+            panelModeTimetable.Controls.Add(comboBoxTimetableTrain);
+            panelModeTimetable.Controls.Add(label23);
+            panelModeTimetable.Controls.Add(comboBoxTimetable);
+            panelModeTimetable.Controls.Add(comboBoxTimetableSet);
+            panelModeTimetable.Controls.Add(label15);
+            panelModeTimetable.Location = new System.Drawing.Point(349, 137);
+            panelModeTimetable.Margin = new System.Windows.Forms.Padding(0);
+            panelModeTimetable.Name = "panelModeTimetable";
+            panelModeTimetable.Size = new System.Drawing.Size(335, 336);
+            panelModeTimetable.TabIndex = 10;
+            panelModeTimetable.Visible = false;
             // 
             // checkBoxTTWatchMode
             // 
-            this.checkBoxTTWatchMode.AutoSize = true;
-            this.checkBoxTTWatchMode.Location = new System.Drawing.Point(172, 115);
-            this.checkBoxTTWatchMode.Name = "checkBoxTTWatchMode";
-            this.checkBoxTTWatchMode.Size = new System.Drawing.Size(88, 17);
-            this.checkBoxTTWatchMode.TabIndex = 5;
-            this.checkBoxTTWatchMode.Text = "Watch Mode";
-            this.checkBoxTTWatchMode.UseVisualStyleBackColor = true;
-            this.checkBoxTTWatchMode.CheckedChanged += new System.EventHandler(this.checkBoxTTWatchMode_CheckedChanged);
+            checkBoxTTWatchMode.AutoSize = true;
+            checkBoxTTWatchMode.Location = new System.Drawing.Point(201, 133);
+            checkBoxTTWatchMode.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            checkBoxTTWatchMode.Name = "checkBoxTTWatchMode";
+            checkBoxTTWatchMode.Size = new System.Drawing.Size(94, 19);
+            checkBoxTTWatchMode.TabIndex = 5;
+            checkBoxTTWatchMode.Text = "Watch Mode";
+            checkBoxTTWatchMode.UseVisualStyleBackColor = true;
+            checkBoxTTWatchMode.CheckedChanged += checkBoxTTWatchMode_CheckedChanged;
             // 
             // labelTimetableWeatherFile
             // 
-            this.labelTimetableWeatherFile.AutoSize = true;
-            this.labelTimetableWeatherFile.Location = new System.Drawing.Point(5, 258);
-            this.labelTimetableWeatherFile.Margin = new System.Windows.Forms.Padding(3);
-            this.labelTimetableWeatherFile.Name = "labelTimetableWeatherFile";
-            this.labelTimetableWeatherFile.Size = new System.Drawing.Size(70, 13);
-            this.labelTimetableWeatherFile.TabIndex = 30;
-            this.labelTimetableWeatherFile.Text = "Weather File:";
-            this.labelTimetableWeatherFile.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            labelTimetableWeatherFile.AutoSize = true;
+            labelTimetableWeatherFile.Location = new System.Drawing.Point(6, 298);
+            labelTimetableWeatherFile.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            labelTimetableWeatherFile.Name = "labelTimetableWeatherFile";
+            labelTimetableWeatherFile.Size = new System.Drawing.Size(75, 15);
+            labelTimetableWeatherFile.TabIndex = 30;
+            labelTimetableWeatherFile.Text = "Weather File:";
+            labelTimetableWeatherFile.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxTimetableWeatherFile
             // 
-            this.comboBoxTimetableWeatherFile.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTimetableWeatherFile.FormattingEnabled = true;
-            this.comboBoxTimetableWeatherFile.Location = new System.Drawing.Point(91, 255);
-            this.comboBoxTimetableWeatherFile.Name = "comboBoxTimetableWeatherFile";
-            this.comboBoxTimetableWeatherFile.Size = new System.Drawing.Size(193, 21);
-            this.comboBoxTimetableWeatherFile.TabIndex = 29;
+            comboBoxTimetableWeatherFile.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTimetableWeatherFile.FormattingEnabled = true;
+            comboBoxTimetableWeatherFile.Location = new System.Drawing.Point(106, 294);
+            comboBoxTimetableWeatherFile.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTimetableWeatherFile.Name = "comboBoxTimetableWeatherFile";
+            comboBoxTimetableWeatherFile.Size = new System.Drawing.Size(224, 23);
+            comboBoxTimetableWeatherFile.TabIndex = 29;
             // 
             // comboBoxTimetableDay
             // 
-            this.comboBoxTimetableDay.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTimetableDay.Enabled = false;
-            this.comboBoxTimetableDay.FormattingEnabled = true;
-            this.comboBoxTimetableDay.Location = new System.Drawing.Point(91, 167);
-            this.comboBoxTimetableDay.Name = "comboBoxTimetableDay";
-            this.comboBoxTimetableDay.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxTimetableDay.TabIndex = 24;
-            this.comboBoxTimetableDay.Visible = false;
+            comboBoxTimetableDay.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTimetableDay.Enabled = false;
+            comboBoxTimetableDay.FormattingEnabled = true;
+            comboBoxTimetableDay.Location = new System.Drawing.Point(106, 193);
+            comboBoxTimetableDay.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTimetableDay.Name = "comboBoxTimetableDay";
+            comboBoxTimetableDay.Size = new System.Drawing.Size(84, 23);
+            comboBoxTimetableDay.TabIndex = 24;
+            comboBoxTimetableDay.Visible = false;
             // 
             // label22
             // 
-            this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(5, 170);
-            this.label22.Margin = new System.Windows.Forms.Padding(3);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(29, 13);
-            this.label22.TabIndex = 23;
-            this.label22.Text = "Day:";
-            this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label22.Visible = false;
+            label22.AutoSize = true;
+            label22.Location = new System.Drawing.Point(6, 196);
+            label22.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label22.Name = "label22";
+            label22.Size = new System.Drawing.Size(30, 15);
+            label22.TabIndex = 23;
+            label22.Text = "Day:";
+            label22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label22.Visible = false;
             // 
             // comboBoxTimetableWeather
             // 
-            this.comboBoxTimetableWeather.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxTimetableWeather.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxTimetableWeather.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTimetableWeather.FormattingEnabled = true;
-            this.comboBoxTimetableWeather.Location = new System.Drawing.Point(91, 222);
-            this.comboBoxTimetableWeather.Name = "comboBoxTimetableWeather";
-            this.comboBoxTimetableWeather.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxTimetableWeather.TabIndex = 28;
+            comboBoxTimetableWeather.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxTimetableWeather.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxTimetableWeather.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTimetableWeather.FormattingEnabled = true;
+            comboBoxTimetableWeather.Location = new System.Drawing.Point(106, 256);
+            comboBoxTimetableWeather.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTimetableWeather.Name = "comboBoxTimetableWeather";
+            comboBoxTimetableWeather.Size = new System.Drawing.Size(84, 23);
+            comboBoxTimetableWeather.TabIndex = 28;
             // 
             // label20
             // 
-            this.label20.AutoSize = true;
-            this.label20.Location = new System.Drawing.Point(5, 225);
-            this.label20.Margin = new System.Windows.Forms.Padding(3);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(51, 13);
-            this.label20.TabIndex = 27;
-            this.label20.Text = "Weather:";
-            this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label20.AutoSize = true;
+            label20.Location = new System.Drawing.Point(6, 260);
+            label20.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label20.Name = "label20";
+            label20.Size = new System.Drawing.Size(54, 15);
+            label20.TabIndex = 27;
+            label20.Text = "Weather:";
+            label20.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxTimetableSeason
             // 
-            this.comboBoxTimetableSeason.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.comboBoxTimetableSeason.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxTimetableSeason.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTimetableSeason.FormattingEnabled = true;
-            this.comboBoxTimetableSeason.Location = new System.Drawing.Point(91, 195);
-            this.comboBoxTimetableSeason.Name = "comboBoxTimetableSeason";
-            this.comboBoxTimetableSeason.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxTimetableSeason.TabIndex = 26;
+            comboBoxTimetableSeason.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            comboBoxTimetableSeason.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxTimetableSeason.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTimetableSeason.FormattingEnabled = true;
+            comboBoxTimetableSeason.Location = new System.Drawing.Point(106, 225);
+            comboBoxTimetableSeason.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTimetableSeason.Name = "comboBoxTimetableSeason";
+            comboBoxTimetableSeason.Size = new System.Drawing.Size(84, 23);
+            comboBoxTimetableSeason.TabIndex = 26;
             // 
             // label21
             // 
-            this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(5, 198);
-            this.label21.Margin = new System.Windows.Forms.Padding(3);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(46, 13);
-            this.label21.TabIndex = 25;
-            this.label21.Text = "Season:";
-            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label21.AutoSize = true;
+            label21.Location = new System.Drawing.Point(6, 228);
+            label21.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label21.Name = "label21";
+            label21.Size = new System.Drawing.Size(47, 15);
+            label21.TabIndex = 25;
+            label21.Text = "Season:";
+            label21.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelTTStartLocation
             // 
-            this.labelTTStartLocation.AutoSize = true;
-            this.labelTTStartLocation.Location = new System.Drawing.Point(3, 145);
-            this.labelTTStartLocation.Margin = new System.Windows.Forms.Padding(3);
-            this.labelTTStartLocation.Name = "labelTTStartLocation";
-            this.labelTTStartLocation.Size = new System.Drawing.Size(51, 13);
-            this.labelTTStartLocation.TabIndex = 21;
-            this.labelTTStartLocation.Text = "Location:";
-            this.labelTTStartLocation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            labelTTStartLocation.AutoSize = true;
+            labelTTStartLocation.Location = new System.Drawing.Point(4, 167);
+            labelTTStartLocation.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            labelTTStartLocation.Name = "labelTTStartLocation";
+            labelTTStartLocation.Size = new System.Drawing.Size(56, 15);
+            labelTTStartLocation.TabIndex = 21;
+            labelTTStartLocation.Text = "Location:";
+            labelTTStartLocation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxTTStartLocation
             // 
-            this.comboBoxTTStartLocation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTTStartLocation.FormattingEnabled = true;
-            this.comboBoxTTStartLocation.Location = new System.Drawing.Point(91, 142);
-            this.comboBoxTTStartLocation.Name = "comboBoxTTStartLocation";
-            this.comboBoxTTStartLocation.Size = new System.Drawing.Size(193, 21);
-            this.comboBoxTTStartLocation.TabIndex = 22;
+            comboBoxTTStartLocation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTTStartLocation.FormattingEnabled = true;
+            comboBoxTTStartLocation.Location = new System.Drawing.Point(106, 164);
+            comboBoxTTStartLocation.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTTStartLocation.Name = "comboBoxTTStartLocation";
+            comboBoxTTStartLocation.Size = new System.Drawing.Size(224, 23);
+            comboBoxTTStartLocation.TabIndex = 22;
             // 
             // labelTTStartTime
             // 
-            this.labelTTStartTime.Location = new System.Drawing.Point(5, 120);
-            this.labelTTStartTime.Margin = new System.Windows.Forms.Padding(2);
-            this.labelTTStartTime.Name = "labelTTStartTime";
-            this.labelTTStartTime.Size = new System.Drawing.Size(56, 14);
-            this.labelTTStartTime.TabIndex = 19;
-            this.labelTTStartTime.Text = "Time:";
-            this.labelTTStartTime.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            labelTTStartTime.Location = new System.Drawing.Point(6, 138);
+            labelTTStartTime.Margin = new System.Windows.Forms.Padding(2);
+            labelTTStartTime.Name = "labelTTStartTime";
+            labelTTStartTime.Size = new System.Drawing.Size(65, 16);
+            labelTTStartTime.TabIndex = 19;
+            labelTTStartTime.Text = "Time:";
+            labelTTStartTime.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxTTStartTime
             // 
-            this.comboBoxTTStartTime.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
-            this.comboBoxTTStartTime.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.comboBoxTTStartTime.FormattingEnabled = true;
-            this.comboBoxTTStartTime.Location = new System.Drawing.Point(93, 113);
-            this.comboBoxTTStartTime.Name = "comboBoxTTStartTime";
-            this.comboBoxTTStartTime.Size = new System.Drawing.Size(73, 21);
-            this.comboBoxTTStartTime.TabIndex = 20;
+            comboBoxTTStartTime.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            comboBoxTTStartTime.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            comboBoxTTStartTime.FormattingEnabled = true;
+            comboBoxTTStartTime.Location = new System.Drawing.Point(108, 130);
+            comboBoxTTStartTime.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTTStartTime.Name = "comboBoxTTStartTime";
+            comboBoxTTStartTime.Size = new System.Drawing.Size(84, 23);
+            comboBoxTTStartTime.TabIndex = 20;
             // 
             // label24
             // 
-            this.label24.AutoSize = true;
-            this.label24.Location = new System.Drawing.Point(5, 79);
-            this.label24.Margin = new System.Windows.Forms.Padding(3);
-            this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(34, 13);
-            this.label24.TabIndex = 4;
-            this.label24.Text = "Train:";
-            this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label24.AutoSize = true;
+            label24.Location = new System.Drawing.Point(6, 91);
+            label24.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label24.Name = "label24";
+            label24.Size = new System.Drawing.Size(36, 15);
+            label24.TabIndex = 4;
+            label24.Text = "Train:";
+            label24.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxTimetableTrain
             // 
-            this.comboBoxTimetableTrain.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTimetableTrain.FormattingEnabled = true;
-            this.comboBoxTimetableTrain.Location = new System.Drawing.Point(91, 76);
-            this.comboBoxTimetableTrain.Name = "comboBoxTimetableTrain";
-            this.comboBoxTimetableTrain.Size = new System.Drawing.Size(193, 21);
-            this.comboBoxTimetableTrain.TabIndex = 5;
-            this.comboBoxTimetableTrain.SelectedIndexChanged += new System.EventHandler(this.comboBoxTimetableTrain_SelectedIndexChanged);
+            comboBoxTimetableTrain.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTimetableTrain.FormattingEnabled = true;
+            comboBoxTimetableTrain.Location = new System.Drawing.Point(106, 88);
+            comboBoxTimetableTrain.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTimetableTrain.Name = "comboBoxTimetableTrain";
+            comboBoxTimetableTrain.Size = new System.Drawing.Size(224, 23);
+            comboBoxTimetableTrain.TabIndex = 5;
+            comboBoxTimetableTrain.SelectedIndexChanged += comboBoxTimetableTrain_SelectedIndexChanged;
             // 
             // label23
             // 
-            this.label23.AutoSize = true;
-            this.label23.Location = new System.Drawing.Point(3, 52);
-            this.label23.Margin = new System.Windows.Forms.Padding(3);
-            this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(56, 13);
-            this.label23.TabIndex = 2;
-            this.label23.Text = "Timetable:";
-            this.label23.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label23.AutoSize = true;
+            label23.Location = new System.Drawing.Point(4, 60);
+            label23.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label23.Name = "label23";
+            label23.Size = new System.Drawing.Size(63, 15);
+            label23.TabIndex = 2;
+            label23.Text = "Timetable:";
+            label23.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // comboBoxTimetable
             // 
-            this.comboBoxTimetable.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTimetable.FormattingEnabled = true;
-            this.comboBoxTimetable.Location = new System.Drawing.Point(91, 49);
-            this.comboBoxTimetable.Name = "comboBoxTimetable";
-            this.comboBoxTimetable.Size = new System.Drawing.Size(193, 21);
-            this.comboBoxTimetable.TabIndex = 3;
-            this.comboBoxTimetable.SelectedIndexChanged += new System.EventHandler(this.comboBoxTimetable_selectedIndexChanged);
-            this.comboBoxTimetable.EnabledChanged += new System.EventHandler(this.comboBoxTimetable_EnabledChanged);
+            comboBoxTimetable.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTimetable.FormattingEnabled = true;
+            comboBoxTimetable.Location = new System.Drawing.Point(106, 57);
+            comboBoxTimetable.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTimetable.Name = "comboBoxTimetable";
+            comboBoxTimetable.Size = new System.Drawing.Size(224, 23);
+            comboBoxTimetable.TabIndex = 3;
+            comboBoxTimetable.SelectedIndexChanged += comboBoxTimetable_selectedIndexChanged;
+            comboBoxTimetable.EnabledChanged += comboBoxTimetable_EnabledChanged;
             // 
             // comboBoxTimetableSet
             // 
-            this.comboBoxTimetableSet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTimetableSet.FormattingEnabled = true;
-            this.comboBoxTimetableSet.Location = new System.Drawing.Point(3, 22);
-            this.comboBoxTimetableSet.Name = "comboBoxTimetableSet";
-            this.comboBoxTimetableSet.Size = new System.Drawing.Size(281, 21);
-            this.comboBoxTimetableSet.TabIndex = 1;
-            this.comboBoxTimetableSet.SelectedIndexChanged += new System.EventHandler(this.comboBoxTimetableSet_SelectedIndexChanged);
+            comboBoxTimetableSet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBoxTimetableSet.FormattingEnabled = true;
+            comboBoxTimetableSet.Location = new System.Drawing.Point(4, 25);
+            comboBoxTimetableSet.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBoxTimetableSet.Name = "comboBoxTimetableSet";
+            comboBoxTimetableSet.Size = new System.Drawing.Size(327, 23);
+            comboBoxTimetableSet.TabIndex = 1;
+            comboBoxTimetableSet.SelectedIndexChanged += comboBoxTimetableSet_SelectedIndexChanged;
             // 
             // label15
             // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(3, 3);
-            this.label15.Margin = new System.Windows.Forms.Padding(3);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(73, 13);
-            this.label15.TabIndex = 0;
-            this.label15.Text = "Timetable set:";
-            this.label15.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label15.AutoSize = true;
+            label15.Location = new System.Drawing.Point(4, 3);
+            label15.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            label15.Name = "label15";
+            label15.Size = new System.Drawing.Size(81, 15);
+            label15.TabIndex = 0;
+            label15.Text = "Timetable set:";
+            label15.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // testingToolStripMenuItem
             // 
-            this.testingToolStripMenuItem.Name = "testingToolStripMenuItem";
-            this.testingToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
-            this.testingToolStripMenuItem.Text = "Testing";
-            this.testingToolStripMenuItem.Click += new System.EventHandler(this.testingToolStripMenuItem_Click);
+            testingToolStripMenuItem.Name = "testingToolStripMenuItem";
+            testingToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            testingToolStripMenuItem.Text = "Testing";
+            testingToolStripMenuItem.Click += testingToolStripMenuItem_Click;
             // 
             // contextMenuStripTools
             // 
-            this.contextMenuStripTools.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.contextMenuStripTools.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.testingToolStripMenuItem});
-            this.contextMenuStripTools.Name = "contextMenuStrip1";
-            this.contextMenuStripTools.Size = new System.Drawing.Size(113, 26);
+            contextMenuStripTools.ImageScalingSize = new System.Drawing.Size(20, 20);
+            contextMenuStripTools.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { testingToolStripMenuItem });
+            contextMenuStripTools.Name = "contextMenuStrip1";
+            contextMenuStripTools.Size = new System.Drawing.Size(113, 26);
             // 
             // contextMenuStripDocuments
             // 
-            this.contextMenuStripDocuments.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.contextMenuStripDocuments.Name = "contextMenuStripDocuments";
-            this.contextMenuStripDocuments.Size = new System.Drawing.Size(61, 4);
+            contextMenuStripDocuments.ImageScalingSize = new System.Drawing.Size(20, 20);
+            contextMenuStripDocuments.Name = "contextMenuStripDocuments";
+            contextMenuStripDocuments.Size = new System.Drawing.Size(61, 4);
             // 
             // lblNotificationCount
             // 
-            this.lblNotificationCount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(0)))), ((int)(((byte)(6)))));
-            this.lblNotificationCount.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNotificationCount.ForeColor = System.Drawing.Color.White;
-            this.lblNotificationCount.Location = new System.Drawing.Point(827, 3);
-            this.lblNotificationCount.Name = "lblNotificationCount";
-            this.lblNotificationCount.Size = new System.Drawing.Size(8, 8);
-            this.lblNotificationCount.TabIndex = 42;
-            this.lblNotificationCount.Text = "1";
-            this.lblNotificationCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblNotificationCount.Visible = false;
-            this.lblNotificationCount.Click += new System.EventHandler(this.lblNotificationCount_Click);
+            lblNotificationCount.BackColor = System.Drawing.Color.FromArgb(234, 0, 6);
+            lblNotificationCount.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            lblNotificationCount.ForeColor = System.Drawing.Color.White;
+            lblNotificationCount.Location = new System.Drawing.Point(965, 3);
+            lblNotificationCount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblNotificationCount.Name = "lblNotificationCount";
+            lblNotificationCount.Size = new System.Drawing.Size(9, 9);
+            lblNotificationCount.TabIndex = 42;
+            lblNotificationCount.Text = "1";
+            lblNotificationCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            lblNotificationCount.Visible = false;
+            lblNotificationCount.Click += lblNotificationCount_Click;
             // 
             // pbNotificationsSome
             // 
-            this.pbNotificationsSome.BackColor = System.Drawing.Color.Transparent;
-            this.pbNotificationsSome.Image = global::Menu.Properties.Resources.chat_icon_new_message_transparent;
-            this.pbNotificationsSome.Location = new System.Drawing.Point(805, 0);
-            this.pbNotificationsSome.Name = "pbNotificationsSome";
-            this.pbNotificationsSome.Size = new System.Drawing.Size(37, 31);
-            this.pbNotificationsSome.TabIndex = 41;
-            this.pbNotificationsSome.TabStop = false;
-            this.pbNotificationsSome.Visible = false;
-            this.ttNotifications.SetToolTip(this.pbNotificationsSome, "Notifications published by Open Rails");
-            this.pbNotificationsSome.Click += new System.EventHandler(this.pbNotificationsSome_Click);
+            pbNotificationsSome.BackColor = System.Drawing.Color.Transparent;
+            pbNotificationsSome.Image = Properties.Resources.chat_icon_new_message_transparent;
+            pbNotificationsSome.Location = new System.Drawing.Point(939, 0);
+            pbNotificationsSome.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            pbNotificationsSome.Name = "pbNotificationsSome";
+            pbNotificationsSome.Size = new System.Drawing.Size(43, 36);
+            pbNotificationsSome.TabIndex = 41;
+            pbNotificationsSome.TabStop = false;
+            ttNotifications.SetToolTip(pbNotificationsSome, "Notifications published by Open Rails");
+            pbNotificationsSome.Visible = false;
+            pbNotificationsSome.Click += pbNotificationsSome_Click;
             // 
             // pbNotificationsNone
             // 
-            this.pbNotificationsNone.Image = global::Menu.Properties.Resources.chat_icon_no_message_transparent;
-            this.pbNotificationsNone.InitialImage = ((System.Drawing.Image)(resources.GetObject("pbNotificationsNone.InitialImage")));
-            this.pbNotificationsNone.Location = new System.Drawing.Point(805, 0);
-            this.pbNotificationsNone.Name = "pbNotificationsNone";
-            this.pbNotificationsNone.Size = new System.Drawing.Size(37, 31);
-            this.pbNotificationsNone.TabIndex = 40;
-            this.pbNotificationsNone.TabStop = false;
-            this.ttNotifications.SetToolTip(this.pbNotificationsNone, "Notifications published by Open Rails");
-            this.pbNotificationsNone.Click += new System.EventHandler(this.pbNotificationsNone_Click);
+            pbNotificationsNone.Image = Properties.Resources.chat_icon_no_message_transparent;
+            pbNotificationsNone.InitialImage = (System.Drawing.Image)resources.GetObject("pbNotificationsNone.InitialImage");
+            pbNotificationsNone.Location = new System.Drawing.Point(939, 0);
+            pbNotificationsNone.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            pbNotificationsNone.Name = "pbNotificationsNone";
+            pbNotificationsNone.Size = new System.Drawing.Size(43, 36);
+            pbNotificationsNone.TabIndex = 40;
+            pbNotificationsNone.TabStop = false;
+            ttNotifications.SetToolTip(pbNotificationsNone, "Notifications published by Open Rails");
+            pbNotificationsNone.Click += pbNotificationsNone_Click;
             // 
             // pictureBoxLogo
             // 
-            this.pictureBoxLogo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.pictureBoxLogo.Image = ((System.Drawing.Image)(resources.GetObject("pictureBoxLogo.Image")));
-            this.pictureBoxLogo.Location = new System.Drawing.Point(12, 472);
-            this.pictureBoxLogo.Name = "pictureBoxLogo";
-            this.pictureBoxLogo.Size = new System.Drawing.Size(64, 64);
-            this.pictureBoxLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBoxLogo.TabIndex = 5;
-            this.pictureBoxLogo.TabStop = false;
+            pictureBoxLogo.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            pictureBoxLogo.Image = (System.Drawing.Image)resources.GetObject("pictureBoxLogo.Image");
+            pictureBoxLogo.Location = new System.Drawing.Point(14, 545);
+            pictureBoxLogo.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            pictureBoxLogo.Name = "pictureBoxLogo";
+            pictureBoxLogo.Size = new System.Drawing.Size(75, 74);
+            pictureBoxLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            pictureBoxLogo.TabIndex = 5;
+            pictureBoxLogo.TabStop = false;
             // 
             // MainForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(854, 548);
-            this.Controls.Add(this.lblNotificationCount);
-            this.Controls.Add(this.panelModeTimetable);
-            this.Controls.Add(this.panelModeActivity);
-            this.Controls.Add(this.radioButtonModeTimetable);
-            this.Controls.Add(this.radioButtonModeActivity);
-            this.Controls.Add(this.label25);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.panelDetails);
-            this.Controls.Add(this.comboBoxFolder);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.groupBox3);
-            this.Controls.Add(this.comboBoxRoute);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.pictureBoxLogo);
-            this.Controls.Add(this.labelLogo);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.pbNotificationsSome);
-            this.Controls.Add(this.pbNotificationsNone);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MaximizeBox = false;
-            this.Name = "MainForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Open Rails";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
-            this.Shown += new System.EventHandler(this.MainForm_Shown);
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
-            this.groupBox3.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.panelModeActivity.ResumeLayout(false);
-            this.panelModeActivity.PerformLayout();
-            this.panelModeTimetable.ResumeLayout(false);
-            this.panelModeTimetable.PerformLayout();
-            this.contextMenuStripTools.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pbNotificationsSome)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbNotificationsNone)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxLogo)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(996, 632);
+            Controls.Add(lblNotificationCount);
+            Controls.Add(panelModeTimetable);
+            Controls.Add(panelModeActivity);
+            Controls.Add(radioButtonModeTimetable);
+            Controls.Add(radioButtonModeActivity);
+            Controls.Add(label25);
+            Controls.Add(panel1);
+            Controls.Add(panelDetails);
+            Controls.Add(comboBoxFolder);
+            Controls.Add(label1);
+            Controls.Add(groupBox3);
+            Controls.Add(comboBoxRoute);
+            Controls.Add(groupBox1);
+            Controls.Add(pictureBoxLogo);
+            Controls.Add(labelLogo);
+            Controls.Add(label2);
+            Controls.Add(pbNotificationsSome);
+            Controls.Add(pbNotificationsNone);
+            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
+            Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            MaximizeBox = false;
+            Name = "MainForm";
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            Text = "Open Rails";
+            FormClosing += MainForm_FormClosing;
+            Shown += MainForm_Shown;
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
+            groupBox3.ResumeLayout(false);
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            panelModeActivity.ResumeLayout(false);
+            panelModeActivity.PerformLayout();
+            panelModeTimetable.ResumeLayout(false);
+            panelModeTimetable.PerformLayout();
+            contextMenuStripTools.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pbNotificationsSome).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pbNotificationsNone).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 

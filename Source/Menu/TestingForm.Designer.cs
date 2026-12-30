@@ -22,301 +22,300 @@
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
-            this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TestingForm));
-            this.buttonTestAll = new System.Windows.Forms.Button();
-            this.buttonTest = new System.Windows.Forms.Button();
-            this.buttonCancel = new System.Windows.Forms.Button();
-            this.buttonSummary = new System.Windows.Forms.Button();
-            this.gridTestActivities = new System.Windows.Forms.DataGridView();
-            this.toTestDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.activityFilePathDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.defaultSortDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.routeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.activityDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.testedDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.passedDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.errorsDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.loadDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.fpsDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.blankDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.testBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.buttonDetails = new System.Windows.Forms.Button();
-            this.checkBoxOverride = new System.Windows.Forms.CheckBox();
-            this.buttonNoSort = new System.Windows.Forms.Button();
-            this.panelTests = new System.Windows.Forms.Panel();
-            ((System.ComponentModel.ISupportInitialize)(this.gridTestActivities)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.testBindingSource)).BeginInit();
-            this.panelTests.SuspendLayout();
-            this.SuspendLayout();
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            var dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            var dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            var dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            var dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            var resources = new System.ComponentModel.ComponentResourceManager(typeof(TestingForm));
+            buttonTestAll = new System.Windows.Forms.Button();
+            buttonTest = new System.Windows.Forms.Button();
+            buttonCancel = new System.Windows.Forms.Button();
+            buttonSummary = new System.Windows.Forms.Button();
+            gridTestActivities = new System.Windows.Forms.DataGridView();
+            toTestDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            activityFilePathDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            defaultSortDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            routeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            activityDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            testedDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            passedDataGridViewCheckBoxColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            errorsDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            loadDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            fpsDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            blankDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            testBindingSource = new System.Windows.Forms.BindingSource(components);
+            buttonDetails = new System.Windows.Forms.Button();
+            checkBoxOverride = new System.Windows.Forms.CheckBox();
+            buttonNoSort = new System.Windows.Forms.Button();
+            panelTests = new System.Windows.Forms.Panel();
+            ((System.ComponentModel.ISupportInitialize)gridTestActivities).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)testBindingSource).BeginInit();
+            panelTests.SuspendLayout();
+            SuspendLayout();
             // 
             // buttonTestAll
             // 
-            this.buttonTestAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonTestAll.Location = new System.Drawing.Point(12, 441);
-            this.buttonTestAll.Name = "buttonTestAll";
-            this.buttonTestAll.Size = new System.Drawing.Size(75, 23);
-            this.buttonTestAll.TabIndex = 1;
-            this.buttonTestAll.Text = "Test all";
-            this.buttonTestAll.UseVisualStyleBackColor = true;
-            this.buttonTestAll.Click += new System.EventHandler(this.buttonTestAll_Click);
+            buttonTestAll.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            buttonTestAll.Location = new System.Drawing.Point(14, 509);
+            buttonTestAll.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonTestAll.Name = "buttonTestAll";
+            buttonTestAll.Size = new System.Drawing.Size(88, 27);
+            buttonTestAll.TabIndex = 1;
+            buttonTestAll.Text = "Test all";
+            buttonTestAll.UseVisualStyleBackColor = true;
+            buttonTestAll.Click += buttonTestAll_Click;
             // 
             // buttonTest
             // 
-            this.buttonTest.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonTest.Location = new System.Drawing.Point(93, 441);
-            this.buttonTest.Name = "buttonTest";
-            this.buttonTest.Size = new System.Drawing.Size(75, 23);
-            this.buttonTest.TabIndex = 2;
-            this.buttonTest.Text = "Test";
-            this.buttonTest.UseVisualStyleBackColor = true;
-            this.buttonTest.Click += new System.EventHandler(this.buttonTest_Click);
+            buttonTest.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            buttonTest.Location = new System.Drawing.Point(108, 509);
+            buttonTest.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonTest.Name = "buttonTest";
+            buttonTest.Size = new System.Drawing.Size(88, 27);
+            buttonTest.TabIndex = 2;
+            buttonTest.Text = "Test";
+            buttonTest.UseVisualStyleBackColor = true;
+            buttonTest.Click += buttonTest_Click;
             // 
             // buttonCancel
             // 
-            this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonCancel.Location = new System.Drawing.Point(174, 441);
-            this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(75, 23);
-            this.buttonCancel.TabIndex = 3;
-            this.buttonCancel.Text = "Cancel";
-            this.buttonCancel.UseVisualStyleBackColor = true;
-            this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
+            buttonCancel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            buttonCancel.Location = new System.Drawing.Point(203, 509);
+            buttonCancel.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonCancel.Name = "buttonCancel";
+            buttonCancel.Size = new System.Drawing.Size(88, 27);
+            buttonCancel.TabIndex = 3;
+            buttonCancel.Text = "Cancel";
+            buttonCancel.UseVisualStyleBackColor = true;
+            buttonCancel.Click += buttonCancel_Click;
             // 
             // buttonSummary
             // 
-            this.buttonSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonSummary.Location = new System.Drawing.Point(656, 441);
-            this.buttonSummary.Name = "buttonSummary";
-            this.buttonSummary.Size = new System.Drawing.Size(75, 23);
-            this.buttonSummary.TabIndex = 6;
-            this.buttonSummary.Text = "Summary";
-            this.buttonSummary.UseVisualStyleBackColor = true;
-            this.buttonSummary.Click += new System.EventHandler(this.buttonSummary_Click);
+            buttonSummary.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            buttonSummary.Location = new System.Drawing.Point(765, 509);
+            buttonSummary.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonSummary.Name = "buttonSummary";
+            buttonSummary.Size = new System.Drawing.Size(88, 27);
+            buttonSummary.TabIndex = 6;
+            buttonSummary.Text = "Summary";
+            buttonSummary.UseVisualStyleBackColor = true;
+            buttonSummary.Click += buttonSummary_Click;
             // 
             // gridTestActivities
             // 
-            this.gridTestActivities.AllowUserToAddRows = false;
-            this.gridTestActivities.AllowUserToDeleteRows = false;
-            this.gridTestActivities.AutoGenerateColumns = false;
-            this.gridTestActivities.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
-            this.gridTestActivities.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            this.gridTestActivities.BackgroundColor = System.Drawing.SystemColors.Window;
-            this.gridTestActivities.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.gridTestActivities.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.gridTestActivities.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            gridTestActivities.AllowUserToAddRows = false;
+            gridTestActivities.AllowUserToDeleteRows = false;
+            gridTestActivities.AutoGenerateColumns = false;
+            gridTestActivities.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
+            gridTestActivities.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            gridTestActivities.BackgroundColor = System.Drawing.SystemColors.Window;
+            gridTestActivities.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            gridTestActivities.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
+            gridTestActivities.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.gridTestActivities.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            this.gridTestActivities.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.gridTestActivities.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.toTestDataGridViewCheckBoxColumn,
-            this.activityFilePathDataGridViewTextBoxColumn,
-            this.defaultSortDataGridViewTextBoxColumn,
-            this.routeDataGridViewTextBoxColumn,
-            this.activityDataGridViewTextBoxColumn,
-            this.testedDataGridViewCheckBoxColumn,
-            this.passedDataGridViewCheckBoxColumn,
-            this.errorsDataGridViewTextBoxColumn,
-            this.loadDataGridViewTextBoxColumn,
-            this.fpsDataGridViewTextBoxColumn,
-            this.blankDataGridViewTextBoxColumn});
-            this.gridTestActivities.DataSource = this.testBindingSource;
+            gridTestActivities.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            gridTestActivities.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            gridTestActivities.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { toTestDataGridViewCheckBoxColumn, activityFilePathDataGridViewTextBoxColumn, defaultSortDataGridViewTextBoxColumn, routeDataGridViewTextBoxColumn, activityDataGridViewTextBoxColumn, testedDataGridViewCheckBoxColumn, passedDataGridViewCheckBoxColumn, errorsDataGridViewTextBoxColumn, loadDataGridViewTextBoxColumn, fpsDataGridViewTextBoxColumn, blankDataGridViewTextBoxColumn });
+            gridTestActivities.DataSource = testBindingSource;
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.gridTestActivities.DefaultCellStyle = dataGridViewCellStyle4;
-            this.gridTestActivities.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridTestActivities.Location = new System.Drawing.Point(0, 0);
-            this.gridTestActivities.Name = "gridTestActivities";
-            this.gridTestActivities.ReadOnly = true;
-            this.gridTestActivities.RowHeadersVisible = false;
-            this.gridTestActivities.RowTemplate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            this.gridTestActivities.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridTestActivities.Size = new System.Drawing.Size(798, 421);
-            this.gridTestActivities.TabIndex = 0;
+            gridTestActivities.DefaultCellStyle = dataGridViewCellStyle4;
+            gridTestActivities.Dock = System.Windows.Forms.DockStyle.Fill;
+            gridTestActivities.Location = new System.Drawing.Point(0, 0);
+            gridTestActivities.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            gridTestActivities.Name = "gridTestActivities";
+            gridTestActivities.ReadOnly = true;
+            gridTestActivities.RowHeadersVisible = false;
+            gridTestActivities.RowTemplate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            gridTestActivities.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            gridTestActivities.Size = new System.Drawing.Size(931, 486);
+            gridTestActivities.TabIndex = 0;
             // 
             // toTestDataGridViewCheckBoxColumn
             // 
-            this.toTestDataGridViewCheckBoxColumn.DataPropertyName = "ToTest";
-            this.toTestDataGridViewCheckBoxColumn.HeaderText = "ToTest";
-            this.toTestDataGridViewCheckBoxColumn.Name = "toTestDataGridViewCheckBoxColumn";
-            this.toTestDataGridViewCheckBoxColumn.ReadOnly = true;
-            this.toTestDataGridViewCheckBoxColumn.Visible = false;
-            this.toTestDataGridViewCheckBoxColumn.Width = 47;
+            toTestDataGridViewCheckBoxColumn.DataPropertyName = "ToTest";
+            toTestDataGridViewCheckBoxColumn.HeaderText = "ToTest";
+            toTestDataGridViewCheckBoxColumn.Name = "toTestDataGridViewCheckBoxColumn";
+            toTestDataGridViewCheckBoxColumn.ReadOnly = true;
+            toTestDataGridViewCheckBoxColumn.Visible = false;
+            toTestDataGridViewCheckBoxColumn.Width = 47;
             // 
             // activityFilePathDataGridViewTextBoxColumn
             // 
-            this.activityFilePathDataGridViewTextBoxColumn.DataPropertyName = "ActivityFilePath";
-            this.activityFilePathDataGridViewTextBoxColumn.HeaderText = "ActivityFilePath";
-            this.activityFilePathDataGridViewTextBoxColumn.Name = "activityFilePathDataGridViewTextBoxColumn";
-            this.activityFilePathDataGridViewTextBoxColumn.ReadOnly = true;
-            this.activityFilePathDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.activityFilePathDataGridViewTextBoxColumn.Visible = false;
-            this.activityFilePathDataGridViewTextBoxColumn.Width = 85;
+            activityFilePathDataGridViewTextBoxColumn.DataPropertyName = "ActivityFilePath";
+            activityFilePathDataGridViewTextBoxColumn.HeaderText = "ActivityFilePath";
+            activityFilePathDataGridViewTextBoxColumn.Name = "activityFilePathDataGridViewTextBoxColumn";
+            activityFilePathDataGridViewTextBoxColumn.ReadOnly = true;
+            activityFilePathDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            activityFilePathDataGridViewTextBoxColumn.Visible = false;
+            activityFilePathDataGridViewTextBoxColumn.Width = 85;
             // 
             // defaultSortDataGridViewTextBoxColumn
             // 
-            this.defaultSortDataGridViewTextBoxColumn.DataPropertyName = "DefaultSort";
-            this.defaultSortDataGridViewTextBoxColumn.HeaderText = "DefaultSort";
-            this.defaultSortDataGridViewTextBoxColumn.Name = "defaultSortDataGridViewTextBoxColumn";
-            this.defaultSortDataGridViewTextBoxColumn.ReadOnly = true;
-            this.defaultSortDataGridViewTextBoxColumn.Visible = false;
-            this.defaultSortDataGridViewTextBoxColumn.Width = 85;
+            defaultSortDataGridViewTextBoxColumn.DataPropertyName = "DefaultSort";
+            defaultSortDataGridViewTextBoxColumn.HeaderText = "DefaultSort";
+            defaultSortDataGridViewTextBoxColumn.Name = "defaultSortDataGridViewTextBoxColumn";
+            defaultSortDataGridViewTextBoxColumn.ReadOnly = true;
+            defaultSortDataGridViewTextBoxColumn.Visible = false;
+            defaultSortDataGridViewTextBoxColumn.Width = 85;
             // 
             // routeDataGridViewTextBoxColumn
             // 
-            this.routeDataGridViewTextBoxColumn.DataPropertyName = "Route";
-            this.routeDataGridViewTextBoxColumn.HeaderText = "Route";
-            this.routeDataGridViewTextBoxColumn.Name = "routeDataGridViewTextBoxColumn";
-            this.routeDataGridViewTextBoxColumn.ReadOnly = true;
-            this.routeDataGridViewTextBoxColumn.Width = 59;
+            routeDataGridViewTextBoxColumn.DataPropertyName = "Route";
+            routeDataGridViewTextBoxColumn.HeaderText = "Route";
+            routeDataGridViewTextBoxColumn.Name = "routeDataGridViewTextBoxColumn";
+            routeDataGridViewTextBoxColumn.ReadOnly = true;
+            routeDataGridViewTextBoxColumn.Width = 61;
             // 
             // activityDataGridViewTextBoxColumn
             // 
-            this.activityDataGridViewTextBoxColumn.DataPropertyName = "Activity";
-            this.activityDataGridViewTextBoxColumn.HeaderText = "Activity";
-            this.activityDataGridViewTextBoxColumn.Name = "activityDataGridViewTextBoxColumn";
-            this.activityDataGridViewTextBoxColumn.ReadOnly = true;
-            this.activityDataGridViewTextBoxColumn.Width = 64;
+            activityDataGridViewTextBoxColumn.DataPropertyName = "Activity";
+            activityDataGridViewTextBoxColumn.HeaderText = "Activity";
+            activityDataGridViewTextBoxColumn.Name = "activityDataGridViewTextBoxColumn";
+            activityDataGridViewTextBoxColumn.ReadOnly = true;
+            activityDataGridViewTextBoxColumn.Width = 66;
             // 
             // testedDataGridViewCheckBoxColumn
             // 
-            this.testedDataGridViewCheckBoxColumn.DataPropertyName = "Tested";
-            this.testedDataGridViewCheckBoxColumn.HeaderText = "Tested";
-            this.testedDataGridViewCheckBoxColumn.Name = "testedDataGridViewCheckBoxColumn";
-            this.testedDataGridViewCheckBoxColumn.ReadOnly = true;
-            this.testedDataGridViewCheckBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.testedDataGridViewCheckBoxColumn.Width = 63;
+            testedDataGridViewCheckBoxColumn.DataPropertyName = "Tested";
+            testedDataGridViewCheckBoxColumn.HeaderText = "Tested";
+            testedDataGridViewCheckBoxColumn.Name = "testedDataGridViewCheckBoxColumn";
+            testedDataGridViewCheckBoxColumn.ReadOnly = true;
+            testedDataGridViewCheckBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            testedDataGridViewCheckBoxColumn.Width = 65;
             // 
             // passedDataGridViewCheckBoxColumn
             // 
-            this.passedDataGridViewCheckBoxColumn.DataPropertyName = "Passed";
-            this.passedDataGridViewCheckBoxColumn.HeaderText = "Passed";
-            this.passedDataGridViewCheckBoxColumn.Name = "passedDataGridViewCheckBoxColumn";
-            this.passedDataGridViewCheckBoxColumn.ReadOnly = true;
-            this.passedDataGridViewCheckBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.passedDataGridViewCheckBoxColumn.Width = 65;
+            passedDataGridViewCheckBoxColumn.DataPropertyName = "Passed";
+            passedDataGridViewCheckBoxColumn.HeaderText = "Passed";
+            passedDataGridViewCheckBoxColumn.Name = "passedDataGridViewCheckBoxColumn";
+            passedDataGridViewCheckBoxColumn.ReadOnly = true;
+            passedDataGridViewCheckBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            passedDataGridViewCheckBoxColumn.Width = 67;
             // 
             // errorsDataGridViewTextBoxColumn
             // 
-            this.errorsDataGridViewTextBoxColumn.DataPropertyName = "Errors";
-            this.errorsDataGridViewTextBoxColumn.HeaderText = "Errors";
-            this.errorsDataGridViewTextBoxColumn.Name = "errorsDataGridViewTextBoxColumn";
-            this.errorsDataGridViewTextBoxColumn.ReadOnly = true;
-            this.errorsDataGridViewTextBoxColumn.Width = 57;
+            errorsDataGridViewTextBoxColumn.DataPropertyName = "Errors";
+            errorsDataGridViewTextBoxColumn.HeaderText = "Errors";
+            errorsDataGridViewTextBoxColumn.Name = "errorsDataGridViewTextBoxColumn";
+            errorsDataGridViewTextBoxColumn.ReadOnly = true;
+            errorsDataGridViewTextBoxColumn.Width = 59;
             // 
             // loadDataGridViewTextBoxColumn
             // 
-            this.loadDataGridViewTextBoxColumn.DataPropertyName = "Load";
+            loadDataGridViewTextBoxColumn.DataPropertyName = "Load";
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.loadDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
-            this.loadDataGridViewTextBoxColumn.HeaderText = "Load";
-            this.loadDataGridViewTextBoxColumn.Name = "loadDataGridViewTextBoxColumn";
-            this.loadDataGridViewTextBoxColumn.ReadOnly = true;
-            this.loadDataGridViewTextBoxColumn.Width = 54;
+            loadDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
+            loadDataGridViewTextBoxColumn.HeaderText = "Load";
+            loadDataGridViewTextBoxColumn.Name = "loadDataGridViewTextBoxColumn";
+            loadDataGridViewTextBoxColumn.ReadOnly = true;
+            loadDataGridViewTextBoxColumn.Width = 56;
             // 
             // fpsDataGridViewTextBoxColumn
             // 
-            this.fpsDataGridViewTextBoxColumn.DataPropertyName = "FPS";
+            fpsDataGridViewTextBoxColumn.DataPropertyName = "FPS";
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.fpsDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle3;
-            this.fpsDataGridViewTextBoxColumn.HeaderText = "FPS";
-            this.fpsDataGridViewTextBoxColumn.Name = "fpsDataGridViewTextBoxColumn";
-            this.fpsDataGridViewTextBoxColumn.ReadOnly = true;
-            this.fpsDataGridViewTextBoxColumn.Width = 50;
+            fpsDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle3;
+            fpsDataGridViewTextBoxColumn.HeaderText = "FPS";
+            fpsDataGridViewTextBoxColumn.Name = "fpsDataGridViewTextBoxColumn";
+            fpsDataGridViewTextBoxColumn.ReadOnly = true;
+            fpsDataGridViewTextBoxColumn.Width = 52;
             // 
             // blankDataGridViewTextBoxColumn
             // 
-            this.blankDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.blankDataGridViewTextBoxColumn.HeaderText = "";
-            this.blankDataGridViewTextBoxColumn.Name = "blankDataGridViewTextBoxColumn";
-            this.blankDataGridViewTextBoxColumn.ReadOnly = true;
-            this.blankDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            blankDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            blankDataGridViewTextBoxColumn.HeaderText = "";
+            blankDataGridViewTextBoxColumn.Name = "blankDataGridViewTextBoxColumn";
+            blankDataGridViewTextBoxColumn.ReadOnly = true;
+            blankDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // testBindingSource
             // 
-            this.testBindingSource.DataSource = typeof(Menu.TestingForm.TestActivity);
+            testBindingSource.DataSource = typeof(TestActivity);
             // 
             // buttonDetails
             // 
-            this.buttonDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonDetails.Location = new System.Drawing.Point(737, 441);
-            this.buttonDetails.Name = "buttonDetails";
-            this.buttonDetails.Size = new System.Drawing.Size(75, 23);
-            this.buttonDetails.TabIndex = 7;
-            this.buttonDetails.Text = "Details";
-            this.buttonDetails.UseVisualStyleBackColor = true;
-            this.buttonDetails.Click += new System.EventHandler(this.buttonDetails_Click);
+            buttonDetails.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            buttonDetails.Location = new System.Drawing.Point(860, 509);
+            buttonDetails.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonDetails.Name = "buttonDetails";
+            buttonDetails.Size = new System.Drawing.Size(88, 27);
+            buttonDetails.TabIndex = 7;
+            buttonDetails.Text = "Details";
+            buttonDetails.UseVisualStyleBackColor = true;
+            buttonDetails.Click += buttonDetails_Click;
             // 
             // checkBoxOverride
             // 
-            this.checkBoxOverride.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.checkBoxOverride.Location = new System.Drawing.Point(255, 441);
-            this.checkBoxOverride.Name = "checkBoxOverride";
-            this.checkBoxOverride.Size = new System.Drawing.Size(314, 23);
-            this.checkBoxOverride.TabIndex = 4;
-            this.checkBoxOverride.Text = "Override user settings when running tests";
-            this.checkBoxOverride.UseVisualStyleBackColor = true;
+            checkBoxOverride.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            checkBoxOverride.Location = new System.Drawing.Point(298, 509);
+            checkBoxOverride.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            checkBoxOverride.Name = "checkBoxOverride";
+            checkBoxOverride.Size = new System.Drawing.Size(366, 27);
+            checkBoxOverride.TabIndex = 4;
+            checkBoxOverride.Text = "Override user settings when running tests";
+            checkBoxOverride.UseVisualStyleBackColor = true;
             // 
             // buttonNoSort
             // 
-            this.buttonNoSort.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonNoSort.Location = new System.Drawing.Point(575, 441);
-            this.buttonNoSort.Name = "buttonNoSort";
-            this.buttonNoSort.Size = new System.Drawing.Size(75, 23);
-            this.buttonNoSort.TabIndex = 5;
-            this.buttonNoSort.Text = "Clear sort";
-            this.buttonNoSort.UseVisualStyleBackColor = true;
-            this.buttonNoSort.Click += new System.EventHandler(this.buttonNoSort_Click);
+            buttonNoSort.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            buttonNoSort.Location = new System.Drawing.Point(671, 509);
+            buttonNoSort.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            buttonNoSort.Name = "buttonNoSort";
+            buttonNoSort.Size = new System.Drawing.Size(88, 27);
+            buttonNoSort.TabIndex = 5;
+            buttonNoSort.Text = "Clear sort";
+            buttonNoSort.UseVisualStyleBackColor = true;
+            buttonNoSort.Click += buttonNoSort_Click;
             // 
             // panelTests
             // 
-            this.panelTests.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelTests.Controls.Add(this.gridTestActivities);
-            this.panelTests.Location = new System.Drawing.Point(12, 12);
-            this.panelTests.Name = "panelTests";
-            this.panelTests.Size = new System.Drawing.Size(800, 423);
-            this.panelTests.TabIndex = 13;
+            panelTests.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panelTests.Controls.Add(gridTestActivities);
+            panelTests.Location = new System.Drawing.Point(14, 14);
+            panelTests.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            panelTests.Name = "panelTests";
+            panelTests.Size = new System.Drawing.Size(933, 488);
+            panelTests.TabIndex = 13;
             // 
             // TestingForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(824, 476);
-            this.Controls.Add(this.panelTests);
-            this.Controls.Add(this.buttonNoSort);
-            this.Controls.Add(this.buttonDetails);
-            this.Controls.Add(this.buttonSummary);
-            this.Controls.Add(this.checkBoxOverride);
-            this.Controls.Add(this.buttonCancel);
-            this.Controls.Add(this.buttonTest);
-            this.Controls.Add(this.buttonTestAll);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MinimizeBox = false;
-            this.Name = "TestingForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Testing";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.TestingForm_FormClosing);
-            ((System.ComponentModel.ISupportInitialize)(this.gridTestActivities)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.testBindingSource)).EndInit();
-            this.panelTests.ResumeLayout(false);
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(961, 549);
+            Controls.Add(panelTests);
+            Controls.Add(buttonNoSort);
+            Controls.Add(buttonDetails);
+            Controls.Add(buttonSummary);
+            Controls.Add(checkBoxOverride);
+            Controls.Add(buttonCancel);
+            Controls.Add(buttonTest);
+            Controls.Add(buttonTestAll);
+            Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
+            Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            MinimizeBox = false;
+            Name = "TestingForm";
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            Text = "Testing";
+            FormClosing += TestingForm_FormClosing;
+            ((System.ComponentModel.ISupportInitialize)gridTestActivities).EndInit();
+            ((System.ComponentModel.ISupportInitialize)testBindingSource).EndInit();
+            panelTests.ResumeLayout(false);
+            ResumeLayout(false);
 
         }
 

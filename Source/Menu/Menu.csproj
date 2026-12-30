@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net6-windows</TargetFramework>
     <OutputType>WinExe</OutputType>
-    <ApplicationIcon>..\ORTS.ico</ApplicationIcon>
+    <ApplicationIcon>..\ORNYMG.ico</ApplicationIcon>
     <UseWindowsForms>true</UseWindowsForms>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
     <IsPublishable>False</IsPublishable>
